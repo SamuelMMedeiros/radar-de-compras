@@ -97,6 +97,7 @@ a { color: var(--accent-strong); }
 .brand-name { color: var(--text); }
 .topnav { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
 .topnav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.65rem; border-radius: 999px; }
+.topnav svg { width: 18px; height: 18px; flex: none; }
 .topnav a:hover { color: var(--accent-strong); background: var(--surface-muted); }
 .topnav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
 .topnav a[aria-current="page"]:hover { background: var(--accent-strong); color: var(--on-accent); }
@@ -379,7 +380,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 /* Espaço para a barra inferior não cobrir conteúdo nem rodapé no celular. */
 @media (max-width: 767px) {
   body:has(.bottom-nav) { padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)); }
-  body:has(.bottom-nav) .topnav { display: none; }
+  .topnav { display: none; }
   .toast { bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.9rem); }
   .brand-name { font-size: 1rem; }
 }
