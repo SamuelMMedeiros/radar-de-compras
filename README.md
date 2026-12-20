@@ -39,12 +39,14 @@ deles entraram como candidatos — ver `docs/pesquisa-marketplaces.md`.
 
 ## Link de afiliado do Mercado Livre
 
-O Samuel enviou o link de afiliado dele em 2026-12-20 (etiqueta
-`samuelmmedeiros20`). Ele fica em `mercadoLivreAfiliadoUrl`, em
+O Samuel enviou o link de afiliado dele em 2026-12-20. A etiqueta
+(`samuelmmedeiros20`), o código da ferramenta e a vitrine ficam em
 [`assets/js/config.js`](assets/js/config.js) — o único ponto de configuração.
-Os botões do Mercado Livre usam esse link
-(`rel="sponsored nofollow noopener noreferrer"`), com disclosure de comissão
-no rodapé e junto aos cupons, sem custo extra para quem compra.
+Todo link do Mercado Livre no site (loja, página de cupons, destino de
+cupom e fonte) sai com `matt_word` e `matt_tool` junto, preservando a
+página de destino, com `rel="sponsored nofollow noopener noreferrer"` e
+disclosure de comissão no rodapé e junto aos cupons, sem custo extra para
+quem compra.
 
 ## Instagram: o que dá e o que não dá
 

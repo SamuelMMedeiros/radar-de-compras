@@ -195,22 +195,45 @@
     return datas.length ? datas[datas.length - 1] : "";
   }
 
-  /* Destino dos botões: Mercado Livre usa o link de afiliado quando
-     preenchido em config.js; senão, a página pública de cupons. */
-  function destinoCupom(loja, cupom) {
-    if (loja.id === "mercado-livre") {
-      if (afiliadoAtivo()) return { url: urlSegura(CONFIG.mercadoLivreAfiliadoUrl), afiliado: true };
-      var publica = (cupom && cupom.url_destino) || loja.url_cupons ||
-        urlSegura(CONFIG.mercadoLivreCuponsUrl) || loja.url;
-      return { url: publica, afiliado: false };
+  /* Destino dos botões: todo link do Mercado Livre sai com o código de
+     afiliado do Samuel junto (matt_word = etiqueta, matt_tool = ferramenta,
+     tirados do link que ele enviou e guardados em config.js), preservando
+     a página de destino (cupons, produto, loja). Sem etiqueta configurada,
+     cai para a vitrine de afiliado e, sem ela, para a página pública. */
+  function ehMercadoLivre(url) {
+    try {
+      var host = new URL(url).hostname.toLowerCase();
+      return host === "mercadolivre.com.br" || host.endsWith(".mercadolivre.com.br") ||
+        host === "mercadolibre.com" || host.endsWith(".mercadolibre.com");
+    } catch (e) { return false; }
+  }
+  function comCodigoAfiliado(url) {
+    var destino = urlSegura(url);
+    if (!destino || !ehMercadoLivre(destino)) return { url: destino, afiliado: false };
+    var etiqueta = texto(CONFIG.mercadoLivreAfiliadoEtiqueta);
+    var ferramenta = texto(CONFIG.mercadoLivreAfiliadoTool);
+    if (!etiqueta || !ferramenta) {
+      return afiliadoAtivo()
+        ? { url: urlSegura(CONFIG.mercadoLivreAfiliadoUrl), afiliado: true }
+        : { url: destino, afiliado: false };
     }
-    return { url: (cupom && cupom.url_destino) || loja.url_cupons || loja.url, afiliado: false };
+    try {
+      var u = new URL(destino);
+      u.searchParams.set("matt_word", etiqueta);
+      u.searchParams.set("matt_tool", ferramenta);
+      return { url: u.toString(), afiliado: true };
+    } catch (e) { return { url: destino, afiliado: false }; }
+  }
+  function destinoCupom(loja, cupom) {
+    var url = (cupom && cupom.url_destino) || loja.url_cupons || loja.url;
+    if (loja.id === "mercado-livre" && !url) url = urlSegura(CONFIG.mercadoLivreCuponsUrl);
+    return comCodigoAfiliado(url);
   }
   function destinoLoja(loja) {
-    if (loja.id === "mercado-livre" && afiliadoAtivo()) {
-      return { url: urlSegura(CONFIG.mercadoLivreAfiliadoUrl), afiliado: true };
-    }
-    return { url: loja.url, afiliado: false };
+    return comCodigoAfiliado(loja.url);
+  }
+  function destinoCuponsLoja(loja) {
+    return comCodigoAfiliado(loja.url_cupons);
   }
   function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener"; }
   function textoDisclosure() {
@@ -230,8 +253,9 @@
   function fonteHTML(item) {
     if (!item.fonte_nome && !item.fonte_url) return "";
     var nome = esc(item.fonte_nome || "Fonte");
-    var link = item.fonte_url
-      ? ' <a href="' + esc(item.fonte_url) + '" target="_blank" rel="noopener">ver fonte</a>'
+    var destinoFonte = comCodigoAfiliado(item.fonte_url);
+    var link = destinoFonte.url
+      ? ' <a href="' + esc(destinoFonte.url) + '" target="_blank" rel="' + relDe(destinoFonte) + '">ver fonte</a>'
       : "";
     return "Fonte: <strong>" + nome + "</strong>" + link;
   }
@@ -397,8 +421,8 @@
       "<p>" + seloHTML(statusDaLoja(loja)) + "</p>" +
       '<div class="detail-actions">' +
       (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
-      (loja.url_cupons && loja.id !== "mercado-livre"
-        ? '<a class="btn" href="' + esc(loja.url_cupons) + '" target="_blank" rel="noopener">Página de cupons da loja</a>' : "") +
+      (loja.url_cupons
+        ? '<a class="btn" href="' + esc(destinoCuponsLoja(loja).url) + '" target="_blank" rel="' + relDe(destinoCuponsLoja(loja)) + '">Página de cupons da loja</a>' : "") +
       (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
       '<button type="button" class="btn" data-favorito="' + esc(loja.id) + '" aria-pressed="' + (favorito ? "true" : "false") + '">' +
         ICONE_ESTRELA + (favorito ? "Favoritado" : "Favoritar") + "</button>" +
