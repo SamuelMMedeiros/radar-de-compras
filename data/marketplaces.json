@@ -1,0 +1,667 @@
+{
+  "atualizado_em": "2026-12-20",
+  "lojas": [
+    {
+      "id": "mercado-livre",
+      "nome": "Mercado Livre",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://www.mercadolivre.com.br/",
+      "url_cupons": "https://www.mercadolivre.com.br/cupons",
+      "instagram": null,
+      "descricao": "Maior marketplace do Brasil, com cupons de ativação e códigos em produtos selecionados.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Tecnoblog (atualizado em 18/12/2026) lista cupons de Natal para celulares, smartwatches, tablets e outros produtos selecionados; confira na página oficial de cupons com a conta conectada.",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
+          "titulo": "Cupons de Natal de até 35% OFF"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "SUPERPROMO35",
+          "condicoes": "Compra mínima de R$ 1 e desconto máximo de R$ 500, em produtos selecionados, segundo o Tecnoblog atualizado em 18/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "35% OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
+          "status": "candidato",
+          "titulo": "35% OFF em selecionados",
+          "url_destino": "https://www.mercadolivre.com.br/cupons",
+          "validade": null
+        },
+        {
+          "codigo": "OFFPRAVC30",
+          "condicoes": "Compra mínima de R$ 1 e desconto máximo de R$ 500 em selecionados (Tecnoblog, 18/12/2026); o Seletronic informa validade até 28/12/2026, sujeita ao limite de resgates. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "30% OFF",
+          "fonte_nome": "Seletronic",
+          "fonte_url": "https://seletronic.com.br/cupom-mercado-livre-4-descontos-22-a-30-off-03-12-2026/",
+          "status": "candidato",
+          "titulo": "30% OFF em selecionados",
+          "url_destino": "https://www.mercadolivre.com.br/cupons",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "LEVEAGORA",
+          "condicoes": "Compra mínima de R$ 29 e desconto máximo de R$ 500, em produtos selecionados, segundo o Tecnoblog atualizado em 18/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "25% OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
+          "status": "candidato",
+          "titulo": "25% OFF em selecionados",
+          "url_destino": "https://www.mercadolivre.com.br/cupons",
+          "validade": null
+        }
+      ],
+      "observacao": "Página oficial de cupons: mercadolivre.com.br/cupons (exige conta conectada, segundo guias de 12/12/2026); a leitura direta do domínio foi bloqueada nesta pesquisa, então nenhum código foi confirmado na própria loja. Botões devem apontar para essa página oficial pública, sem link de afiliado, até Samuel enviar o dele."
+    },
+    {
+      "id": "shopee",
+      "nome": "Shopee",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://shopee.com.br",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Marketplace com cupons da plataforma e de vendedores, resgatados na carteira da conta.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "O Big Cupom afirma ter conferido cupons da Shopee em 20/12/2026, com destaque para 30% em todas as lojas limitado a R$ 10; sem código visível na fonte, por isso não entra como cupom.",
+          "fonte_nome": "Big Cupom",
+          "fonte_url": "https://www.bigcupom.com.br/loja/shopee",
+          "titulo": "Cupons de dezembro atualizados em 20/12/2026"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "BR1ND3F3L1Z",
+          "condicoes": "Compras de R$ 60 ou mais em produtos elegíveis, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 20 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-shopee/",
+          "status": "candidato",
+          "titulo": "R$ 20 OFF em produtos elegíveis",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "PR3S3NT3D3Z3MBR0",
+          "condicoes": "Compras de R$ 75 ou mais em produtos elegíveis, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 15 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-shopee/",
+          "status": "candidato",
+          "titulo": "R$ 15 OFF em produtos elegíveis",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "OFERTAS10",
+          "condicoes": "10% de desconto com máximo de R$ 50 em compras acima de R$ 59, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-shopee/",
+          "status": "candidato",
+          "titulo": "10% OFF em produtos elegíveis",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        }
+      ],
+      "observacao": "A leitura direta de shopee.com.br foi bloqueada nesta pesquisa e nenhuma página oficial pública de cupons foi localizada em fonte aberta; cupons da Shopee costumam ficar na carteira da conta/app, então todos os códigos aqui são candidatos não testados."
+    },
+    {
+      "id": "amazon-brasil",
+      "nome": "Amazon Brasil",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://amazon.com.br",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Marketplace com cupons de ativação por categoria, muitos exclusivos do app ou do Prime.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "A About Amazon Brasil publicou em 17/12/2026 um guia de Natal com categorias com descontos de até 60% e parcelamento em até 21x; confira preço e prazo de entrega na página do produto.",
+          "fonte_nome": "About Amazon Brasil",
+          "fonte_url": "https://www.aboutamazon.com.br/noticias/loja/guia-de-presentes-de-natal-como-garantir-o-presente-ideal-com-descontos-de-ate-60-e-entrega-rapida",
+          "titulo": "Guia de Presentes de Natal com até 60% de desconto"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": null,
+          "condicoes": "Cupom sem código, exclusivo para o app, segundo o Tecnoblog atualizado em 17/12/2026; resgate na página do produto elegível. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "20% OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-amazon/",
+          "status": "candidato",
+          "titulo": "20% OFF em Cama e Banho (ativação no app)",
+          "url_destino": "https://amazon.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "DEVOLTA1000",
+          "condicoes": "Exclusivo Prime: na compra de iPhone 18 vendido e entregue pela Amazon, cupom de R$ 1.000 para a próxima compra em Eletrônicos, disponível 7 dias após o recebimento; campanha até 30/12/2026 ou enquanto durarem os estoques, segundo a fonte. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 1.000 OFF",
+          "fonte_nome": "Alta Renda Blog",
+          "fonte_url": "https://altarendablog.com.br/2026/11/29/r-1-000-de-volta-amazon-da-cupom-a-quem-comprar-o-iphone-18-veja-como-liberar-o-desconto/",
+          "status": "candidato",
+          "titulo": "R$ 1.000 OFF na próxima compra ao comprar iPhone 18 (Prime)",
+          "url_destino": "https://amazon.com.br",
+          "validade": "2026-12-30"
+        },
+        {
+          "codigo": "COMBO30",
+          "condicoes": "Desconto progressivo na compra de 6 itens selecionados, listado entre os cupons do 12.12; pode ter limite de ativações. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "30% OFF",
+          "fonte_nome": "Melhores Cartões",
+          "fonte_url": "https://www.melhorescartoes.com.br/cupons-amazon-12do12.html",
+          "status": "candidato",
+          "titulo": "30% OFF na compra de 6 itens",
+          "url_destino": "https://amazon.com.br",
+          "validade": null
+        }
+      ],
+      "observacao": "Nenhuma página oficial pública de cupons foi localizada em fonte aberta nesta pesquisa; parte dos cupons é de ativação no app/produto ou exclusiva Prime, então os itens acima são candidatos não testados."
+    },
+    {
+      "id": "magalu",
+      "nome": "Magalu",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://www.magazineluiza.com.br/",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Varejista e marketplace com cupons por categoria, marca e valor de compra, muitos só no app.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "O Tecnoblog, atualizado em 18/12/2026, lista cupons do Magalu de até R$ 350 para celulares, smartwatches, tablets, TVs e outras categorias.",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-magalu/",
+          "titulo": "Cupons de Natal de até R$ 350"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "LU350",
+          "condicoes": "Somente no aplicativo, em compras acima de R$ 3.500 em produtos elegíveis, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 350 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-magazine-luiza/",
+          "status": "candidato",
+          "titulo": "R$ 350 OFF em compras acima de R$ 3.500",
+          "url_destino": "https://www.magazineluiza.com.br/",
+          "validade": null
+        },
+        {
+          "codigo": "NATAL150",
+          "condicoes": "Somente no aplicativo, em compras acima de R$ 1.500, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 150 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-magazine-luiza/",
+          "status": "candidato",
+          "titulo": "R$ 150 OFF em compras acima de R$ 1.500",
+          "url_destino": "https://www.magazineluiza.com.br/",
+          "validade": null
+        },
+        {
+          "codigo": "IPHONE200",
+          "condicoes": "Categoria iPhones, sem compra mínima informada na tabela do Tecnoblog atualizada em 18/12/2026; confira os modelos elegíveis na loja. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 200 OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-magalu/",
+          "status": "candidato",
+          "titulo": "R$ 200 OFF em iPhones",
+          "url_destino": "https://www.magazineluiza.com.br/",
+          "validade": null
+        }
+      ],
+      "observacao": "Segundo o Tecnoblog (18/12/2026), o Magazine Luiza não tem página dedicada à divulgação de cupons; por isso url_cupons é null e os códigos são candidatos não testados."
+    },
+    {
+      "id": "americanas",
+      "nome": "Americanas",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://americanas.com.br",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Varejista e marketplace com cupons por categoria e benefícios no aplicativo.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "O Big Cupom afirma ter conferido cupons da Americanas em 20/12/2026, com maior desconto de 25% em gift card Xbox Game Pass Ultimate; códigos sem exibição na fonte não entram como cupom.",
+          "fonte_nome": "Big Cupom",
+          "fonte_url": "https://www.bigcupom.com.br/loja/americanas",
+          "titulo": "Cupons de dezembro conferidos em 20/12/2026"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "VEMPROAPP15",
+          "condicoes": "Válido no aplicativo em compras acima de R$ 100, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 15 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-americanas/",
+          "status": "candidato",
+          "titulo": "R$ 15 OFF no app em compras acima de R$ 100",
+          "url_destino": "https://americanas.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "CEL100",
+          "condicoes": "Coleção de celulares Samsung Galaxy e Motorola selecionados, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 100 OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-americanas/",
+          "status": "candidato",
+          "titulo": "R$ 100 OFF em smartphones Samsung e Motorola",
+          "url_destino": "https://americanas.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "XBOX25",
+          "condicoes": "Gift card Xbox Game Pass Ultimate selecionado, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "25% OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-americanas/",
+          "status": "candidato",
+          "titulo": "25% OFF em gift card Xbox Game Pass Ultimate",
+          "url_destino": "https://americanas.com.br",
+          "validade": null
+        }
+      ],
+      "observacao": "Nenhuma página oficial pública de cupons foi localizada em fonte aberta nesta pesquisa; o cupom oficial 12DO12 divulgado no Instagram da Americanas em 10/12/2026 não foi incluído por ser da campanha 12.12, sem validade atual confirmada."
+    },
+    {
+      "id": "casas-bahia",
+      "nome": "Casas Bahia",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos"
+      ],
+      "url": "https://casasbahia.com.br",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Varejista de eletrodomésticos, eletrônicos e móveis, com marketplace e cupons por seleção.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Promoção relâmpago listada pela fonte em 20/12/2026; confira produtos, preço final e condições na loja antes de comprar.",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-casas-bahia/",
+          "titulo": "Super Saldão com até 70% de desconto"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "PEDECUPOM",
+          "condicoes": "Produtos da seleção Pede Cupom, vendidos e entregues pela Casas Bahia (não vale para lojas parceiras) e sem somar com outras promoções, segundo a fonte atualizada em 03/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "5% a 15% OFF",
+          "fonte_nome": "TomaCupom",
+          "fonte_url": "https://www.tomacupom.com.br/cupons/casas-bahia",
+          "status": "candidato",
+          "titulo": "5% a 15% OFF em produtos selecionados",
+          "url_destino": "https://casasbahia.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "APP10",
+          "condicoes": "Somente no aplicativo, segundo a fonte em 20/12/2026; confira os produtos elegíveis na loja. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-casas-bahia/",
+          "status": "candidato",
+          "titulo": "10% OFF no aplicativo",
+          "url_destino": "https://casasbahia.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "PRIMEIRACOMPRA",
+          "condicoes": "Primeira compra pelo aplicativo, com frete grátis segundo a fonte em 20/12/2026; confira elegibilidade e exceções na loja. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-casas-bahia/",
+          "status": "candidato",
+          "titulo": "10% OFF na primeira compra + frete grátis no app",
+          "url_destino": "https://casasbahia.com.br",
+          "validade": null
+        }
+      ],
+      "observacao": "A seleção Pede Cupom foi citada por fonte de terceiros sem URL oficial exata localizada nesta pesquisa; por isso url_cupons é null e os códigos são candidatos não testados."
+    },
+    {
+      "id": "aliexpress",
+      "nome": "AliExpress",
+      "tipo": "marketplace",
+      "categorias": [
+        "marketplace",
+        "eletronicos",
+        "roupas"
+      ],
+      "url": "https://pt.aliexpress.com/",
+      "url_cupons": null,
+      "instagram": null,
+      "descricao": "Marketplace internacional com vendedores locais e importados e códigos por faixa de valor.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "O Tecnoblog, atualizado em 15/12/2026, lista códigos SNBR por faixa de compra; confira impostos, frete e prazo na página do produto.",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
+          "titulo": "Cupons de Natal de até R$ 245 OFF"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "SNBR03",
+          "condicoes": "Compras a partir de R$ 125 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026 e republicado pela fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 17 OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
+          "status": "candidato",
+          "titulo": "R$ 17 OFF em compras a partir de R$ 125",
+          "url_destino": "https://pt.aliexpress.com/",
+          "validade": null
+        },
+        {
+          "codigo": "SNBR07",
+          "condicoes": "Compras a partir de R$ 319 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 40 OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
+          "status": "candidato",
+          "titulo": "R$ 40 OFF em compras a partir de R$ 319",
+          "url_destino": "https://pt.aliexpress.com/",
+          "validade": null
+        },
+        {
+          "codigo": "SNBR14",
+          "condicoes": "Compras a partir de R$ 622 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 80 OFF",
+          "fonte_nome": "Tecnoblog",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
+          "status": "candidato",
+          "titulo": "R$ 80 OFF em compras a partir de R$ 622",
+          "url_destino": "https://pt.aliexpress.com/",
+          "validade": null
+        }
+      ],
+      "observacao": "Códigos TDP do 12.12 valiam até 13/12/2026 segundo fonte da campanha e foram excluídos por já estarem vencidos em 20/12/2026; os SNBR são candidatos não testados e podem esgotar."
+    },
+    {
+      "id": "kabum",
+      "nome": "KaBuM!",
+      "tipo": "marketplace",
+      "categorias": [
+        "eletronicos"
+      ],
+      "url": "https://kabum.com.br",
+      "url_cupons": null,
+      "instagram": "@kabum",
+      "descricao": "Loja de informática, hardware e games com cupons por categoria e marca.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Página de terceiros listada em 20/12/2026 reúne códigos do KaBuM!; confira o desconto no carrinho antes de pagar, sem testar cupom fora da compra real.",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-kabum/",
+          "titulo": "Central de cupons com até 30% de desconto"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "TONOKABUM",
+          "condicoes": "Primeira compra pelo site ou app, em produtos vendidos e entregues pelo KaBuM!, conforme exceções da campanha, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "5% OFF",
+          "fonte_nome": "Thiago Rodrigo",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-kabum/",
+          "status": "candidato",
+          "titulo": "5% OFF na primeira compra",
+          "url_destino": "https://kabum.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "JBL25OFF",
+          "condicoes": "Produtos JBL selecionados, segundo fonte atualizada em 20/12/2026; validade divergente entre fontes, por isso não informada. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "25% OFF",
+          "fonte_nome": "CupomZeiros",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum",
+          "status": "candidato",
+          "titulo": "25% OFF em produtos JBL selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "FRIOZINHO",
+          "condicoes": "Produtos selecionados, válido até 21/12/2026 segundo a fonte. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "15% OFF",
+          "fonte_nome": "Cupons360",
+          "fonte_url": "https://cupons360.com.br/loja/cupom-de-desconto-kabum/",
+          "status": "candidato",
+          "titulo": "15% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-21"
+        },
+        {
+          "codigo": "CONEC10",
+          "condicoes": "Produtos selecionados da campanha; divulgado fora da loja, candidato não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Seletronic (cupons KaBuM! de 14/12/2026)",
+          "fonte_url": "https://seletronic.com.br/cupom-kabum-3-codigos-ate-10-off-validade-estendida-14-12-2026/",
+          "status": "candidato",
+          "titulo": "10% OFF em produtos selecionados",
+          "url_destino": "https://www.kabum.com.br",
+          "validade": "2026-12-31"
+        }
+      ],
+      "observacao": "A home oficial kabum.com.br foi lida em 20/12/2026, mas só retornou banners, sem códigos; nenhuma página oficial pública de cupons foi localizada, então os códigos são candidatos não testados. Também é anunciante no Instagram (@kabum); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @kabum indicado nos canais oficiais do app KaBuM! (Google Play/App Store). Nenhum cupom foi confirmado em página oficial da loja nesta conferência; os dois são candidatos de fontes externas."
+    },
+    {
+      "id": "pichau",
+      "nome": "Pichau",
+      "tipo": "marketplace",
+      "categorias": [
+        "eletronicos"
+      ],
+      "url": "https://www.pichau.com.br",
+      "url_cupons": null,
+      "instagram": "@pichauoficial",
+      "descricao": "Loja de hardware, PCs gamer e periféricos com promoções por categoria.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "O Promobit lista cupom de 10% válido até 31/12/2026 em compras acima de R$ 199, com desconto máximo de R$ 150, mas não exibe o código na página aberta; por isso não entra como cupom copiável.",
+          "fonte_nome": "Promobit",
+          "fonte_url": "https://www.promobit.com.br/cupons/loja/pichau/",
+          "titulo": "10% OFF em compras acima de R$ 199 (sem código na fonte)"
+        },
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Página oficial da campanha reúne produtos com o cupom NATALPICHAU aplicado nos itens listados.",
+          "fonte_nome": "Pichau (site oficial)",
+          "fonte_url": "https://www.pichau.com.br/natalpichau",
+          "titulo": "Campanha NATALPICHAU no site oficial"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "PROJETOVERAO",
+          "condicoes": "Válido nos produtos da página oficial do cupom, enquanto o cupom estiver disponível; aplicar no carrinho antes de finalizar.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Pichau (página oficial do cupom)",
+          "fonte_url": "https://www.pichau.com.br/promocao/cupons/PROJETOVERAO",
+          "status": "confirmado",
+          "titulo": "10% de desconto nos produtos listados",
+          "url_destino": "https://www.pichau.com.br/promocao/cupons/PROJETOVERAO",
+          "validade": null
+        },
+        {
+          "codigo": "DINGOBELLS",
+          "condicoes": "Válido nos produtos da página oficial do cupom, enquanto o cupom estiver disponível; aplicar no carrinho antes de finalizar.",
+          "conferido_em": "2026-12-20",
+          "desconto": "20% OFF",
+          "fonte_nome": "Pichau (página oficial do cupom)",
+          "fonte_url": "https://www.pichau.com.br/promocao/cupons/DINGOBELLS",
+          "status": "confirmado",
+          "titulo": "20% de desconto nos produtos listados",
+          "url_destino": "https://www.pichau.com.br/promocao/cupons/DINGOBELLS",
+          "validade": null
+        }
+      ],
+      "observacao": "Sem cupom confiável com código, condições e validade verificáveis em fonte aberta em 20/12/2026: as fontes encontradas escondem o código ou trazem percentuais genéricos sem regra clara. Não inventar código; conferir promoções na loja oficial. Também é anunciante no Instagram (@pichauoficial); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @pichauoficial indicado nos canais da marca e em posts públicos da conta. Cupons confirmados porque estão publicados em páginas oficiais da própria loja; validade não indicada no trecho conferido."
+    },
+    {
+      "id": "terabyte",
+      "nome": "Terabyte",
+      "tipo": "marketplace",
+      "categorias": [
+        "eletronicos"
+      ],
+      "url": "https://www.terabyteshop.com.br/",
+      "url_cupons": null,
+      "instagram": "@terabyteshop",
+      "descricao": "Loja de hardware e periféricos com cupons por categoria e campanhas sazonais.",
+      "favorito_padrao": false,
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Campanha sem código listada pela fonte conferida em 20/12/2026; o desconto aparece no preço ao abrir a oferta, confira na loja.",
+          "fonte_nome": "CupomDescontos",
+          "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
+          "titulo": "Natal na Tera com até 75% de desconto"
+        },
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "A loja mantém página oficial com cupons ativos, quantidades restantes e validades por produto selecionado.",
+          "fonte_nome": "TerabyteShop (site oficial)",
+          "fonte_url": "https://www.terabyteshop.com.br/cupons",
+          "titulo": "Página oficial de cupons ativos"
+        }
+      ],
+      "cupons": [
+        {
+          "codigo": "MONIPROMO",
+          "condicoes": "Modelos selecionados, válido até 21/12/2026; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 30 OFF",
+          "fonte_nome": "CupomDescontos",
+          "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
+          "status": "candidato",
+          "titulo": "R$ 30 OFF em modelos selecionados",
+          "url_destino": "https://www.terabyteshop.com.br/",
+          "validade": "2026-12-21"
+        },
+        {
+          "codigo": "30OFFDDR4",
+          "condicoes": "Memórias selecionadas, válido até 28/12/2026; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 30 OFF",
+          "fonte_nome": "CupomDescontos",
+          "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
+          "status": "candidato",
+          "titulo": "R$ 30 OFF em memórias selecionadas",
+          "url_destino": "https://www.terabyteshop.com.br/",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "AIR1-DEZ-3",
+          "condicoes": "Produtos selecionados, válido até 01/01/2027; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "3% OFF",
+          "fonte_nome": "CupomDescontos",
+          "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
+          "status": "candidato",
+          "titulo": "3% OFF em produtos selecionados",
+          "url_destino": "https://www.terabyteshop.com.br/",
+          "validade": "2027-01-01"
+        },
+        {
+          "codigo": "PLMPROMAXINSTA",
+          "condicoes": "Modelos selecionados da página oficial do cupom; sujeito à quantidade disponível.",
+          "conferido_em": "2026-12-20",
+          "desconto": "5% OFF",
+          "fonte_nome": "TerabyteShop (página oficial do cupom)",
+          "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/PLMPROMAXINSTA",
+          "status": "confirmado",
+          "titulo": "5% OFF em placas-mãe selecionadas",
+          "url_destino": "https://www.terabyteshop.com.br/cupons/codigo/PLMPROMAXINSTA",
+          "validade": "2027-01-04"
+        },
+        {
+          "codigo": "30OFFDDR5",
+          "condicoes": "Memórias selecionadas da página oficial do cupom; sujeito à quantidade disponível.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 30 OFF",
+          "fonte_nome": "TerabyteShop (página oficial do cupom)",
+          "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5",
+          "status": "confirmado",
+          "titulo": "R$ 30 OFF em memórias selecionadas",
+          "url_destino": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5",
+          "validade": "2026-12-28"
+        }
+      ],
+      "observacao": "A fonte declara que os códigos vêm de feed de afiliados/autor e não são testados no checkout; por isso todos são candidatos, nunca garantidos. Também é anunciante no Instagram (@terabyteshop); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @terabyteshop indicado como oficial em post público da própria conta alertando sobre perfis falsos. Cupons confirmados na página oficial da loja."
+    }
+  ],
+  "secao": "marketplaces"
+}

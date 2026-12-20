@@ -1,0 +1,241 @@
+{
+  "atualizado_em": "2026-12-20",
+  "lojas": [
+    {
+      "categorias": [
+        "eletronicos"
+      ],
+      "cupons": [
+        {
+          "codigo": "LIVESHOP",
+          "condicoes": "Produtos participantes e condições na página oficial de cupons; um cupom por compra. Desconto e validade não indicados no trecho conferido.",
+          "conferido_em": "2026-12-20",
+          "desconto": null,
+          "fonte_nome": "Samsung Brasil (página oficial de cupons)",
+          "fonte_url": "https://www.samsung.com/br/offer/coupons/",
+          "status": "confirmado",
+          "titulo": "Cupom publicado na página oficial de cupons",
+          "url_destino": "https://www.samsung.com/br/offer/coupons/",
+          "validade": null
+        },
+        {
+          "codigo": "LIVE1212",
+          "condicoes": "Divulgado pela Samsung Newsroom com validade até domingo, 13/12/2026; não usar como cupom ativo.",
+          "conferido_em": "2026-12-20",
+          "desconto": null,
+          "fonte_nome": "Samsung Newsroom Brasil",
+          "fonte_url": "https://news.samsung.com/br/samsung-oferece-descontos-de-ate-50-e-beneficios-exclusivos-na-campanha-12-12",
+          "status": "expirado",
+          "titulo": "Cupom da Live Shop do 12.12 (encerrado)",
+          "url_destino": "https://www.samsung.com/br/offer/holiday/",
+          "validade": "2026-12-13"
+        }
+      ],
+      "descricao": "Loja oficial da Samsung no Brasil, com celulares, TVs e eletrodomésticos.",
+      "favorito_padrao": false,
+      "id": "samsung-brasil",
+      "instagram": "@samsungbrasil",
+      "nome": "Samsung Brasil",
+      "observacao": "Perfil @samsungbrasil indicado como oficial em regulamentos e na Samsung Newsroom Brasil.",
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Página oficial informa campanha de 7 a 27 de dezembro de 2026 e desconto adicional de até 10% no Pix aplicado no carrinho.",
+          "fonte_nome": "Samsung Brasil (site oficial)",
+          "fonte_url": "https://www.samsung.com/br/offer/holiday/",
+          "titulo": "Campanha de fim de ano até 27/12/2026"
+        }
+      ],
+      "tipo": "anunciante-instagram",
+      "url": "https://www.samsung.com/br/offer/holiday/",
+      "url_cupons": "https://www.samsung.com/br/offer/coupons/"
+    },
+    {
+      "categorias": [
+        "roupas"
+      ],
+      "cupons": [
+        {
+          "codigo": "FIRST1",
+          "condicoes": "Primeiro pedido acima de R$ 80, somente produtos próprios da SHEIN; candidato divulgado fora da loja, não testado.",
+          "conferido_em": "2026-12-20",
+          "desconto": "R$ 12 OFF",
+          "fonte_nome": "Thiago Rodrigo (cupons SHEIN, conferido em 20/12/2026)",
+          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-shein/",
+          "status": "candidato",
+          "titulo": "R$ 12 OFF na primeira compra acima de R$ 80",
+          "url_destino": "https://br.shein.com",
+          "validade": null
+        }
+      ],
+      "descricao": "Plataforma de moda com forte presença de anúncios e cupons no Instagram.",
+      "favorito_padrao": false,
+      "id": "shein-brasil",
+      "instagram": "@sheinbrasil",
+      "nome": "SHEIN Brasil",
+      "observacao": "Perfil @sheinbrasil verificado em post público da conta (cupom SHEINCCXP da CCXP, já fora da janela da campanha). Cupom atual é candidato de fonte externa.",
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Campanha divulgada com itens a partir de R$ 9,99, após o 12.12 de 7 a 14 de dezembro.",
+          "fonte_nome": "Marca Legal (campanha SHEIN 12.12 e liquidação de fim de ano)",
+          "fonte_url": "https://marcalegal.com.br/comercio/shein-lanca-campanha-de-12-12-e-liquidacao-de-fim-de-ano/",
+          "titulo": "Liquidação de fim de ano de 14 a 28/12/2026"
+        }
+      ],
+      "tipo": "anunciante-instagram",
+      "url": "https://br.shein.com",
+      "url_cupons": null
+    },
+    {
+      "categorias": [
+        "roupas"
+      ],
+      "cupons": [
+        {
+          "codigo": null,
+          "condicoes": "Cadastrar e-mail no pop-up ao entrar no site oficial; o código chega por e-mail, a loja não publica o código.",
+          "conferido_em": "2026-12-20",
+          "desconto": "15% OFF",
+          "fonte_nome": "Insider Store (central de ajuda oficial)",
+          "fonte_url": "https://suporte.insiderstore.com.br/hc/pt-br/articles/9732392193428-A-INSIDER-Informa%C3%A7%C3%B5es-sobre-a-Empresa",
+          "status": "confirmado",
+          "titulo": "15% OFF na primeira compra online com cadastro",
+          "url_destino": "https://www.insiderstore.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "THIAGOCANOVA",
+          "condicoes": "Cupom de criador divulgado fora da loja; candidato não testado em checkout.",
+          "conferido_em": "2026-12-20",
+          "desconto": "15% OFF",
+          "fonte_nome": "Thiago Cânova (cupom Insider, dezembro de 2026)",
+          "fonte_url": "https://thiagocanova.com.br/cupom-de-desconto-insider-store/",
+          "status": "candidato",
+          "titulo": "15% OFF divulgado por criador",
+          "url_destino": "https://www.insiderstore.com.br",
+          "validade": null
+        }
+      ],
+      "descricao": "Marca brasileira de roupas com tecnologia têxtil, muito anunciada por criadores no Instagram.",
+      "favorito_padrao": false,
+      "id": "insider-store",
+      "instagram": "@insiderstore",
+      "nome": "Insider Store",
+      "observacao": "Perfil @insiderstore indicado na página da empresa e na página oficial de redes sociais da marca. Análise pública da Biblioteca de Anúncios da Meta (CreHub, 04/12/2026) registrou centenas de anúncios em vídeo da Insider no Brasil, muitos via criadores com cupom próprio.",
+      "ofertas": [],
+      "tipo": "anunciante-instagram",
+      "url": "https://www.insiderstore.com.br",
+      "url_cupons": null
+    },
+    {
+      "categorias": [
+        "roupas"
+      ],
+      "cupons": [
+        {
+          "codigo": "RENNERDAY",
+          "condicoes": "Toda a seleção, acima de R$ 199, de 18/12/2026 às 09h até 21/12/2026 às 09h ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo.",
+          "conferido_em": "2026-12-20",
+          "desconto": "25% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "25% OFF extra acima de R$ 199",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-21"
+        },
+        {
+          "codigo": "GANHE10",
+          "condicoes": "Seleção da campanha, de 01/12/2026 a 03/01/2027; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "10% OFF extra em toda a seleção",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2027-01-03"
+        }
+      ],
+      "descricao": "Varejista brasileira de moda que anuncia campanhas e cupons no Instagram.",
+      "favorito_padrao": false,
+      "id": "lojas-renner",
+      "instagram": "@lojasrenner",
+      "nome": "Lojas Renner",
+      "observacao": "Perfil @lojasrenner verificado em post público da conta oficial. Cupons confirmados na página oficial de cupons da loja.",
+      "ofertas": [],
+      "tipo": "anunciante-instagram",
+      "url": "https://www.lojasrenner.com.br",
+      "url_cupons": "https://www.lojasrenner.com.br/cupom-de-desconto"
+    },
+    {
+      "categorias": [
+        "roupas"
+      ],
+      "cupons": [
+        {
+          "codigo": "RSV152",
+          "condicoes": "Itens não promocionais a partir de R$ 199; digitar no campo Código do vendedor (não no campo de cupom). Candidato divulgado fora da loja, não testado.",
+          "conferido_em": "2026-12-20",
+          "desconto": "10% OFF",
+          "fonte_nome": "Medium (guia de cupom Reserva atualizado em 20/12/2026)",
+          "fonte_url": "https://medium.com/@juniordemello2018/cupom-de-desconto-reserva-em-dezembro-de-2026-rsv152-0bdf76d9ab71",
+          "status": "candidato",
+          "titulo": "Código de vendedor: 10% OFF a partir de R$ 199",
+          "url_destino": "https://www.usereserva.com",
+          "validade": null
+        }
+      ],
+      "descricao": "Marca brasileira de moda masculina que anuncia no Instagram e usa códigos de vendedor.",
+      "favorito_padrao": false,
+      "id": "reserva",
+      "instagram": "@reserva",
+      "nome": "Reserva",
+      "observacao": "Perfil @reserva indicado como Instagram oficial da Reserva em página oficial da marca (FAQ Reserva X). Código é de vendedor individual, por isso candidato.",
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-20",
+          "detalhe": "Banner do site oficial conferido em 20/12/2026 por fonte externa: 20% OFF em 2 peças, 25% em 3 e 30% em 4 ou mais, nas condições da seleção.",
+          "fonte_nome": "Medium (guia de cupom Reserva atualizado em 20/12/2026)",
+          "fonte_url": "https://medium.com/@juniordemello2018/cupom-de-desconto-reserva-em-dezembro-de-2026-rsv152-0bdf76d9ab71",
+          "titulo": "Outlet até 60% OFF com desconto progressivo"
+        }
+      ],
+      "tipo": "anunciante-instagram",
+      "url": "https://www.usereserva.com",
+      "url_cupons": null
+    },
+    {
+      "categorias": [
+        "roupas",
+        "esporte"
+      ],
+      "cupons": [
+        {
+          "codigo": "PRIMEIRACOMPRA",
+          "condicoes": "Somente primeira compra feita pelo Nike App, uso único por conta, conforme condições da campanha.",
+          "conferido_em": "2026-12-20",
+          "desconto": "5% OFF",
+          "fonte_nome": "Nike Brasil (página oficial de cupons)",
+          "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",
+          "status": "confirmado",
+          "titulo": "5% OFF na primeira compra pelo Nike App",
+          "url_destino": "https://www.nike.com.br/hotsite/cupom-nike",
+          "validade": null
+        }
+      ],
+      "descricao": "Loja oficial da Nike no Brasil, com roupas, tênis e artigos esportivos.",
+      "favorito_padrao": false,
+      "id": "nike-brasil",
+      "instagram": null,
+      "nome": "Nike Brasil",
+      "observacao": "Perfil de Instagram não incluído: nesta conferência não foi encontrada fonte oficial clara confirmando o @ brasileiro, então ficou null em vez de chutar. Cupom confirmado na página oficial da Nike.",
+      "ofertas": [],
+      "tipo": "anunciante-instagram",
+      "url": "https://www.nike.com.br",
+      "url_cupons": "https://www.nike.com.br/hotsite/cupom-nike"
+    }
+  ],
+  "secao": "anunciantes-instagram"
+}

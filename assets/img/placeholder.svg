@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Ilustração de radar com sacola de compras">
+  <rect width="320" height="200" rx="16" fill="#e8eef7"/>
+  <circle cx="160" cy="104" r="78" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.25"/>
+  <circle cx="160" cy="104" r="54" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.45"/>
+  <circle cx="160" cy="104" r="30" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.7"/>
+  <path d="M160 104 L226 48" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="160" cy="104" r="7" fill="#2563eb"/>
+  <circle cx="214" cy="70" r="6" fill="#f59e0b"/>
+  <circle cx="112" cy="140" r="5" fill="#16a34a"/>
+  <g transform="translate(138 82)">
+    <path d="M6 14 h32 l-3 30 a4 4 0 0 1-4 4 H13 a4 4 0 0 1-4-4 Z" fill="#ffffff" stroke="#1e3a5f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M15 14 v-3 a7 7 0 0 1 14 0 v3" fill="none" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M15 28 l4 4 8-9" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

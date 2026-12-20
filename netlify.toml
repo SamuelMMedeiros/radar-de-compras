@@ -1,0 +1,62 @@
+# Radar de Compras — site estático, sem etapa de build.
+# Publica a raiz do repositório: index.html, privacidade.html, termos.html,
+# assets/ e data/*.json. Sem redirects: as páginas são arquivos .html reais e
+# qualquer regra de reescrita só criaria risco de quebrar link direto.
+# Como a raiz é publicada, docs/, scripts/ e supabase/ também ficam acessíveis
+# pela URL — por isso nenhum segredo pode morar neste repositório (ver
+# docs/arquitetura-publicacao.md e .gitignore).
+
+[build]
+  publish = "."
+  # Sem "command": não há build. O que está no GitHub é o que vai ao ar.
+
+# ---------------------------------------------------------------------------
+# Segurança — vale para tudo
+# ---------------------------------------------------------------------------
+# CSP estrita, compatível com front sem script/style inline e sem recursos
+# externos: JS e CSS só de assets/ do próprio domínio, imagens só do próprio
+# domínio ou data: (placeholder desenhado), fetch só para o próprio domínio
+# (os data/*.json). Se um dia entrar fonte/logo/API externa ou Supabase, a
+# origem nova precisa ser adicionada aqui de propósito — nunca liberar com
+# 'unsafe-inline' para "fazer funcionar".
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+
+# ---------------------------------------------------------------------------
+# Cache
+# ---------------------------------------------------------------------------
+# HTML sempre revalidado: página nova aparece no próximo acesso após o deploy.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Dados de cupons/ofertas: revalidar sempre. É o conteúdo que muda todo dia;
+# cache velho aqui significa cupom vencido aparecendo como válido.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Assets sem fingerprint no nome (assets/js/config.js guarda o link de
+# afiliado!): cache curto de 1 hora com revalidação, para correção e troca
+# de link não ficarem presas no navegador de ninguém por dias. Se um dia os
+# arquivos ganharem hash no nome, dá para subir para immutable.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

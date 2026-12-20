@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar de Compras — cupons e promoções conferidos</title>
+  <meta name="description" content="Radar de Compras: cupons e promoções dos seus sites, dos principais marketplaces do Brasil e de anunciantes do Instagram, com fonte e data de conferência. Cupom candidato é marcado como não testado.">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radar de Compras — cupons e promoções conferidos">
+  <meta property="og:description" content="Cupons e promoções com fonte nomeada e data de conferência. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/img/placeholder.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/tema.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Radar de Compras — início">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="currentColor" opacity="0.14"></rect>
+          <circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"></circle>
+          <circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="3" opacity="0.85"></circle>
+          <path d="M32 34 L48 18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="32" cy="34" r="4" fill="currentColor"></circle>
+          <circle cx="46" cy="24" r="3.5" fill="#f59e0b"></circle>
+        </svg>
+        <span class="brand-name">Radar de Compras</span>
+      </a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="#lojas">Lojas e cupons</a>
+        <a href="#adicionar">Adicionar</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
+          <span id="theme-toggle-label">Tema escuro</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-pagina">
+      <div class="hero-text">
+        <h1 id="titulo-pagina">Cupons e promoções, com fonte e data</h1>
+        <p>Seus sites, os principais marketplaces do Brasil e anunciantes de eletrônicos e roupas do Instagram — num lugar só. Cada cupom mostra se foi <strong>confirmado</strong>, se é <strong>candidato não testado</strong> ou se já <strong>expirou</strong>.</p>
+        <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
+      </div>
+      <img class="hero-img" src="assets/img/placeholder.svg" alt="Ilustração de um radar localizando uma sacola de compras" width="320" height="200">
+    </section>
+
+    <section id="lojas" aria-labelledby="titulo-lojas">
+      <h2 id="titulo-lojas" class="visually-hidden">Lojas, cupons e promoções</h2>
+
+      <div class="tabs" role="group" aria-label="Seções do radar">
+        <button type="button" class="tab is-active" data-tab="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" data-tab="meu-site" aria-pressed="false">Meus sites</button>
+        <button type="button" class="tab" data-tab="marketplace" aria-pressed="false">Marketplaces</button>
+        <button type="button" class="tab" data-tab="anunciante-instagram" aria-pressed="false">Anunciantes do Instagram</button>
+        <button type="button" class="tab" data-tab="favoritos" aria-pressed="false">Favoritos</button>
+      </div>
+
+      <form class="toolbar" id="filtros" aria-label="Busca e filtros">
+        <div class="field field-search">
+          <label for="busca">Buscar loja, cupom ou categoria</label>
+          <input type="search" id="busca" name="busca" placeholder="Ex.: tênis, Mercado Livre, BEMVINDO…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filtro-categoria">Categoria</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtro-status">Status do cupom</label>
+          <select id="filtro-status" name="status">
+            <option value="">Qualquer status</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="candidato">Candidato não testado</option>
+            <option value="expirado">Expirado</option>
+            <option value="sem-cupom">Sem cupom</option>
+          </select>
+        </div>
+        <button type="button" id="limpar-filtros" class="btn btn-ghost">Limpar filtros</button>
+      </form>
+
+      <p class="result-count" id="contador" role="status" aria-live="polite"></p>
+      <div id="estado" class="estado" hidden></div>
+      <div id="grade" class="grid" aria-live="off"></div>
+    </section>
+
+    <section id="adicionar" class="add-section" aria-labelledby="titulo-adicionar">
+      <h2 id="titulo-adicionar">Adicionar</h2>
+      <p class="add-intro">O que você adicionar aqui fica salvo <strong>só neste aparelho</strong> (no navegador) e aparece junto aos cards, marcado como “Adicionado por você (neste aparelho)”. Nada é enviado para servidor nenhum.</p>
+
+      <div class="add-grid">
+        <form id="form-adicionar" class="add-card" aria-labelledby="titulo-form-site">
+          <h3 id="titulo-form-site">Adicionar site, anunciante ou cupom</h3>
+          <div class="field">
+            <label for="add-nome">Nome da loja ou anunciante *</label>
+            <input type="text" id="add-nome" name="nome" required maxlength="80" placeholder="Ex.: Loja que vi no Instagram">
+          </div>
+          <div class="field">
+            <label for="add-url">Link (URL) *</label>
+            <input type="url" id="add-url" name="url" required maxlength="500" placeholder="https://…" inputmode="url">
+          </div>
+          <div class="field">
+            <label for="add-categoria">Categoria</label>
+            <select id="add-categoria" name="categoria">
+              <option value="roupas">Roupas</option>
+              <option value="eletronicos">Eletrônicos</option>
+              <option value="esporte">Esporte</option>
+              <option value="marketplace">Marketplace</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-cupom">Código do cupom (opcional)</label>
+            <input type="text" id="add-cupom" name="cupom" maxlength="60" placeholder="Ex.: BEMVINDO10" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="add-condicoes">Condições / observações (opcional)</label>
+            <textarea id="add-condicoes" name="condicoes" rows="3" maxlength="500" placeholder="Ex.: 10% na primeira compra, válido até o fim do mês"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar neste aparelho</button>
+          <p class="form-feedback" id="feedback-adicionar" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="form-instagram" class="add-card" aria-labelledby="titulo-form-instagram">
+          <h3 id="titulo-form-instagram">Vi um anúncio no Instagram</h3>
+          <p class="add-note">Sendo honesto: este site <strong>não captura anúncios automaticamente</strong> da sua conta do Instagram. Quando você vir um anúncio interessante, cole o link aqui e ele fica guardado na sua lista, neste aparelho.</p>
+          <div class="field">
+            <label for="ig-link">Link do anúncio ou post *</label>
+            <input type="url" id="ig-link" name="link" required maxlength="500" placeholder="https://www.instagram.com/…" inputmode="url">
+          </div>
+          <div class="field">
+            <label for="ig-loja">Loja / anunciante *</label>
+            <input type="text" id="ig-loja" name="loja" required maxlength="80" placeholder="Ex.: Loja de camisetas oversized">
+          </div>
+          <div class="field">
+            <label for="ig-cupom">Cupom que você viu (opcional)</label>
+            <input type="text" id="ig-cupom" name="cupom" maxlength="60" placeholder="Ex.: PRIMEIRA15" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ig-categoria">Categoria</label>
+            <select id="ig-categoria" name="categoria">
+              <option value="roupas">Roupas</option>
+              <option value="eletronicos">Eletrônicos</option>
+              <option value="esporte">Esporte</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar anúncio</button>
+          <p class="form-feedback" id="feedback-instagram" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>Radar de Compras.</strong> Cupons candidatos são achados de fora da loja e <strong>não foram testados</strong> — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
+      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para o Samuel, sem custo extra para você. Enquanto ele não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos de uso</a>
+        <a href="#adicionar">Adicionar site ou anúncio</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Detalhes da loja">
+      <button type="button" id="modal-fechar" class="icon-btn modal-close" aria-label="Fechar detalhes">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

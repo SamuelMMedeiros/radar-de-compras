@@ -1,0 +1,163 @@
+# Radar de Compras
+
+Site de cupons e promoções criado a partir do painel **"Sites para compras"** do Samuel, seguindo o padrão dos outros sites dele (CineRadar / Football Radar):
+mobile-first, barra superior, cards clicáveis com detalhes, tema claro/escuro, placeholder
+desenhado sem emoji, SEO, privacidade/termos e disclosure de afiliado.
+
+**Estado em 2026-12-20:** construído e testado localmente; repositório público
+`SamuelMMedeiros/radar-de-compras` criado e publicação em andamento (GitHub + Netlify).
+
+## O que tem
+
+- **Meus sites** — os 3 sites do painel, preservados: Berzerk Oversized (favorito),
+  Alpha Co (assumida a partir de "o site da Alpha, que vende camisetas", ainda sem
+  confirmação do Samuel) e Black Dragon Esporte.
+- **Marketplaces do Brasil** — Mercado Livre, Shopee, Amazon Brasil, Magalu, Americanas,
+  Casas Bahia, AliExpress e eletrônicos KaBuM!, Pichau e Terabyte. KaBuM!, Pichau e
+  Terabyte também anunciam no Instagram; ficam numa entrada única nesta seção (com o
+  @ do perfil) para a loja não aparecer duplicada no catálogo.
+- **Anunciantes do Instagram** — eletrônicos e roupas com perfil público verificado:
+  Samsung Brasil, SHEIN Brasil, Insider Store, Lojas Renner, Reserva e Nike Brasil
+  (@ brasileiro não confirmado em fonte oficial, por isso `instagram: null`).
+- Busca, filtros por categoria e por status do cupom, favoritos, copiar cupom,
+  condições, fonte nomeada, data da conferência e validade quando houver.
+- **Adicionar site/cupom** e entrada rápida **"Vi um anúncio no Instagram"**
+  (colar link/loja/cupom), salvos no aparelho (`localStorage`).
+
+### Selos de cupom (regra da casa)
+
+- **Confirmado** — publicado na própria loja/página oficial.
+- **Candidato não testado** — divulgado fora da loja (criador, agregador, notícia);
+  nunca é apresentado como garantido e não foi testado em checkout.
+- **Expirado** — validade vencida, mantido só como histórico.
+- **Sem cupom confiável** — nenhum código verificável na conferência.
+
+Na conferência de 2026-12-20: **19 lojas, 48 cupons (9 confirmados, 38 candidatos,
+1 expirado) e 21 ofertas**, todos com fonte e data. As páginas oficiais de cupons de
+vários marketplaces exigem conta ou bloquearam a leitura pública, por isso os cupons
+deles entraram como candidatos — ver `docs/pesquisa-marketplaces.md`.
+
+## Link de afiliado do Mercado Livre
+
+O Samuel enviou o link de afiliado dele em 2026-12-20 (etiqueta
+`samuelmmedeiros20`). Ele fica em `mercadoLivreAfiliadoUrl`, em
+[`assets/js/config.js`](assets/js/config.js) — o único ponto de configuração.
+Os botões do Mercado Livre usam esse link
+(`rel="sponsored nofollow noopener noreferrer"`), com disclosure de comissão
+no rodapé e junto aos cupons, sem custo extra para quem compra.
+
+## Instagram: o que dá e o que não dá
+
+O conector do Instagram **não lê a timeline ranqueada nem os anúncios patrocinados
+exibidos pessoalmente** para o Samuel — captura automática em tempo real do anúncio
+que aparece para ele não é possível, e o site diz isso sem rodeio. O que está desenhado
+(detalhe em `docs/pesquisa-instagram.md`):
+
+1. **Monitoramento de anunciantes públicos** — site oficial, perfil público verificado
+   e Biblioteca de Anúncios da Meta (pública; no Brasil sem gasto/impressões/alcance).
+2. **Entrada rápida** — Samuel cola o link do anúncio que viu (+ loja/cupom) e o item
+   entra como candidato com procedência; print não vai para o site público.
+3. **Checagem periódica** — semanal nos anunciantes, diária só nos favoritos, marcando
+   vencido como `expirado` e avisando só novidade.
+
+Nada dos salvos/dados privados das contas dele
+entra no site público. Para a checagem periódica via conector, é preciso fixar qual
+conta faz a leitura — decisão do Samuel.
+
+## Arquitetura
+
+**v1 estática, sem build, sem banco, sem login:** HTML/CSS/JS puro + dados em
+`data/*.json` versionados no Git + `localStorage` para favoritos/adições/tema,
+hospedado no Netlify com deploy automático do GitHub. O catálogo é público e igual
+para todo mundo, então JSON no Git serve melhor que tabela (diff revisável, rollback
+fácil); favorito é preferência de um aparelho e não justifica pedir conta antes de
+entregar valor. Nada do pedido exige servidor. Detalhe e justificativa em
+`docs/arquitetura-publicacao.md`.
+
+**Supabase é evolução, não v1:** `supabase/schema.sql` já traz o desenho com RLS
+(`profiles`, `favoritos`, `alertas`, `adicoes_usuario`, `cupons_sugeridos`) para quando
+aparecer necessidade real — sincronizar favoritos/alertas entre aparelhos, login Google
+como no CineRadar, alerta por e-mail ou cupom sugerido por visitante. Não foi aplicado
+em projeto nenhum.
+
+```
+radar-de-compras/
+├── index.html · privacidade.html · termos.html
+├── assets/css/styles.css
+├── assets/js/app.js · config.js · tema.js  ← config.js = ponto único do afiliado
+├── robots.txt
+├── assets/img/placeholder.svg · favicon.svg
+├── data/meus-sites.json · marketplaces.json · anunciantes-instagram.json
+├── data/schema.json                    ← JSON Schema do contrato de dados
+├── scripts/validar.py                  ← validador (só stdlib)
+├── supabase/schema.sql                 ← desenho de evolução com RLS (não aplicado)
+├── netlify.toml                        ← CSP/headers de segurança e cache
+└── docs/                               ← pesquisas e arquitetura/publicação
+```
+
+## Como atualizar os cupons
+
+1. Conferir as fontes públicas (páginas oficiais primeiro; agregador/notícia vira
+   candidato). Respeitar ToS e limites; se uma fonte bloquear, registrar e seguir —
+   sem contornar bloqueio e sem testar cupom em checkout com conta de ninguém.
+2. Editar o JSON da seção mantendo **ids estáveis** (chave da loja) e a chave do cupom
+   (código, ou título quando não há código): atualizar o existente em vez de duplicar;
+   vencido vira `expirado`, não some sem registro.
+3. Todo cupom/oferta leva `fonte_nome`, `fonte_url` e `conferido_em` (data da
+   conferência); `validade` quando a fonte informar.
+4. Rodar `python3 scripts/validar.py` até ficar verde e sem avisos (cupom vencido
+   marcado `expirado`, como o `LIVE1212` da Samsung, não gera aviso).
+5. Commit/push com aprovação do Samuel; o Netlify republica sozinho.
+
+## Como publicar (com o Samuel)
+
+1. Criar o repositório `radar-de-compras` no GitHub. **Limitação conhecida:** o
+   conector do GitHub não cria repositório novo (403 no `pra-assistir`); a rota é o
+   navegador com o login dele, confirmando o acesso do app do Muse ao repo.
+2. Primeiro push com aprovação dele, conferindo que nada sensível subiu
+   (`.gitignore` já barra `.env`, chaves e keystores).
+3. Conectar no Netlify (login dele): importar do GitHub, sem build command,
+   publish `.`, nenhuma variável de ambiente.
+4. Conferir pós-deploy: CSP/headers, revalidação dos JSONs, favorito persistindo,
+   disclosure e `rel="sponsored"` quando o afiliado entrar, privacidade/termos.
+5. Decidir: ficar no `*.netlify.app` ou registrar domínio próprio.
+
+## Sincronização com o painel e o cron atual
+
+Proposta (nada foi alterado nesta etapa): a checagem diária das ~10h30
+(America/Sao_Paulo) passa a alimentar **painel e site na mesma rodada** — confere as
+fontes, regenera os JSONs com ids estáveis sem duplicar, roda `scripts/validar.py`,
+atualiza os cards do painel "Sites para compras" e faz commit/push do site com
+aprovação do Samuel, avisando só novidade ou mudança relevante, como hoje. Cupom de
+fora da loja continua "Candidato" não testado nos dois lugares.
+
+## Como este site foi construído (estrutura de agentes)
+
+Regra permanente do Samuel (2026-12-20): sites sempre com estrutura de agentes, skills
+e hierarquia. Um coordenador distribuiu frentes especializadas, integrou e fez a
+supervisão de qualidade:
+
+| Frente | Entrega |
+| --- | --- |
+| A — Dados/fontes (marketplaces) | `data/marketplaces.json`, `docs/pesquisa-marketplaces.md` |
+| B — Meus sites + Instagram | `data/meus-sites.json`, `data/anunciantes-instagram.json`, `docs/pesquisa-instagram.md` |
+| C — Front-end | páginas, CSS, JS, placeholder/favicon, config do afiliado |
+| D — Arquitetura/segurança/publicação | `data/schema.json`, `scripts/validar.py`, `netlify.toml`, `supabase/schema.sql`, `docs/arquitetura-publicacao.md`, `.gitignore` |
+| Coordenação + QA independente | integração (deduplicação KaBuM!/Pichau/Terabyte, correção de contrato), este README, testes |
+
+## Testes
+
+- `python3 scripts/validar.py` — verde e sem avisos: 19 lojas, 21 ofertas,
+  48 cupons (9 confirmados, 38 candidatos, 1 expirado).
+- Servidor local + `curl`: páginas, assets e JSONs respondendo 200.
+- `node --check` nos JS; sem script/style inline, sem emoji, sem recurso externo
+  (compatível com a CSP estrita do `netlify.toml`).
+- QA independente (Frente E, 2026-12-20): sem navegador headless/jsdom no
+  ambiente, o `app.js` real foi executado num DOM mínimo em Node — 62/62
+  verificações (19 cards, abas, busca/filtros, modal/Esc, copiar, favorito e
+  tema persistindo, formulários locais, escape de HTML, falha de fetch e
+  caminho do afiliado com stub). HEAD leve nas 19 lojas: 12×200 (Mercado Livre
+  em parede de captcha), 6×403 de bloqueio de bot e 1×405 (Amazon não aceita
+  HEAD) — nenhum 404/DNS. Contraste dos selos ≥4,5:1 nos dois temas.
+  Correções aplicadas na QA estão no relatório de coordenação. Falta só a
+  conferência visual num navegador de verdade (celular) após o deploy.

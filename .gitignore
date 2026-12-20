@@ -1,0 +1,44 @@
+# Radar de Compras — repositório público e raiz publicada no Netlify:
+# nada que não possa ser lido por qualquer pessoa entra aqui.
+
+# Segredos e credenciais (sem exceção)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+*service_role*
+*secret*
+secrets/
+credentials*.json
+id_rsa*
+id_ed25519*
+
+# Dependências e build (a v1 não tem build; se um dia tiver, a saída não vai ao Git)
+node_modules/
+dist/
+build/
+.cache/
+.netlify/
+
+# Python (scripts/validar.py)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Arquivos locais de teste/rascunho
+*.log
+tmp/
