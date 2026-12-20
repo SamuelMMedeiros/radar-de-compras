@@ -21,6 +21,14 @@
     "expirado": "Expirado",
     "sem-cupom": "Sem cupom confiável"
   };
+  /* Significado curto de cada selo, mostrado junto ao cupom (card e modal).
+     Nada aqui promete teste em checkout. */
+  var SIGNIFICADO_SELO = {
+    "confirmado": "visto na página oficial da loja na data da conferência",
+    "candidato": "fonte externa, não testado em checkout",
+    "expirado": "validade vencida; mantido só como histórico",
+    "sem-cupom": "nenhum cupom confiável na última conferência"
+  };
   var TIPOS = {
     "meu-site": "Meu site",
     "marketplace": "Marketplace",
@@ -34,6 +42,7 @@
     busca: "",
     categoria: "",
     status: "",
+    ordenacao: "relevancia",
     favoritos: lerJSON(LS_FAVORITOS, []),
     locais: lerJSON(LS_LOCAIS, []),
     ultimoFoco: null
@@ -43,10 +52,11 @@
 
   var el = {};
   ["grade", "estado", "contador", "atualizado-em", "busca", "filtro-categoria",
-   "filtro-status", "limpar-filtros", "modal-backdrop", "modal", "modal-conteudo",
-   "modal-fechar", "toast", "theme-toggle", "theme-toggle-label",
+   "filtro-status", "filtro-ordenacao", "limpar-filtros", "modal-backdrop", "modal",
+   "modal-conteudo", "modal-fechar", "toast",
    "form-adicionar", "form-instagram", "feedback-adicionar", "feedback-instagram",
-   "disclosure-afiliado"].forEach(function (id) {
+   "disclosure-afiliado", "add-menu", "bottom-add-btn", "add-sheet-backdrop",
+   "add-sheet", "add-sheet-fechar"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -91,12 +101,12 @@
   /* ---------- tema ---------- */
   function aplicarTema(tema, salvar) {
     document.documentElement.setAttribute("data-theme", tema);
-    if (el["theme-toggle"]) {
-      el["theme-toggle"].setAttribute("aria-pressed", tema === "dark" ? "true" : "false");
-    }
-    if (el["theme-toggle-label"]) {
-      el["theme-toggle-label"].textContent = tema === "dark" ? "Tema claro" : "Tema escuro";
-    }
+    document.querySelectorAll(".theme-toggle-btn").forEach(function (botao) {
+      botao.setAttribute("aria-pressed", tema === "dark" ? "true" : "false");
+    });
+    document.querySelectorAll(".theme-toggle-label").forEach(function (rotulo) {
+      rotulo.textContent = tema === "dark" ? "Tema claro" : "Tema escuro";
+    });
     if (salvar) salvarJSON(LS_TEMA, tema);
   }
   function temaInicial() {
@@ -105,11 +115,19 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
   aplicarTema(temaInicial(), false);
-  if (el["theme-toggle"]) {
-    el["theme-toggle"].addEventListener("click", function () {
+  document.querySelectorAll(".theme-toggle-btn").forEach(function (botao) {
+    botao.addEventListener("click", function () {
       var atual = document.documentElement.getAttribute("data-theme");
       aplicarTema(atual === "dark" ? "light" : "dark", true);
     });
+  });
+
+  function movimentoReduzido() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function rolarPara(elemento) {
+    if (!elemento) return;
+    elemento.scrollIntoView({ behavior: movimentoReduzido() ? "auto" : "smooth", block: "start" });
   }
 
   /* ---------- normalização dos dados ---------- */
@@ -172,23 +190,43 @@
   function ehFavorito(loja) {
     return estado.favoritos.indexOf(loja.id) >= 0;
   }
+  function diasAteValidade(cupom) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(cupom && cupom.validade));
+    if (!m) return null;
+    var validade = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var hoje = hojeISO().split("-");
+    var hojeUTC = Date.UTC(Number(hoje[0]), Number(hoje[1]) - 1, Number(hoje[2]));
+    return Math.round((validade - hojeUTC) / 86400000);
+  }
+  function statusEfetivo(cupom) {
+    var dias = diasAteValidade(cupom);
+    if (dias !== null && dias < 0) return "expirado";
+    return cupom.status;
+  }
   function statusDaLoja(loja) {
     var tem = { confirmado: false, candidato: false, expirado: false };
-    loja.cupons.forEach(function (c) { tem[c.status] = true; });
+    loja.cupons.forEach(function (c) { tem[statusEfetivo(c)] = true; });
     if (tem.confirmado) return "confirmado";
     if (tem.candidato) return "candidato";
     if (tem.expirado) return "expirado";
     return "sem-cupom";
   }
-  function melhorCupom(loja) {
-    var ordem = { confirmado: 0, candidato: 1, expirado: 2 };
-    var ordenados = loja.cupons.slice().sort(function (a, b) {
-      var d = ordem[a.status] - ordem[b.status];
-      if (d !== 0) return d;
-      return (b.codigo ? 1 : 0) - (a.codigo ? 1 : 0);
-    });
-    return ordenados[0] || null;
+  var ORDEM_STATUS = { confirmado: 0, candidato: 1, expirado: 2 };
+  function compararCupons(a, b) {
+    var d = ORDEM_STATUS[statusEfetivo(a)] - ORDEM_STATUS[statusEfetivo(b)];
+    if (d !== 0) return d;
+    /* Dentro do mesmo selo: validade mais próxima primeiro; sem validade
+       informada vai para o fim, sem sumir da lista. */
+    var da = diasAteValidade(a);
+    var db = diasAteValidade(b);
+    if (da !== null && db !== null && da !== db) return da - db;
+    if (da !== null && db === null) return -1;
+    if (da === null && db !== null) return 1;
+    if (a.conferido_em !== b.conferido_em) return a.conferido_em < b.conferido_em ? 1 : -1;
+    return (b.codigo ? 1 : 0) - (a.codigo ? 1 : 0);
   }
+  function cuponsOrdenados(loja) { return loja.cupons.slice().sort(compararCupons); }
+  function melhorCupom(loja) { return cuponsOrdenados(loja)[0] || null; }
   function ultimaConferencia(loja) {
     var datas = loja.cupons.concat(loja.ofertas)
       .map(function (i) { return i.conferido_em; }).filter(Boolean).sort();
@@ -238,7 +276,8 @@
   function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener"; }
   function textoDisclosure() {
     return afiliadoAtivo()
-      ? "Link de afiliado: comprar por ele pode gerar comissão para o Samuel, sem custo extra para você."
+      ? "Link de afiliado: comprar por ele pode gerar comissão para o Samuel, sem custo extra para você. " +
+        "A atribuição vale por 24 horas após o clique; depois disso, clique de novo pelo Radar."
       : "Se o link de afiliado do Mercado Livre estiver ativo, comprar por ele pode gerar comissão para o Samuel, sem custo extra para você.";
   }
 
@@ -249,6 +288,34 @@
 
   function seloHTML(status) {
     return '<span class="seal seal-' + esc(status) + '">' + esc(SELOS[status] || status) + "</span>";
+  }
+  function seloComSignificadoHTML(status) {
+    return '<span class="seal-row">' + seloHTML(status) +
+      '<span class="seal-meaning">' + esc(SIGNIFICADO_SELO[status] || "") + "</span></span>";
+  }
+  /* Conferência e validade de um cupom, sempre visíveis e honestas:
+     sem validade na fonte, diz isso em vez de inventar prazo. */
+  function cupomMetaHTML(cupom) {
+    var conferido = formatarData(cupom.conferido_em);
+    var dias = diasAteValidade(cupom);
+    var validade;
+    if (cupom.validade && dias !== null) {
+      var data = formatarData(cupom.validade);
+      if (dias < 0) validade = '<span class="validade-vencida">Validade: até ' + esc(data) + " (já vencida)</span>";
+      else if (dias === 0) validade = '<span class="validade-alerta">Validade: até hoje, ' + esc(data) + "</span>";
+      else if (dias === 1) validade = '<span class="validade-alerta">Validade: até amanhã, ' + esc(data) + "</span>";
+      else if (dias <= 7) validade = '<span class="validade-alerta">Validade: até ' + esc(data) + " (faltam " + dias + " dias)</span>";
+      else validade = "<span><strong>Validade:</strong> até " + esc(data) + "</span>";
+    } else if (cupom.validade) {
+      validade = "<span><strong>Validade:</strong> " + esc(cupom.validade) + "</span>";
+    } else {
+      validade = "<span><strong>Validade:</strong> não informada pela fonte</span>";
+    }
+    return '<span class="cupom-meta">' +
+      (conferido
+        ? "<span><strong>Conferido em:</strong> " + esc(conferido) + "</span>"
+        : "<span><strong>Conferido em:</strong> data não informada</span>") +
+      validade + "</span>";
   }
   function fonteHTML(item) {
     if (!item.fonte_nome && !item.fonte_url) return "";
@@ -278,16 +345,22 @@
     var destaque = "";
     if (cupom) {
       var dc = destinoCupom(loja, cupom);
+      var statusCupom = statusEfetivo(cupom);
       destaque =
         '<div class="best">' +
-          '<span class="best-label">' + (cupom.status === "expirado" ? "Último cupom visto" : "Melhor cupom") + "</span>" +
+          '<span class="best-label">' + (statusCupom === "expirado" ? "Último cupom visto" : "Melhor cupom") + "</span>" +
           '<span class="best-title">' + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</span>" +
+          seloComSignificadoHTML(statusCupom) +
           (cupom.codigo
             ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
-              '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button></span>"
+              /* Expirado é só histórico: sem botão de copiar nem de usar. */
+              (statusCupom !== "expirado"
+                ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+                : "") + "</span>"
             : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
-          (dc.url && cupom.status !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
-          (cupom.status === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
+          cupomMetaHTML(cupom) +
+          (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+          (statusCupom === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
           (loja.id === "mercado-livre" ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
         "</div>";
     } else if (oferta) {
@@ -295,6 +368,10 @@
         '<div class="best"><span class="best-label">Promoção em destaque</span>' +
         '<span class="best-title">' + esc(oferta.titulo) + "</span>" +
         (oferta.detalhe ? '<span class="best-meta">' + esc(oferta.detalhe) + "</span>" : "") +
+        (formatarData(oferta.conferido_em)
+          ? '<span class="cupom-meta"><span><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</span>" +
+            "<span><strong>Validade:</strong> não informada pela fonte</span></span>"
+          : "") +
         "</div>";
     } else {
       destaque = '<div class="best"><span class="best-label">Cupons</span>' +
@@ -308,8 +385,9 @@
       '<div class="card-tags">' + tags + "</div>" +
       (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
       destaque +
-      '<div class="best-meta">' + seloHTML(status) +
-        (conferido ? ' <span>Conferido em ' + esc(conferido) + "</span>" : "") + "</div>" +
+      (cupom ? "" :
+        '<div class="best-meta">' + seloHTML(status) +
+          (conferido ? ' <span>Conferido em ' + esc(conferido) + "</span>" : "") + "</div>") +
       '<div class="card-foot">' +
         '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes</button>' +
         (destino.url ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
@@ -325,7 +403,7 @@
       if (estado.categoria && loja.categorias.map(normalizar).indexOf(normalizar(estado.categoria)) < 0) return false;
       if (estado.status === "sem-cupom" && loja.cupons.length > 0) return false;
       if (estado.status && estado.status !== "sem-cupom" &&
-          !loja.cupons.some(function (c) { return c.status === estado.status; })) return false;
+          !loja.cupons.some(function (c) { return statusEfetivo(c) === estado.status; })) return false;
       if (busca) {
         var alvo = normalizar([loja.nome, loja.descricao, loja.instagram || "", loja.categorias.join(" "),
           TIPOS[loja.tipo],
@@ -338,9 +416,45 @@
     });
   }
 
+  function ordenarLojas(lojas) {
+    var ordemLoja = { confirmado: 0, candidato: 1, "sem-cupom": 2, expirado: 3 };
+    function validadeProxima(loja) {
+      var dias = loja.cupons
+        .filter(function (c) { return statusEfetivo(c) !== "expirado"; })
+        .map(diasAteValidade).filter(function (d) { return d !== null; })
+        .sort(function (a, b) { return a - b; });
+      return dias.length ? dias[0] : null;
+    }
+    return lojas.slice().sort(function (a, b) {
+      var va = validadeProxima(a);
+      var vb = validadeProxima(b);
+      if (estado.ordenacao === "nome") return a.nome.localeCompare(b.nome, "pt-BR");
+      if (estado.ordenacao === "conferencia") {
+        var ca = ultimaConferencia(a);
+        var cb = ultimaConferencia(b);
+        if (ca !== cb) return ca < cb ? 1 : -1;
+        return a.nome.localeCompare(b.nome, "pt-BR");
+      }
+      if (estado.ordenacao === "validade") {
+        if (va !== null && vb !== null && va !== vb) return va - vb;
+        if (va !== null && vb === null) return -1;
+        if (va === null && vb !== null) return 1;
+      }
+      /* Relevância (padrão): confirmado primeiro, candidato continua
+         visível logo depois, sem cupom e só-expirado por último;
+         desempate pela validade mais próxima e pelo nome. */
+      var d = ordemLoja[statusDaLoja(a)] - ordemLoja[statusDaLoja(b)];
+      if (d !== 0) return d;
+      if (va !== null && vb !== null && va !== vb) return va - vb;
+      if (va !== null && vb === null) return -1;
+      if (va === null && vb !== null) return 1;
+      return a.nome.localeCompare(b.nome, "pt-BR");
+    });
+  }
+
   function renderizar() {
     var todas = todasAsLojas();
-    var visiveis = aplicarFiltros(todas);
+    var visiveis = ordenarLojas(aplicarFiltros(todas));
     if (el.contador) {
       el.contador.textContent = visiveis.length === 1
         ? "1 loja encontrada"
@@ -375,27 +489,30 @@
   /* ---------- modal de detalhes ---------- */
   function cupomDetalheHTML(loja, cupom) {
     var destino = destinoCupom(loja, cupom);
+    var status = statusEfetivo(cupom);
     var partes = ['<div class="detail-item">',
       "<h4>" + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</h4>",
-      "<p>" + seloHTML(cupom.status) + "</p>"];
+      "<p>" + seloComSignificadoHTML(status) + "</p>"];
     if (cupom.codigo) {
       partes.push('<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
-        '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button></span>");
+        /* Expirado é só histórico: sem botão de copiar nem de usar. */
+        (status !== "expirado"
+          ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+          : "") + "</span>");
     } else {
       partes.push('<p class="detail-meta">Sem código: o desconto é aplicado na página da loja.</p>');
     }
     if (cupom.condicoes) partes.push('<p class="detail-meta"><strong>Condições:</strong> ' + esc(cupom.condicoes) + "</p>");
-    if (cupom.validade) partes.push('<p class="detail-meta"><strong>Validade:</strong> ' + esc(formatarData(cupom.validade) || cupom.validade) + "</p>");
-    if (cupom.conferido_em) partes.push('<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(cupom.conferido_em)) + "</p>");
+    partes.push(cupomMetaHTML(cupom));
     var fonte = fonteHTML(cupom);
     if (fonte) partes.push('<p class="detail-meta">' + fonte + "</p>");
-    if (cupom.status === "candidato") {
+    if (status === "candidato") {
       partes.push('<p class="detail-meta">Cupom candidato: encontrado fora da loja e <strong>não testado</strong>. Pode não funcionar — confira o desconto antes de pagar.</p>');
     }
-    if (cupom.status === "expirado") {
+    if (status === "expirado") {
       partes.push('<p class="detail-meta">Cupom encerrado, mantido só como histórico — não tente usar.</p>');
     }
-    if (destino.url && cupom.status !== "expirado") {
+    if (destino.url && status !== "expirado") {
       partes.push('<div class="detail-actions"><a class="btn btn-small btn-primary" href="' + esc(destino.url) +
         '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a></div>");
     }
@@ -418,7 +535,7 @@
       (loja.local ? '<span class="tag tag-local">Adicionado por você (neste aparelho)</span>' : "") +
       "</div>" +
       (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
-      "<p>" + seloHTML(statusDaLoja(loja)) + "</p>" +
+      "<p>" + seloComSignificadoHTML(statusDaLoja(loja)) + "</p>" +
       '<div class="detail-actions">' +
       (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
       (loja.url_cupons
@@ -431,7 +548,7 @@
 
     html += "<h3>Cupons</h3>";
     html += loja.cupons.length
-      ? loja.cupons.map(function (c) { return cupomDetalheHTML(loja, c); }).join("")
+      ? cuponsOrdenados(loja).map(function (c) { return cupomDetalheHTML(loja, c); }).join("")
       : '<p class="modal-note">Nenhum cupom confiável encontrado na última conferência. Se aparecer um, ele entra aqui com fonte e data.</p>';
 
     if (loja.ofertas.length) {
@@ -439,7 +556,8 @@
         var fonte = fonteHTML(oferta);
         return '<div class="detail-item"><h4>' + esc(oferta.titulo) + "</h4>" +
           (oferta.detalhe ? '<p class="detail-meta">' + esc(oferta.detalhe) + "</p>" : "") +
-          (oferta.conferido_em ? '<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</p>" : "") +
+          (oferta.conferido_em ? '<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</p>" +
+            '<p class="detail-meta"><strong>Validade:</strong> não informada pela fonte</p>' : "") +
           (fonte ? '<p class="detail-meta">' + fonte + "</p>" : "") + "</div>";
       }).join("");
     }
@@ -447,7 +565,7 @@
       html += '<h3>Observação</h3><p class="modal-note">' + esc(loja.observacao) + "</p>";
     }
     el["modal-conteudo"].innerHTML = html;
-    if (el.modal) el.modal.setAttribute("aria-label", "Detalhes de " + loja.nome);
+    /* Nome acessível do diálogo vem do h2#modal-titulo (aria-labelledby). */
     estado.ultimoFoco = document.activeElement;
     el["modal-backdrop"].hidden = false;
     document.body.style.overflow = "hidden";
@@ -541,7 +659,28 @@
   el.grade.addEventListener("click", tratarClique);
   el["modal-conteudo"].addEventListener("click", tratarClique);
 
-  /* ---------- abas e filtros ---------- */
+  /* ---------- abas, navegação e atalhos de adicionar ---------- */
+  var secaoAtual = "lojas";
+  function atualizarNavAtual() {
+    var emAdicionar = secaoAtual === "adicionar";
+    document.querySelectorAll("[data-nav-tab]").forEach(function (item) {
+      if (!emAdicionar && item.getAttribute("data-nav-tab") === estado.aba) {
+        item.setAttribute("aria-current", "page");
+      } else {
+        item.removeAttribute("aria-current");
+      }
+    });
+    if (el["bottom-add-btn"]) {
+      if (emAdicionar) el["bottom-add-btn"].setAttribute("aria-current", "page");
+      else el["bottom-add-btn"].removeAttribute("aria-current");
+    }
+    var resumo = el["add-menu"] ? el["add-menu"].querySelector("summary") : null;
+    if (resumo) {
+      resumo.classList.toggle("is-current", emAdicionar);
+      if (emAdicionar) resumo.setAttribute("aria-current", "page");
+      else resumo.removeAttribute("aria-current");
+    }
+  }
   function selecionarAba(nome) {
     estado.aba = nome;
     document.querySelectorAll(".tab").forEach(function (outra) {
@@ -549,7 +688,129 @@
       outra.classList.toggle("is-active", ativa);
       outra.setAttribute("aria-pressed", ativa ? "true" : "false");
     });
+    atualizarNavAtual();
   }
+
+  /* Barra inferior (celular) e topnav (desktop) trocam a aba e rolam
+     para a lista, sem recarregar a página. */
+  document.querySelectorAll("[data-nav-tab]").forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      secaoAtual = "lojas";
+      selecionarAba(item.getAttribute("data-nav-tab"));
+      renderizar();
+      rolarPara(document.getElementById("lojas"));
+      try { window.history.pushState(null, "", "#lojas"); } catch (err) { /* file:// sem histórico */ }
+    });
+  });
+
+  /* Atalhos de adicionar: cada um cai no formulário e no campo certo,
+     com destaque temporário do formulário. Loja e cupom dividem o
+     form-adicionar (nome/link são obrigatórios também para o cupom). */
+  var ATALHOS_ADICIONAR = {
+    loja: { formulario: "form-adicionar", campo: "add-nome" },
+    cupom: { formulario: "form-adicionar", campo: "add-cupom",
+             dica: "Cole o código do cupom aqui e preencha também o nome e o link da loja acima." },
+    instagram: { formulario: "form-instagram", campo: "ig-link" }
+  };
+  var destaqueTimer = null;
+  function irParaAdicionar(tipo) {
+    var atalho = ATALHOS_ADICIONAR[tipo] || ATALHOS_ADICIONAR.loja;
+    fecharFolhaAdicionar(false);
+    if (el["add-menu"]) el["add-menu"].removeAttribute("open");
+    secaoAtual = "adicionar";
+    atualizarNavAtual();
+    var formulario = document.getElementById(atalho.formulario);
+    var campo = document.getElementById(atalho.campo);
+    rolarPara(formulario);
+    if (formulario) {
+      formulario.classList.add("is-highlight");
+      window.clearTimeout(destaqueTimer);
+      destaqueTimer = window.setTimeout(function () {
+        formulario.classList.remove("is-highlight");
+      }, 2600);
+    }
+    if (atalho.dica && el["feedback-adicionar"]) {
+      el["feedback-adicionar"].textContent = atalho.dica;
+      el["feedback-adicionar"].classList.remove("is-error");
+    }
+    try { window.history.pushState(null, "", "#adicionar"); } catch (err) { /* file:// sem histórico */ }
+    window.setTimeout(function () {
+      if (campo) campo.focus({ preventScroll: true });
+    }, movimentoReduzido() ? 60 : 480);
+  }
+  document.querySelectorAll("[data-add-target]").forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.preventDefault();
+      irParaAdicionar(item.getAttribute("data-add-target"));
+    });
+  });
+
+  /* Folha de opções do botão Adicionar da barra inferior. */
+  var focoAntesFolha = null;
+  function abrirFolhaAdicionar() {
+    if (!el["add-sheet-backdrop"]) return;
+    focoAntesFolha = document.activeElement;
+    el["add-sheet-backdrop"].hidden = false;
+    if (el["bottom-add-btn"]) el["bottom-add-btn"].setAttribute("aria-expanded", "true");
+    var primeira = el["add-sheet"].querySelector(".add-sheet-option");
+    if (primeira) primeira.focus();
+  }
+  function fecharFolhaAdicionar(devolverFoco) {
+    if (!el["add-sheet-backdrop"] || el["add-sheet-backdrop"].hidden) return;
+    el["add-sheet-backdrop"].hidden = true;
+    if (el["bottom-add-btn"]) el["bottom-add-btn"].setAttribute("aria-expanded", "false");
+    if (devolverFoco && focoAntesFolha && focoAntesFolha.focus) focoAntesFolha.focus();
+  }
+  if (el["bottom-add-btn"]) el["bottom-add-btn"].addEventListener("click", abrirFolhaAdicionar);
+  if (el["add-sheet-fechar"]) {
+    el["add-sheet-fechar"].addEventListener("click", function () { fecharFolhaAdicionar(true); });
+  }
+  if (el["add-sheet-backdrop"]) {
+    el["add-sheet-backdrop"].addEventListener("click", function (e) {
+      if (e.target === el["add-sheet-backdrop"]) fecharFolhaAdicionar(true);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (el["add-sheet-backdrop"] && !el["add-sheet-backdrop"].hidden) {
+      if (e.key === "Escape") { fecharFolhaAdicionar(true); return; }
+      if (e.key === "Tab") {
+        var focaveis = el["add-sheet"].querySelectorAll("button:not([disabled])");
+        if (!focaveis.length) return;
+        var primeiro = focaveis[0];
+        var ultimo = focaveis[focaveis.length - 1];
+        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+      }
+      return;
+    }
+    if (e.key === "Escape" && el["add-menu"] && el["add-menu"].hasAttribute("open")) {
+      el["add-menu"].removeAttribute("open");
+      var resumo = el["add-menu"].querySelector("summary");
+      if (resumo) resumo.focus();
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (el["add-menu"] && el["add-menu"].hasAttribute("open") && !el["add-menu"].contains(e.target)) {
+      el["add-menu"].removeAttribute("open");
+    }
+  });
+
+  /* Estado ativo da navegação conforme a seção visível. */
+  if ("IntersectionObserver" in window) {
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        secaoAtual = entrada.target.id === "adicionar" ? "adicionar" : "lojas";
+        atualizarNavAtual();
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    ["lojas", "adicionar"].forEach(function (id) {
+      var secao = document.getElementById(id);
+      if (secao) observador.observe(secao);
+    });
+  }
+  atualizarNavAtual();
   document.querySelectorAll(".tab").forEach(function (aba) {
     aba.addEventListener("click", function () {
       selecionarAba(aba.getAttribute("data-tab"));
@@ -563,9 +824,13 @@
   if (el["filtro-status"]) el["filtro-status"].addEventListener("change", function () {
     estado.status = el["filtro-status"].value; renderizar();
   });
+  if (el["filtro-ordenacao"]) el["filtro-ordenacao"].addEventListener("change", function () {
+    estado.ordenacao = el["filtro-ordenacao"].value; renderizar();
+  });
   if (el["limpar-filtros"]) el["limpar-filtros"].addEventListener("click", function () {
-    estado.busca = ""; estado.categoria = ""; estado.status = "";
+    estado.busca = ""; estado.categoria = ""; estado.status = ""; estado.ordenacao = "relevancia";
     el.busca.value = ""; el["filtro-categoria"].value = ""; el["filtro-status"].value = "";
+    if (el["filtro-ordenacao"]) el["filtro-ordenacao"].value = "relevancia";
     renderizar();
   });
 
@@ -589,7 +854,9 @@
     feedbackEl.textContent = mensagem;
     feedbackEl.classList.remove("is-error");
     toast(mensagem);
-    document.getElementById("lojas").scrollIntoView({ behavior: "smooth" });
+    secaoAtual = "lojas";
+    atualizarNavAtual();
+    rolarPara(document.getElementById("lojas"));
   }
   function erroFormulario(feedbackEl, mensagem) {
     feedbackEl.textContent = mensagem;
@@ -670,7 +937,9 @@
   if (el["disclosure-afiliado"] && afiliadoAtivo()) {
     el["disclosure-afiliado"].textContent =
       "Links de afiliado: os botões do Mercado Livre usam o link de afiliado do Samuel. " +
-      "Comprar por ele pode gerar uma comissão, sem custo extra para você.";
+      "Comprar por ele pode gerar uma comissão, sem custo extra para você. " +
+      "A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, " +
+      "sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar.";
   }
 
   /* ---------- carregamento dos dados ---------- */

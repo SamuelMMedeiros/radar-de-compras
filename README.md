@@ -1,11 +1,15 @@
 # Radar de Compras
 
 Site de cupons e promoções criado a partir do painel **"Sites para compras"** do Samuel, seguindo o padrão dos outros sites dele (CineRadar / Football Radar):
-mobile-first, barra superior, cards clicáveis com detalhes, tema claro/escuro, placeholder
-desenhado sem emoji, SEO, privacidade/termos e disclosure de afiliado.
+mobile-first, barra superior no desktop e barra inferior no celular
+(Início/Marketplaces/Adicionar/Favoritos/Tema), cards clicáveis com detalhes,
+tema claro/escuro, placeholder desenhado sem emoji, SEO, privacidade/termos e
+disclosure de afiliado.
 
-**Estado em 2026-12-20:** construído e testado localmente; repositório público
-`SamuelMMedeiros/radar-de-compras` criado e publicação em andamento (GitHub + Netlify).
+**Estado em 2026-12-20:** publicado — código em
+`SamuelMMedeiros/radar-de-compras` (GitHub) e site no Netlify com deploy
+automático da branch `main`. Melhorias posteriores entram pelo mesmo fluxo:
+validar local, commit/push com aprovação do Samuel.
 
 ## O que tem
 
@@ -26,10 +30,14 @@ desenhado sem emoji, SEO, privacidade/termos e disclosure de afiliado.
 
 ### Selos de cupom (regra da casa)
 
-- **Confirmado** — publicado na própria loja/página oficial.
-- **Candidato não testado** — divulgado fora da loja (criador, agregador, notícia);
-  nunca é apresentado como garantido e não foi testado em checkout.
-- **Expirado** — validade vencida, mantido só como histórico.
+- **Confirmado** — publicado na própria loja/página oficial (página oficial de
+  cupons, página oficial da loja/ofertas ou perfil oficial), com data da
+  conferência. Só fonte oficial sustenta este selo.
+- **Candidato não testado** — divulgado fora da loja (criador, agregador, notícia)
+  ou personalizado por conta/app; nunca é apresentado como garantido e não foi
+  testado em checkout.
+- **Expirado** — validade vencida, vira expirado antes do push e fica só como
+  histórico.
 - **Sem cupom confiável** — nenhum código verificável na conferência.
 
 Na conferência de 2026-12-20: **19 lojas, 48 cupons (9 confirmados, 38 candidatos,
@@ -47,6 +55,26 @@ cupom e fonte) sai com `matt_word` e `matt_tool` junto, preservando a
 página de destino, com `rel="sponsored nofollow noopener noreferrer"` e
 disclosure de comissão no rodapé e junto aos cupons, sem custo extra para
 quem compra.
+
+**Janela de atribuição: 24 horas após o clique.** A compra precisa ser
+concluída em até 24 horas corridas depois que a pessoa entra pelo link de
+afiliado para contar para o Samuel. Na prática: clicou pelo Radar, saiu do
+app/site e voltou dentro dessas 24 horas, sem clicar em outro link de
+afiliado no caminho — a atribuição se mantém, sem precisar copiar o link de
+novo. Passadas as 24 horas, precisa clicar de novo pelo Radar. Exceção:
+lives do Mercado Livre têm regra própria de 7 dias (produto no carrinho
+durante a live, comprado em até 7 dias corridos).
+
+Fonte (conferência de 2026-12-20): a busca web não retornou a página oficial
+do Mercado Livre com a regra, então a confirmação direta em fonte oficial
+não foi obtida nesta rodada; as melhores fontes públicas encontradas citam
+os Termos e Condições do Programa de Afiliados e Criadores, cláusula 1.6
+(24 horas) e 1.6.1 (lives, 7 dias) — aff.social, "Afiliado Mercado Livre:
+como ser, regras e pagamento" (20/12/2026),
+https://www.affsocial.com.br/blog/afiliado-mercado-livre , e ecomafill,
+"Afiliado Mercado Livre: como funciona e 6 dicas",
+https://www.ecomafill.com.br/blog/afiliado-mercado-livre-como-funciona .
+Detalhe e limite da confirmação em `docs/verificacao-cupons.md`.
 
 ## Instagram: o que dá e o que não dá
 
@@ -99,17 +127,31 @@ radar-de-compras/
 
 ## Como atualizar os cupons
 
-1. Conferir as fontes públicas (páginas oficiais primeiro; agregador/notícia vira
-   candidato). Respeitar ToS e limites; se uma fonte bloquear, registrar e seguir —
+Processo reforçado em 2026-12-20 a pedido do Samuel (procurar direto dentro
+dos marketplaces e verificar a validade antes de publicar). Detalhe completo
+em [`docs/verificacao-cupons.md`](docs/verificacao-cupons.md); resumo:
+
+1. **Ordem de fontes**, parando na melhor fonte pública acessível:
+   (1) página oficial de cupons do marketplace/loja → (2) página oficial da
+   loja/ofertas → (3) perfil oficial da loja → (4) agregador/notícia/criador,
+   que só sustenta **candidato não testado**. Respeitar ToS e limites; se uma
+   fonte bloquear (conta/captcha/bot), registrar e descer para a próxima —
    sem contornar bloqueio e sem testar cupom em checkout com conta de ninguém.
-2. Editar o JSON da seção mantendo **ids estáveis** (chave da loja) e a chave do cupom
-   (código, ou título quando não há código): atualizar o existente em vez de duplicar;
-   vencido vira `expirado`, não some sem registro.
-3. Todo cupom/oferta leva `fonte_nome`, `fonte_url` e `conferido_em` (data da
-   conferência); `validade` quando a fonte informar.
-4. Rodar `python3 scripts/validar.py` até ficar verde e sem avisos (cupom vencido
-   marcado `expirado`, como o `LIVE1212` da Samsung, não gera aviso).
-5. Commit/push com aprovação do Samuel; o Netlify republica sozinho.
+2. **Conferir antes de publicar**: código exato (ou título/mecânica), desconto
+   e teto, condições (mínimo, categoria, primeira compra, app/site, pagamento),
+   `validade` quando a fonte informar (sem chutar data) e fonte + data da
+   conferência (`fonte_nome`, `fonte_url`, `conferido_em`, `url_destino`).
+3. **Regra de publicação**: `confirmado` **só** com fonte oficial da loja +
+   data da conferência; candidato sempre rotulado não testado; vencido vira
+   `expirado` na mesma rodada, **antes** do push, mantido como histórico.
+   Cupom personalizado por conta/app não é confirmável para todo mundo —
+   se entrar, entra como candidato com a condição escrita.
+4. Editar o JSON da seção mantendo **ids estáveis** (chave da loja) e a chave do cupom
+   (código, ou título quando não há código): atualizar o existente em vez de duplicar.
+5. Rodar `python3 scripts/validar.py` até ficar verde e sem avisos — validador
+   verde é obrigatório para publicar (cupom vencido marcado `expirado`, como o
+   `LIVE1212` da Samsung, não gera aviso).
+6. Commit/push com aprovação do Samuel; o Netlify republica sozinho.
 
 ## Como publicar (com o Samuel)
 
@@ -126,12 +168,17 @@ radar-de-compras/
 
 ## Sincronização com o painel e o cron atual
 
-Proposta (nada foi alterado nesta etapa): a checagem diária das ~10h30
-(America/Sao_Paulo) passa a alimentar **painel e site na mesma rodada** — confere as
+A checagem diária das ~10h30 (America/Sao_Paulo, cron
+`cupons-sites-para-compras`) alimenta **painel e site na mesma rodada** — confere as
 fontes, regenera os JSONs com ids estáveis sem duplicar, roda `scripts/validar.py`,
 atualiza os cards do painel "Sites para compras" e faz commit/push do site com
-aprovação do Samuel, avisando só novidade ou mudança relevante, como hoje. Cupom de
-fora da loja continua "Candidato" não testado nos dois lugares.
+aprovação do Samuel, avisando só novidade ou mudança relevante. Cupom de
+fora da loja continua "Candidato" não testado nos dois lugares. Em 2026-12-20 foi
+escrita uma **proposta de texto reforçado** para o corpo desse cron (procurar direto
+nas páginas oficiais de cupons primeiro, verificar validade/condições antes de
+publicar, regra confirmado/candidato/expirado, validador verde, limites) — texto
+pronto para colar em `docs/verificacao-cupons.md`, aguardando aplicação pelo agente
+principal; o cron em si não foi alterado por esta frente.
 
 ## Como este site foi construído (estrutura de agentes)
 

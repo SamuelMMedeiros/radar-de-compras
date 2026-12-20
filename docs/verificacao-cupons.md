@@ -1,0 +1,151 @@
+# Verificação de cupons — processo reforçado
+
+Documento criado em 2026-12-20 a partir do pedido do Samuel: procurar cupons
+diretamente dentro dos marketplaces e verificar a validade antes de publicar
+no Radar de Compras. Sim, fica melhor — com os limites honestos abaixo.
+Este processo vale para a checagem diária (~10h30 America/Sao_Paulo, cron
+`cupons-sites-para-compras`), que atualiza o painel "Sites para compras" e os
+JSONs do Radar na mesma rodada.
+
+## Ordem de fontes (sempre nesta ordem)
+
+Para cada loja/marketplace, procurar nesta ordem e parar na melhor fonte
+pública acessível:
+
+1. **Página oficial de cupons do marketplace/loja** (ex.: central/página de
+   cupons da própria loja). É a fonte mais forte: cupom achado aqui, com
+   condições e validade legíveis, pode entrar como **confirmado**.
+2. **Página oficial da loja / ofertas** (home, página de promoções, banner
+   oficial da campanha). Também pode sustentar **confirmado**, se código,
+   desconto, condições e prazo estiverem legíveis na própria página.
+3. **Perfil oficial da loja** (Instagram/Facebook verificado da marca).
+   Publicação do perfil oficial pode sustentar **confirmado** nas mesmas
+   condições; story efêmero sem prazo legível não sustenta validade —
+   registrar sem inventar data.
+4. **Agregador, notícia ou criador** (site de cupons, matéria, post de
+   criador/influenciador). Serve para descobrir o cupom, mas entra **só como
+   candidato não testado**, mesmo que o agregador diga "verificado".
+
+Se uma fonte de cima bloquear (conta, captcha, bloqueio de bot), registrar o
+bloqueio e descer para a próxima — sem contornar bloqueio, sem insistir em
+rajada e respeitando os Termos de Uso da loja.
+
+## O que conferir antes de publicar
+
+Nenhum cupom entra no painel nem no site sem conferir, na fonte:
+
+- **Código** exato (ou, sem código, o título/mecânica da oferta);
+- **Desconto** (percentual ou valor, e teto se houver);
+- **Condições** (valor mínimo, categoria/produtos elegíveis, primeira compra,
+  app/site, forma de pagamento, limite por conta — o que a fonte disser);
+- **Validade/prazo** (`validade`), quando a fonte informar; se não informar,
+  deixar sem validade em vez de chutar data;
+- **Fonte e data da conferência**: `fonte_nome`, `fonte_url` e `conferido_em`
+  preenchidos em todo cupom/oferta, junto de `url_destino` quando houver.
+
+## Regra de publicação
+
+- **Confirmado SÓ com fonte oficial da loja + data da conferência**
+  (página oficial de cupons, página oficial da loja/ofertas ou perfil
+  oficial, com `conferido_em` do dia). Sem fonte oficial legível, não é
+  confirmado — por mais confiável que o agregador pareça.
+- **Candidato sempre rotulado "não testado"**: cupom de agregador, notícia ou
+  criador aparece como candidato, nunca como garantido.
+- **Vencido vira `expirado` ANTES do push**: na mesma rodada, todo cupom com
+  `validade` anterior à data da conferência muda para `expirado` (histórico,
+  não some sem registro) antes de qualquer commit/push.
+- **`scripts/validar.py` verde é obrigatório**: rodar
+  `python3 scripts/validar.py` e só publicar com ele verde e sem avisos
+  (ele já erra se `validade` < `conferido_em` sem status `expirado`).
+- **Ids estáveis, sem duplicar**: manter a chave da loja e a chave do cupom
+  (código, ou título quando não há código); atualizar o existente em vez de
+  criar outro igual. O mesmo vale para o painel "Sites para compras".
+- **Push só com aprovação do Samuel**; avisar só novidade ou mudança
+  relevante, sem repetir a mesma oferta.
+
+## Limites honestos (o que não dá para confirmar)
+
+- **Página oficial que exige conta ou captcha não dá para confirmar
+  publicamente.** Vários marketplaces mostram a página de cupons só logado
+  ou bloqueiam a leitura pública; nesse caso o cupom deles entra como
+  candidato (com a fonte de onde veio) ou fica fora — nunca como confirmado
+  por presunção. Ver `docs/pesquisa-marketplaces.md`.
+- **Cupom personalizado por conta/app não é confirmável para todo mundo.**
+  Cupom que aparece só na conta de uma pessoa, só no app ou só para um
+  segmento pode não existir para outro visitante; se entrar, entra como
+  candidato com essa condição escrita, nunca como confirmado geral.
+- **Nunca testar em checkout/carrinho com conta de ninguém** — nem a do
+  Samuel, nem de terceiro. "Confirmado" aqui significa "publicado pela loja
+  oficial na data da conferência", não "testado numa compra".
+- **Respeitar bloqueios e ToS**: se a loja bloquear a leitura pública,
+  registrar (loja, data, tipo de bloqueio) e seguir para a próxima fonte/loja.
+  Sem contornar captcha, sem robô de clique, sem raspar em volume.
+
+## Janela de atribuição do afiliado Mercado Livre
+
+**Regra prática: 24 horas corridas após o clique.** A compra precisa ser
+concluída em até 24 horas depois que a pessoa entra pelo link de afiliado
+para contar para o Samuel. Em linguagem simples: se a pessoa clicar pelo
+Radar, sair do app/site e voltar depois **dentro dessas 24 horas**, sem
+clicar em outro link de afiliado no caminho, a atribuição se mantém e ela
+não precisa copiar o link de novo. **Passadas as 24 horas, precisa clicar de
+novo pelo Radar** para a compra voltar a contar. Exceção conhecida: lives do
+Mercado Livre têm regra própria de 7 dias (produto colocado no carrinho
+durante a live e comprado em até 7 dias corridos).
+
+**Fonte e limite da confirmação (2026-12-20):** a busca web desta frente
+**não retornou a página oficial** do Mercado Livre/Central de Ajuda com a
+regra (a busca restrita ao domínio oficial voltou sem resultados), então a
+confirmação direta em fonte oficial **não foi obtida nesta rodada**. As
+melhores fontes públicas encontradas citam expressamente os Termos e
+Condições do Programa de Afiliados e Criadores, cláusula 1.6 (Transação
+Válida: compra concluída em até 24 horas corridas após o acesso pelo link;
+lives na cláusula 1.6.1, 7 dias):
+
+- aff.social — "Afiliado Mercado Livre: como ser, regras e pagamento"
+  (publicado em 20/12/2026): https://www.affsocial.com.br/blog/afiliado-mercado-livre
+- ecomafill — "Afiliado Mercado Livre: como funciona e 6 dicas" (cita as
+  cláusulas 1.6 e 1.6.1 dos Termos):
+  https://www.ecomafill.com.br/blog/afiliado-mercado-livre-como-funciona
+
+Várias fontes independentes concordam no prazo de 24 horas e na exceção das
+lives. O detalhe "último clique de afiliado leva" não foi confirmado
+expressamente nessas fontes (uma delas nota que os Termos não descrevem
+divisão entre afiliados); por isso a orientação segura é a de cima: dentro
+de 24h sem clicar em outro link de afiliado mantém; depois disso, clicar de
+novo pelo Radar. Quando der, conferir a cláusula 1.6 direto nos Termos
+oficiais (Central de Ajuda / Portal do Afiliado) e atualizar esta seção com
+a URL oficial.
+
+## Proposta de texto para o cron diário (aguardando aplicação)
+
+> **Status:** proposta escrita em 2026-12-20 pela frente de
+> processo/documentação. **Não foi aplicada** — quem aplica no corpo do job
+> `cupons-sites-para-compras` é o agente principal, com o Samuel ciente.
+> Bloco pronto para colar:
+
+```text
+VERIFICAÇÃO DE CUPONS — PROCESSO REFORÇADO (Radar de Compras + painel "Sites para compras")
+
+Na checagem diária, para cada loja/marketplace, procure cupons DIRETAMENTE nas fontes oficiais primeiro, nesta ordem, e pare na melhor fonte pública acessível:
+1) página oficial de cupons do marketplace/loja;
+2) página oficial da loja/ofertas (home, promoções, banner oficial da campanha);
+3) perfil oficial da loja (Instagram/Facebook verificado);
+4) só então agregador, notícia ou criador — e cupom vindo daí entra SOMENTE como candidato não testado, mesmo que o agregador diga "verificado".
+
+Antes de publicar qualquer cupom (painel ou JSONs do Radar), confira na fonte: código exato (ou título/mecânica quando não houver código), desconto e teto, condições (valor mínimo, categoria/produtos, primeira compra, app/site, pagamento, limite por conta), validade/prazo quando a fonte informar (sem chutar data quando não informar), e registre fonte_nome, fonte_url, conferido_em (data da conferência) e url_destino quando houver.
+
+Regra de publicação:
+- "confirmado" SÓ com fonte oficial da loja (itens 1 a 3 acima) + data da conferência. Sem fonte oficial legível, não é confirmado.
+- "candidato" sempre rotulado como não testado, nunca como garantido.
+- Cupom com validade vencida vira "expirado" na mesma rodada, ANTES de qualquer push (mantido como histórico, não some sem registro).
+- Rode python3 scripts/validar.py e só publique com o validador verde e sem avisos.
+- Mantenha ids estáveis (chave da loja e chave do cupom = código ou título): atualize o existente, nunca duplique. Painel e site atualizados na mesma rodada, com o mesmo status nos dois lugares.
+- Push no GitHub só com aprovação do Samuel. Avise só novidade ou mudança relevante, sem repetir a mesma oferta.
+
+Limites (não prometer o que não dá):
+- Página oficial que exige conta ou captcha não dá para confirmar publicamente: registre o bloqueio e o cupom entra como candidato (com a fonte de onde veio) ou fica fora — nunca confirmado por presunção.
+- Cupom personalizado por conta/app/segmento não é confirmável para todo mundo: se entrar, entra como candidato com essa condição escrita.
+- Nunca teste cupom em checkout/carrinho com conta de ninguém (nem a do Samuel). "Confirmado" = publicado pela loja oficial na data da conferência, não testado numa compra.
+- Respeite bloqueios e os Termos de Uso das lojas: sem contornar captcha, sem robô de clique, sem raspar em volume. Bloqueou, registra (loja, data, tipo de bloqueio) e segue para a próxima fonte/loja.
+```

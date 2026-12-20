@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Radar de Compras — cupons e promoções conferidos</title>
   <meta name="description" content="Radar de Compras: cupons e promoções dos seus sites, dos principais marketplaces do Brasil e de anunciantes do Instagram, com fonte e data de conferência. Cupom candidato é marcado como não testado.">
   <meta name="theme-color" content="#2563eb">
@@ -34,11 +34,34 @@
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="#lojas">Lojas e cupons</a>
-        <a href="#adicionar">Adicionar</a>
-        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+        <a href="#lojas" data-nav-tab="todos" aria-current="page">Lojas e cupons</a>
+        <a href="#lojas" data-nav-tab="meu-site">Meus sites</a>
+        <a href="#lojas" data-nav-tab="marketplace">Marketplaces</a>
+        <a href="#lojas" data-nav-tab="anunciante-instagram">Instagram</a>
+        <a href="#lojas" data-nav-tab="favoritos">Favoritos</a>
+        <details class="add-menu" id="add-menu">
+          <summary aria-label="Adicionar loja, link, cupom ou anúncio do Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
+            Adicionar
+          </summary>
+          <div class="add-menu-panel" role="group" aria-label="O que você quer adicionar?">
+            <a href="#adicionar" data-add-target="loja">
+              <strong>Adicionar loja</strong>
+              <span>Nome e link de uma loja ou anunciante</span>
+            </a>
+            <a href="#adicionar" data-add-target="cupom">
+              <strong>Adicionar link ou cupom</strong>
+              <span>Código de cupom com o link da loja</span>
+            </a>
+            <a href="#adicionar" data-add-target="instagram">
+              <strong>Vi um anúncio no Instagram</strong>
+              <span>Guardar o link do anúncio ou post</span>
+            </a>
+          </div>
+        </details>
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
-          <span id="theme-toggle-label">Tema escuro</span>
+          <span class="theme-toggle-label">Tema escuro</span>
         </button>
       </nav>
     </div>
@@ -86,8 +109,23 @@
             <option value="sem-cupom">Sem cupom</option>
           </select>
         </div>
+        <div class="field">
+          <label for="filtro-ordenacao">Ordenar por</label>
+          <select id="filtro-ordenacao" name="ordenacao">
+            <option value="relevancia">Confirmado e validade próxima</option>
+            <option value="validade">Validade mais próxima</option>
+            <option value="conferencia">Conferido recentemente</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </div>
         <button type="button" id="limpar-filtros" class="btn btn-ghost">Limpar filtros</button>
       </form>
+
+      <div class="seal-legend" aria-label="O que cada selo de cupom significa">
+        <span class="seal-legend-item"><span class="seal seal-confirmado">Confirmado</span> visto na página oficial da loja na data da conferência</span>
+        <span class="seal-legend-item"><span class="seal seal-candidato">Candidato não testado</span> fonte externa, sem teste em checkout</span>
+        <span class="seal-legend-item"><span class="seal seal-expirado">Expirado</span> validade vencida, só como histórico</span>
+      </div>
 
       <p class="result-count" id="contador" role="status" aria-live="polite"></p>
       <div id="estado" class="estado" hidden></div>
@@ -97,6 +135,12 @@
     <section id="adicionar" class="add-section" aria-labelledby="titulo-adicionar">
       <h2 id="titulo-adicionar">Adicionar</h2>
       <p class="add-intro">O que você adicionar aqui fica salvo <strong>só neste aparelho</strong> (no navegador) e aparece junto aos cards, marcado como “Adicionado por você (neste aparelho)”. Nada é enviado para servidor nenhum.</p>
+
+      <div class="add-shortcuts" role="group" aria-label="Atalhos para adicionar">
+        <button type="button" class="btn" data-add-target="loja">Adicionar loja</button>
+        <button type="button" class="btn" data-add-target="cupom">Adicionar link ou cupom</button>
+        <button type="button" class="btn" data-add-target="instagram">Vi um anúncio no Instagram</button>
+      </div>
 
       <div class="add-grid">
         <form id="form-adicionar" class="add-card" aria-labelledby="titulo-form-site">
@@ -165,17 +209,68 @@
   <footer class="footer">
     <div class="footer-inner">
       <p><strong>Radar de Compras.</strong> Cupons candidatos são achados de fora da loja e <strong>não foram testados</strong> — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
-      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para o Samuel, sem custo extra para você. Enquanto ele não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
+      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para o Samuel, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
-        <a href="#adicionar">Adicionar site ou anúncio</a>
+        <a href="#adicionar" data-add-target="loja">Adicionar site ou anúncio</a>
       </nav>
     </div>
   </footer>
 
+  <nav class="bottom-nav" aria-label="Navegação principal do celular">
+    <a class="bottom-nav-item" href="#lojas" data-nav-tab="todos" aria-current="page" aria-label="Início: todas as lojas e cupons">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span>Início</span>
+    </a>
+    <a class="bottom-nav-item" href="#lojas" data-nav-tab="marketplace" aria-label="Marketplaces">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 5.6 4h12.8L20 7.5M4 7.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V7.5M4 7.5h16M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span>Marketplaces</span>
+    </a>
+    <button type="button" class="bottom-nav-item bottom-nav-add" id="bottom-add-btn" aria-haspopup="dialog" aria-controls="add-sheet" aria-expanded="false" aria-label="Adicionar loja, link, cupom ou anúncio do Instagram">
+      <span class="bottom-nav-add-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg>
+      </span>
+      <span>Adicionar</span>
+    </button>
+    <a class="bottom-nav-item" href="#lojas" data-nav-tab="favoritos" aria-label="Favoritos">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <span>Favoritos</span>
+    </a>
+    <button type="button" class="bottom-nav-item theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
+      <span class="theme-toggle-label">Tema escuro</span>
+    </button>
+  </nav>
+
+  <div id="add-sheet-backdrop" class="add-sheet-backdrop" hidden>
+    <div id="add-sheet" class="add-sheet" role="dialog" aria-modal="true" aria-labelledby="titulo-add-sheet">
+      <div class="add-sheet-head">
+        <h2 id="titulo-add-sheet">O que você quer adicionar?</h2>
+        <button type="button" id="add-sheet-fechar" class="icon-btn add-sheet-close" aria-label="Fechar opções de adicionar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+      <p class="add-sheet-note">Fica salvo só neste aparelho, junto aos cards.</p>
+      <div class="add-sheet-options">
+        <button type="button" class="add-sheet-option" data-add-target="loja">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 5.6 4h12.8L20 7.5M4 7.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V7.5M4 7.5h16M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span><strong>Adicionar loja</strong><small>Nome e link de uma loja ou anunciante</small></span>
+        </button>
+        <button type="button" class="add-sheet-option" data-add-target="cupom">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M13.5 7v2M13.5 11v2M13.5 15v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          <span><strong>Adicionar link ou cupom</strong><small>Código de cupom com o link da loja</small></span>
+        </button>
+        <button type="button" class="add-sheet-option" data-add-target="instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"></circle></svg>
+          <span><strong>Vi um anúncio no Instagram</strong><small>Guardar o link do anúncio ou post</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-backdrop" class="modal-backdrop" hidden>
-    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Detalhes da loja">
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <button type="button" id="modal-fechar" class="icon-btn modal-close" aria-label="Fechar detalhes">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
       </button>
