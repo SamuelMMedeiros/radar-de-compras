@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Radar de Compras">
+  <title>Radar de Compras</title>
+  <!-- Marca própria: etiqueta de preço (cupom) apontando para o canto
+       superior direito, com os anéis do radar recortados dentro dela,
+       varredura âmbar e o ponto da oferta detectada. O furo da etiqueta
+       é o centro do radar. Azul #2563eb lê sobre fundo claro e sobre a
+       superfície escura do tema; âmbar #fbbf24 é o sinal de detecção. -->
+  <defs>
+    <clipPath id="etiqueta">
+      <path d="M41 8h10q5 0 5 5v10q0 5-3.5 8.5L31.5 52.5Q28 56 24.5 52.5L11.5 39.5Q8 36 11.5 32.5L32.5 11.5Q36 8 41 8Z"/>
+    </clipPath>
+  </defs>
+  <path d="M41 8h10q5 0 5 5v10q0 5-3.5 8.5L31.5 52.5Q28 56 24.5 52.5L11.5 39.5Q8 36 11.5 32.5L32.5 11.5Q36 8 41 8Z" fill="#2563eb"/>
+  <g clip-path="url(#etiqueta)">
+    <path d="M36 8h20v20L46 18Z" fill="#ffffff" opacity="0.08"/>
+    <path d="M33 18a13 13 0 0 0 13 13" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
+    <path d="M24 18a22 22 0 0 0 22 22" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
+    <path d="M17.5 26.5 34.5 43.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6.5" opacity="0.65"/>
+    <path d="M46 18 33.5 30.5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="33.5" cy="30.5" r="3.8" fill="#fbbf24" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="46" cy="18" r="4.6" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+</svg>

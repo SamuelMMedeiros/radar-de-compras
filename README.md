@@ -7,7 +7,8 @@ vão sendo adicionadas aos poucos, loja a loja, e ficam **só no aparelho**
 (`localStorage`). A única loja fixa é o **Mercado Livre** (link de
 afiliado, ver abaixo).
 
-Mobile-first, tema claro/escuro, placeholder desenhado sem emoji, SEO,
+Mobile-first, tema claro/escuro, marca própria (etiqueta + radar,
+ver [`docs/marca-logo.md`](docs/marca-logo.md)) sem emoji, SEO,
 privacidade/termos e disclosure de afiliado sem nome pessoal — seguindo o
 padrão dos outros sites de quem mantém o site (CineRadar / Football Radar).
 
@@ -222,7 +223,7 @@ radar-de-compras/
 ├── manifest.webmanifest · sw.js            ← PWA instalável + share target
 ├── assets/css/styles.css
 ├── assets/js/app.js · config.js · tema.js · pwa.js  ← config.js = ponto único do afiliado
-├── assets/img/placeholder.svg · favicon.svg · ícones PNG do manifest
+├── assets/img/logo.svg · favicon.svg · og.png · ícones PNG do manifest
 ├── data/meus-sites.json · marketplaces.json · anunciantes-instagram.json
 │                                           ← diretório interno (base de cupons), não vitrine
 ├── data/schema.json                        ← JSON Schema do contrato de dados

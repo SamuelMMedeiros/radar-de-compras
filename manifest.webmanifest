@@ -1,0 +1,53 @@
+{
+  "name": "Radar de Compras",
+  "short_name": "Radar Compras",
+  "description": "Cupons e ofertas de marketplaces e lojas com condições e validade conferidas, e extração de produto a partir de link colado ou compartilhado.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2563eb",
+  "background_color": "#f4f6fb",
+  "categories": [
+    "shopping",
+    "finance"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/assets/img/logo.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/assets/img/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/assets/img/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/assets/img/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "enctype": "application/x-www-form-urlencoded",
+    "method": "GET",
+    "params": {
+      "text": "text",
+      "title": "title",
+      "url": "url"
+    }
+  }
+}

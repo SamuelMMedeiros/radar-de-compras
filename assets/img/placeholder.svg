@@ -1,15 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Ilustração de radar com sacola de compras">
-  <rect width="320" height="200" rx="16" fill="#e8eef7"/>
-  <circle cx="160" cy="104" r="78" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.25"/>
-  <circle cx="160" cy="104" r="54" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.45"/>
-  <circle cx="160" cy="104" r="30" fill="none" stroke="#2563eb" stroke-width="3" opacity="0.7"/>
-  <path d="M160 104 L226 48" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="160" cy="104" r="7" fill="#2563eb"/>
-  <circle cx="214" cy="70" r="6" fill="#f59e0b"/>
-  <circle cx="112" cy="140" r="5" fill="#16a34a"/>
-  <g transform="translate(138 82)">
-    <path d="M6 14 h32 l-3 30 a4 4 0 0 1-4 4 H13 a4 4 0 0 1-4-4 Z" fill="#ffffff" stroke="#1e3a5f" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M15 14 v-3 a7 7 0 0 1 14 0 v3" fill="none" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/>
-    <path d="M15 28 l4 4 8-9" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Marca do Radar de Compras">
+  <!-- Arte de reserva com a marca (etiqueta + radar), para qualquer
+       referência antiga a este arquivo continuar com a identidade nova.
+       Os cards da home usam a inicial da loja, não esta imagem. -->
+  <rect width="320" height="200" rx="16" fill="#16233a"/>
+  <g fill="none" stroke="#ffffff" opacity="0.14">
+    <circle cx="262" cy="34" r="34" stroke-width="3"/>
+    <circle cx="262" cy="34" r="62" stroke-width="3"/>
+    <circle cx="262" cy="34" r="90" stroke-width="3"/>
+  </g>
+  <g transform="translate(96 36) scale(2)">
+    <defs>
+      <clipPath id="etiqueta">
+        <path d="M41 8h10q5 0 5 5v10q0 5-3.5 8.5L31.5 52.5Q28 56 24.5 52.5L11.5 39.5Q8 36 11.5 32.5L32.5 11.5Q36 8 41 8Z"/>
+      </clipPath>
+    </defs>
+    <path d="M41 8h10q5 0 5 5v10q0 5-3.5 8.5L31.5 52.5Q28 56 24.5 52.5L11.5 39.5Q8 36 11.5 32.5L32.5 11.5Q36 8 41 8Z" fill="#2563eb"/>
+    <g clip-path="url(#etiqueta)">
+      <path d="M36 8h20v20L46 18Z" fill="#ffffff" opacity="0.08"/>
+      <path d="M33 18a13 13 0 0 0 13 13" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.9"/>
+      <path d="M24 18a22 22 0 0 0 22 22" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.45"/>
+      <path d="M17.5 26.5 34.5 43.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 6.5" opacity="0.65"/>
+      <path d="M46 18 33.5 30.5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <circle cx="33.5" cy="30.5" r="3.8" fill="#fbbf24" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="46" cy="18" r="4.6" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
   </g>
 </svg>

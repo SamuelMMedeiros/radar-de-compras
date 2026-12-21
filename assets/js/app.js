@@ -1788,8 +1788,30 @@
     var letra = texto(nome).charAt(0).toUpperCase();
     return letra || "L";
   }
+  /* Cor da loja: paleta própria (classes marca-cor-0..7 no CSS, todas
+     com texto branco em contraste AA), escolhida de forma determinística
+     pelo id — a mesma loja tem sempre a mesma cor, sem fingir que é a
+     cor oficial da marca dela. Mercado Livre, fixo no Radar, usa o
+     amarelo conhecido com texto escuro. Sem style inline (CSP). */
+  function classeCorLoja(loja) {
+    if (loja.id === ID_MERCADO_LIVRE) return "marca-cor-ml";
+    var chave = texto(loja.id) || texto(loja.nome);
+    var soma = 0;
+    for (var i = 0; i < chave.length; i++) soma += chave.charCodeAt(i) * (i + 1);
+    return "marca-cor-" + (soma % 8);
+  }
   function avatarLojaHTML(loja) {
-    return '<span class="loja-avatar" aria-hidden="true">' + esc(inicialLoja(loja.nome)) + "</span>";
+    return '<span class="loja-avatar ' + classeCorLoja(loja) + '" aria-hidden="true">' +
+      esc(inicialLoja(loja.nome)) + "</span>";
+  }
+  /* Arte do card sem foto inventada: inicial grande da loja sobre a cor
+     dela, com anéis de radar desenhados em CSS. Decorativa (aria-hidden):
+     o nome da loja já está em texto no card. */
+  function marcaLojaHTML(loja, classeExtra) {
+    return '<span class="marca-loja ' + classeCorLoja(loja) +
+      (classeExtra ? " " + classeExtra : "") + '" aria-hidden="true">' +
+      '<span class="marca-loja-inicial">' + esc(inicialLoja(loja.nome)) + "</span>" +
+      '<span class="marca-loja-nome">' + esc(loja.nome) + "</span></span>";
   }
   /* Linha da loja no card: nome (abre detalhes) + salvar com um toque. */
   function lojaLinhaHTML(loja) {
@@ -1877,8 +1899,7 @@
     var fonte = fonteHTML(oferta);
     return '<article class="feed-card">' +
       '<div class="feed-topo">' +
-        '<div class="feed-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
-          'width="320" height="200" loading="lazy"></div>' +
+        '<div class="feed-media">' + marcaLojaHTML(loja, "marca-loja-pequena") + "</div>" +
         '<div class="feed-cabeca">' + lojaLinhaHTML(loja) +
           "<h3>" + esc(oferta.titulo) + "</h3>" +
           '<span class="seal-row"><span class="seal seal-oferta">Promoção</span>' +
@@ -1899,8 +1920,7 @@
     var loja = item.loja;
     if (item.tipo === "oferta") {
       return '<article class="destaque-card">' +
-        '<div class="destaque-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
-          'width="320" height="200" loading="lazy">' +
+        '<div class="destaque-media">' + marcaLojaHTML(loja) +
           '<span class="destaque-badge">Promoção</span></div>' +
         '<div class="destaque-corpo">' + lojaLinhaHTML(loja) +
           "<h3>" + esc(item.oferta.titulo) + "</h3>" +
@@ -1912,8 +1932,7 @@
     var status = statusEfetivo(cupom);
     var destino = destinoCupom(loja, cupom);
     return '<article class="destaque-card">' +
-      '<div class="destaque-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
-        'width="320" height="200" loading="lazy">' +
+      '<div class="destaque-media">' + marcaLojaHTML(loja) +
         (cupom.desconto
           ? '<span class="destaque-badge">' + esc(cupom.desconto) + "</span>" : "") +
       "</div>" +
@@ -1940,7 +1959,8 @@
     var melhor = validos[0] || null;
     var salva = lojaEstaSalva(loja);
     return '<article class="loja-card">' +
-      '<div class="loja-card-topo"><span class="loja-avatar loja-avatar-grande" aria-hidden="true">' +
+      '<div class="loja-card-topo"><span class="loja-avatar loja-avatar-grande ' +
+        classeCorLoja(loja) + '" aria-hidden="true">' +
         esc(inicialLoja(loja.nome)) + "</span>" +
         '<div class="loja-card-nome"><h3>' + esc(loja.nome) + "</h3>" +
         '<p class="card-dominio">' + esc(dominioDeUrl(loja.url)) + "</p></div></div>" +

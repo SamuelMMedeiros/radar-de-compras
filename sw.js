@@ -19,14 +19,14 @@
 // network-first e asset versionado é imutável por URL. Um SW novo assumindo
 // na hora não mistura versões; ele só troca a estratégia de cache.
 
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL_CACHE = `radar-shell-${VERSION}`; // páginas HTML (casca)
 const ASSETS_CACHE = `radar-assets-${VERSION}`; // CSS/JS/img/manifest/ícones
 const DATA_CACHE = `radar-data-${VERSION}`; // data/*.json (última cópia vista)
 const CURRENT_CACHES = [SHELL_CACHE, ASSETS_CACHE, DATA_CACHE];
 
 // Versão dos assets precacheados — tem que ser a mesma do ?v= no index.html.
-const ASSET_VERSION = '20261220r';
+const ASSET_VERSION = '20261220s';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -42,7 +42,8 @@ const PRECACHE_URLS = [
   `/assets/js/recursos.js?v=${ASSET_VERSION}`,
   `/assets/js/botao-flutuante.js?v=${ASSET_VERSION}`,
   `/assets/img/favicon.svg?v=${ASSET_VERSION}`,
-  `/assets/img/placeholder.svg?v=${ASSET_VERSION}`,
+  `/assets/img/logo.svg?v=${ASSET_VERSION}`,
+  `/assets/img/favicon-32.png?v=${ASSET_VERSION}`,
   '/manifest.webmanifest',
   // Os ícones do manifest entram dinamicamente no install (lidos do próprio
   // manifest), para este arquivo não precisar adivinhar nome de ícone.
