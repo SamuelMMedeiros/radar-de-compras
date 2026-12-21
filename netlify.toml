@@ -9,20 +9,25 @@
 [build]
   publish = "."
   # Sem "command": não há build. O que está no GitHub é o que vai ao ar.
+  # Função serverless de extração de produto colado pelo usuário
+  # (POST /.netlify/functions/extrair — ver netlify/functions/extrair.js).
+  functions = "netlify/functions"
 
 # ---------------------------------------------------------------------------
 # Segurança — vale para tudo
 # ---------------------------------------------------------------------------
-# CSP estrita, compatível com front sem script/style inline e sem recursos
-# externos: JS e CSS só de assets/ do próprio domínio, imagens só do próprio
-# domínio ou data: (placeholder desenhado), fetch só para o próprio domínio
-# (os data/*.json). Se um dia entrar fonte/logo/API externa ou Supabase, a
-# origem nova precisa ser adicionada aqui de propósito — nunca liberar com
-# 'unsafe-inline' para "fazer funcionar".
+# CSP estrita, compatível com front sem script/style inline: JS e CSS só de
+# assets/ do próprio domínio, fetch só para o próprio domínio (os
+# data/*.json e a função /.netlify/functions/extrair). Única abertura:
+# img-src aceita https: para o card mostrar a foto do produto extraído do
+# link que o usuário colou (a imagem mora no CDN da loja); imagem não executa
+# código e o restante continua fechado — script-src/connect-src seguem 'self'.
+# Se um dia entrar fonte/logo/API externa ou Supabase, a origem nova precisa
+# ser adicionada aqui de propósito — nunca liberar com 'unsafe-inline'.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"

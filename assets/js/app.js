@@ -14,6 +14,9 @@
   var LS_FAVORITOS = "radar_favoritos_v1";
   var LS_LOCAIS = "radar_itens_locais_v1";
   var LS_TEMA = "radar_tema_v1";
+  /* Produtos colados na barra de link: chave própria, só neste aparelho. */
+  var LS_PRODUTOS = "radar-produtos";
+  var FUNCAO_EXTRAIR = "/.netlify/functions/extrair";
 
   var SELOS = {
     "confirmado": "Confirmado",
@@ -45,10 +48,13 @@
     ordenacao: "relevancia",
     favoritos: lerJSON(LS_FAVORITOS, []),
     locais: lerJSON(LS_LOCAIS, []),
+    produtos: lerJSON(LS_PRODUTOS, []),
+    dadosCarregados: false,
     ultimoFoco: null
   };
   if (!Array.isArray(estado.favoritos)) estado.favoritos = [];
   if (!Array.isArray(estado.locais)) estado.locais = [];
+  if (!Array.isArray(estado.produtos)) estado.produtos = [];
 
   var el = {};
   ["grade", "estado", "contador", "atualizado-em", "busca", "filtro-categoria",
@@ -56,7 +62,10 @@
    "modal-conteudo", "modal-fechar", "toast",
    "form-adicionar", "form-instagram", "feedback-adicionar", "feedback-instagram",
    "disclosure-afiliado", "add-menu", "bottom-add-btn", "add-sheet-backdrop",
-   "add-sheet", "add-sheet-fechar"].forEach(function (id) {
+   "add-sheet", "add-sheet-fechar",
+   "form-link", "link-produto", "colar-link", "achar-cupons", "feedback-link",
+   "reserva-manual", "reserva-nome", "reserva-salvar", "reserva-cancelar",
+   "seus-produtos", "grade-produtos", "titulo-produtos"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -826,7 +835,20 @@
       if (!el["modal-backdrop"].hidden) fecharModal();
       preencherCategorias();
       renderizar();
+      renderizarProdutos();
       toast("Item removido deste aparelho.");
+      return;
+    }
+    var removerProduto = e.target.closest("[data-remover-produto]");
+    if (removerProduto) {
+      e.stopPropagation();
+      removerProdutoSalvo(removerProduto.getAttribute("data-remover-produto"));
+      return;
+    }
+    var salvarLoja = e.target.closest("[data-salvar-loja-produto]");
+    if (salvarLoja) {
+      e.stopPropagation();
+      salvarLojaDoProduto(salvarLoja.getAttribute("data-salvar-loja-produto"));
       return;
     }
     var detalhes = e.target.closest("[data-detalhes]");
@@ -836,6 +858,7 @@
   }
   el.grade.addEventListener("click", tratarClique);
   el["modal-conteudo"].addEventListener("click", tratarClique);
+  if (el["grade-produtos"]) el["grade-produtos"].addEventListener("click", tratarClique);
 
   /* ---------- abas, navegação e atalhos de adicionar ---------- */
   var secaoAtual = "lojas";
@@ -1029,6 +1052,7 @@
     preencherCategorias();
     if (el["filtro-categoria"]) el["filtro-categoria"].value = "";
     renderizar();
+    renderizarProdutos();
     feedbackEl.textContent = mensagem;
     feedbackEl.classList.remove("is-error");
     toast(mensagem);
@@ -1111,6 +1135,466 @@
     });
   }
 
+  /* ---------- barra de link e "Seus produtos" ----------
+     O link colado vai à função do próprio site (POST /.netlify/functions/
+     extrair), que lê a página do produto e devolve nome, loja, preço etc.
+     O produto encontrado fica salvo só neste aparelho (localStorage,
+     chave "radar-produtos") e aparece na seção "Seus produtos", logo
+     abaixo do hero. Os cupons do card são os já cadastrados no Radar
+     para aquela loja (casamento pelo domínio), confirmados primeiro —
+     não é uma conferência em tempo real dentro da loja. */
+  var ROTULOS_FONTE_PRODUTO = {
+    "shopify": "Dados lidos da página do produto.",
+    "json-ld": "Dados lidos da página do produto.",
+    "open-graph": "Dados lidos da página do produto.",
+    "slug": "Nome deduzido do próprio link, sem confirmação da página.",
+    "manual": "Salvo manualmente por você, só com o link."
+  };
+  /* Domínios que são a mesma loja com endereços diferentes. */
+  var DOMINIOS_ALIAS = [
+    /* Sem "amazon.com": produto da Amazon EUA não recebe cupom brasileiro
+       (docs/extracao-link-produto.md). */
+    ["shein.com.br", "br.shein.com"],
+    ["mercadolivre.com.br", "mercadolibre.com"]
+  ];
+
+  function dominioDeUrl(url) {
+    try {
+      return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    } catch (e) { return ""; }
+  }
+  function mesmoDominio(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.endsWith("." + b) || b.endsWith("." + a)) return true;
+    return DOMINIOS_ALIAS.some(function (grupo) {
+      function noGrupo(d) {
+        return grupo.some(function (membro) { return d === membro || d.endsWith("." + membro); });
+      }
+      return noGrupo(a) && noGrupo(b);
+    });
+  }
+  /* Casa o produto com uma loja do Radar pelo domínio de url/url_cupons
+     (subdomínio conta: especiais.loja.com.br casa com loja.com.br).
+     Desempate: domínio exato primeiro, depois mais cupons não expirados;
+     lojas oficiais vêm antes das locais na lista. */
+  function lojaDoProduto(produto) {
+    var dominio = texto(produto && produto.dominio).toLowerCase().replace(/^www\./, "") ||
+      dominioDeUrl(produto && produto.urlLimpa);
+    if (!dominio) return null;
+    var melhor = null;
+    var melhorPontos = -1;
+    todasAsLojas().forEach(function (loja) {
+      var pontos = -1;
+      [loja.url, loja.url_cupons].forEach(function (url) {
+        var d = dominioDeUrl(url);
+        if (!d || !mesmoDominio(dominio, d)) return;
+        pontos = Math.max(pontos, d === dominio ? 2 : 1);
+      });
+      if (pontos < 0) return;
+      var validos = loja.cupons.filter(function (c) { return statusEfetivo(c) !== "expirado"; }).length;
+      var total = pontos * 100 + validos;
+      if (total > melhorPontos) { melhorPontos = total; melhor = loja; }
+    });
+    return melhor;
+  }
+
+  function normalizarProduto(bruto) {
+    bruto = bruto || {};
+    var urlLimpa = urlSegura(bruto.urlLimpa);
+    if (!urlLimpa) return null;
+    var preco = typeof bruto.preco === "number" && isFinite(bruto.preco) && bruto.preco > 0
+      ? bruto.preco : null;
+    return {
+      nome: texto(bruto.nome) || "Produto sem nome",
+      lojaNome: texto(bruto.lojaNome) || null,
+      /* Domínio derivado da própria urlLimpa, nunca do campo "dominio"
+         da resposta: resposta adulterada não casa cupom de outra loja
+         (ex.: url de site qualquer com dominio "mercadolivre.com.br"). */
+      dominio: dominioDeUrl(urlLimpa),
+      preco: preco,
+      precoTexto: texto(bruto.precoTexto) || null,
+      moeda: /^[A-Za-z]{3}$/.test(texto(bruto.moeda)) ? texto(bruto.moeda).toUpperCase() : "BRL",
+      /* Foto só https (CSP img-src https:; http viraria placeholder). */
+      imagem: /^https:\/\//i.test(texto(bruto.imagem)) ? texto(bruto.imagem) : null,
+      categoria: texto(bruto.categoria) || null,
+      urlLimpa: urlLimpa,
+      fonte: ROTULOS_FONTE_PRODUTO[bruto.fonte] ? bruto.fonte : "slug",
+      avisos: lista(bruto.avisos).map(texto).filter(Boolean).slice(0, 3),
+      salvoEm: texto(bruto.salvoEm) || hojeISO()
+    };
+  }
+  function chaveProduto(urlLimpa) {
+    try {
+      var u = new URL(urlLimpa);
+      return u.hostname.toLowerCase() + u.pathname.replace(/\/+$/, "") + u.search;
+    } catch (e) { return String(urlLimpa || ""); }
+  }
+  /* Mesmo link limpo não duplica: atualiza o existente e traz para o topo. */
+  function salvarProduto(produto) {
+    var chave = chaveProduto(produto.urlLimpa);
+    var existia = estado.produtos.some(function (p) { return chaveProduto(p.urlLimpa) === chave; });
+    estado.produtos = estado.produtos.filter(function (p) { return chaveProduto(p.urlLimpa) !== chave; });
+    estado.produtos.unshift(produto);
+    estado.produtos = estado.produtos.slice(0, 60);
+    salvarJSON(LS_PRODUTOS, estado.produtos);
+    renderizarProdutos();
+    return existia;
+  }
+  function removerProdutoSalvo(urlLimpa) {
+    var chave = chaveProduto(urlLimpa);
+    estado.produtos = estado.produtos.filter(function (p) { return chaveProduto(p.urlLimpa) !== chave; });
+    salvarJSON(LS_PRODUTOS, estado.produtos);
+    renderizarProdutos();
+    toast("Produto removido deste aparelho.");
+  }
+  function formatarPreco(produto) {
+    /* Vale o preço numérico formatado aqui; precoTexto da resposta é só
+       texto e não pode divergir do número (nem inventar preço sem número). */
+    if (!produto.preco) return "";
+    try {
+      return new Intl.NumberFormat("pt-BR", { style: "currency", currency: produto.moeda }).format(produto.preco);
+    } catch (e) {
+      return "R$ " + produto.preco.toFixed(2).replace(".", ",");
+    }
+  }
+
+  var ICONE_SACOLA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';
+
+  /* Cupom dentro do card do produto: reaproveita selo, condição, validade
+     e destino (com afiliado no Mercado Livre) do render das lojas. */
+  function cupomProdutoHTML(loja, cupom) {
+    var destino = destinoCupom(loja, cupom);
+    var status = statusEfetivo(cupom);
+    return '<div class="produto-cupom">' +
+      '<span class="best-title">' + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</span>" +
+      seloComSignificadoHTML(status) +
+      (cupom.codigo
+        ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
+          '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button></span>"
+        : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
+      condicaoHTML(cupom, true) +
+      cupomMetaHTML(cupom) +
+      (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+      "</div>";
+  }
+
+  function produtoCardHTML(bruto) {
+    var produto = normalizarProduto(bruto);
+    if (!produto) return "";
+    var loja = estado.dadosCarregados ? lojaDoProduto(produto) : null;
+    var nomeLoja = (loja && loja.nome) || produto.lojaNome || produto.dominio;
+    var preco = formatarPreco(produto);
+    /* Link do produto (e qualquer link do Mercado Livre do card) sai por
+       comCodigoAfiliado, preservando o caminho do produto. */
+    var destinoProduto = comCodigoAfiliado(produto.urlLimpa);
+    var destinoCupons = loja && loja.url_cupons ? destinoCuponsLoja(loja) : null;
+    var temAfiliado = destinoProduto.afiliado || (destinoCupons && destinoCupons.afiliado);
+
+    /* Linha secundária do estilo lista: loja · categoria (quando houver),
+       com o domínio ao lado quando difere do nome da loja. */
+    var linhaLoja = esc(nomeLoja);
+    if (produto.categoria && normalizar(produto.categoria) !== normalizar(nomeLoja)) {
+      linhaLoja += " · " + esc(produto.categoria);
+    }
+    if (produto.dominio && nomeLoja !== produto.dominio) {
+      linhaLoja += ' <span class="produto-dominio">(' + esc(produto.dominio) + ")</span>";
+    }
+
+    var cuponsHTML = "";
+    if (!estado.dadosCarregados) {
+      cuponsHTML = '<p class="produto-nota">Carregando os cupons do Radar…</p>';
+    } else if (loja) {
+      var validos = cuponsOrdenados(loja).filter(function (c) { return statusEfetivo(c) !== "expirado"; });
+      cuponsHTML = '<div class="produto-cupons"><h4 class="produto-cupons-titulo">Cupons da ' + esc(loja.nome) + " no Radar</h4>";
+      if (validos.length) {
+        cuponsHTML += validos.slice(0, 4).map(function (c) { return cupomProdutoHTML(loja, c); }).join("");
+        if (validos.length > 4) {
+          cuponsHTML += '<p class="produto-nota">E mais ' + (validos.length - 4) +
+            " cupom(ns) no card da loja, em “Ver detalhes da loja”.</p>";
+        }
+        cuponsHTML += '<p class="produto-nota">São os cupons já verificados no Radar para esta loja, ' +
+          "confirmados primeiro — não é uma conferência em tempo real dentro da loja.</p>";
+      } else {
+        cuponsHTML += '<p class="produto-nota">Nenhum cupom confiável desta loja na última conferência do Radar' +
+          (loja.cupons.length ? " (os que havia já expiraram)" : "") + ".</p>";
+      }
+      cuponsHTML += "</div>";
+    } else {
+      cuponsHTML = '<p class="produto-nota">A loja <strong>' + esc(nomeLoja) + "</strong> ainda não está no Radar, " +
+        "então não tenho cupons dela para mostrar. Você pode salvar a loja neste aparelho e guardar um cupom dela aqui.</p>";
+    }
+
+    var avisoPreco = "";
+    if (produto.fonte === "slug" && preco) {
+      avisoPreco = "Preço deduzido do link, sem confirmação da página — confira na loja.";
+    } else if (!preco && produto.fonte !== "manual") {
+      avisoPreco = "Preço não confirmado — confira na loja.";
+    }
+
+    /* Estilo lista (pedido do Samuel, 2026-12-20): miniatura quadrada
+       arredondada à esquerda; à direita nome em destaque (até 2 linhas),
+       loja · categoria em texto secundário e preço em destaque. Cupons,
+       avisos e ações ficam abaixo da linha, no mesmo item. */
+    return '<article class="produto-card" data-produto-url="' + esc(produto.urlLimpa) + '">' +
+      '<div class="produto-linha">' +
+        '<div class="produto-media">' +
+          '<div class="produto-placeholder" aria-hidden="true">' + ICONE_SACOLA + "<span>Sem foto do produto</span></div>" +
+          (produto.imagem
+            ? '<img class="produto-foto" src="' + esc(produto.imagem) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+            : "") +
+        "</div>" +
+        '<div class="produto-info">' +
+          "<h3>" + esc(produto.nome) + "</h3>" +
+          '<p class="produto-loja">' + linhaLoja + "</p>" +
+          (preco ? '<p class="produto-preco">' + esc(preco) + "</p>" : "") +
+          (avisoPreco ? '<p class="produto-aviso">' + esc(avisoPreco) + "</p>" : "") +
+          '<div class="card-tags"><span class="tag tag-local">Salvo neste aparelho</span></div>' +
+        "</div>" +
+      "</div>" +
+      '<p class="produto-fonte">' + esc(ROTULOS_FONTE_PRODUTO[produto.fonte]) + "</p>" +
+      /* Avisos da função, sem repetir o que o card já diz (preço não
+         confirmado e placeholder de foto). */
+      produto.avisos.filter(function (aviso) {
+        if (avisoPreco && /^preço não confirmado/i.test(aviso)) return false;
+        if (!produto.imagem && /^imagem não confirmada/i.test(aviso)) return false;
+        return true;
+      }).map(function (aviso) {
+        return '<p class="produto-nota">' + esc(aviso) + "</p>";
+      }).join("") +
+      cuponsHTML +
+      '<div class="produto-acoes">' +
+        (destinoProduto.url
+          ? '<a class="btn btn-primary" href="' + esc(destinoProduto.url) + '" target="_blank" rel="' + relDe(destinoProduto) + '">' + ICONE_EXTERNO + "Ver produto</a>" : "") +
+        (destinoCupons && destinoCupons.url
+          ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
+            'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
+        (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes da loja</button>' : "") +
+        (!loja && estado.dadosCarregados
+          ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) + '">Salvar loja neste aparelho</button>' : "") +
+        '<button type="button" class="btn btn-danger" data-remover-produto="' + esc(produto.urlLimpa) + '">Remover produto</button>' +
+      "</div>" +
+      (temAfiliado ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+      "</article>";
+  }
+
+  function renderizarProdutos() {
+    if (!el["seus-produtos"] || !el["grade-produtos"]) return;
+    var produtos = estado.produtos.map(normalizarProduto).filter(Boolean);
+    el["seus-produtos"].hidden = produtos.length === 0;
+    el["grade-produtos"].innerHTML = produtos.map(produtoCardHTML).join("");
+  }
+  /* Foto que não carrega (loja bloqueou, link morreu) sai e fica o
+     placeholder desenhado atrás dela. Erro de imagem não borbulha:
+     escuta na fase de captura. */
+  document.addEventListener("error", function (e) {
+    var alvo = e.target;
+    if (alvo && alvo.classList && alvo.classList.contains("produto-foto")) alvo.remove();
+  }, true);
+
+  /* Loja fora do Radar: reaproveita o formulário de adicionar, já
+     preenchido com nome e endereço da loja do produto. */
+  function salvarLojaDoProduto(urlLimpa) {
+    var chave = chaveProduto(urlLimpa);
+    var produto = estado.produtos.map(normalizarProduto).filter(Boolean)
+      .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
+    if (!produto) return;
+    var campoNome = document.getElementById("add-nome");
+    var campoUrl = document.getElementById("add-url");
+    if (campoNome) campoNome.value = produto.lojaNome || produto.dominio;
+    if (campoUrl) campoUrl.value = produto.dominio ? "https://" + produto.dominio + "/" : produto.urlLimpa;
+    if (el["feedback-adicionar"]) {
+      el["feedback-adicionar"].textContent =
+        "Confira o nome e o link da loja e salve. Se você tiver um cupom dela, cole o código no campo de cupom.";
+      el["feedback-adicionar"].classList.remove("is-error");
+    }
+    irParaAdicionar("loja");
+  }
+
+  /* ---------- fluxo da barra de link ---------- */
+  var enviandoLink = false;
+  var reservaAtual = null; /* { urlLimpa } aguardando salvamento manual */
+
+  function feedbackLink(mensagem, erro) {
+    if (!el["feedback-link"]) return;
+    el["feedback-link"].textContent = mensagem;
+    el["feedback-link"].classList.toggle("is-error", !!erro);
+  }
+  function normalizarLinkColado(valor) {
+    var bruto = texto(valor).replace(/\s+/g, "");
+    if (!bruto) return "";
+    if (!/^https?:\/\//i.test(bruto)) {
+      if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(bruto)) bruto = "https://" + bruto;
+      else return "";
+    }
+    try {
+      var u = new URL(bruto);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      if (u.hostname.indexOf(".") < 0) return "";
+      return u.toString();
+    } catch (e) { return ""; }
+  }
+  function nomeDoSlug(url) {
+    try {
+      var partes = new URL(url).pathname.split("/").filter(Boolean);
+      for (var i = partes.length - 1; i >= 0; i -= 1) {
+        var parte = decodeURIComponent(partes[i])
+          .replace(/\.(html?|php|aspx?)$/i, "")
+          .replace(/[-_]+/g, " ").trim();
+        if (parte.length >= 3 && /[a-zà-ÿ]/i.test(parte)) {
+          return (parte.charAt(0).toUpperCase() + parte.slice(1)).slice(0, 120);
+        }
+      }
+    } catch (e) { /* cai no domínio abaixo */ }
+    return dominioDeUrl(url) || "Produto salvo pelo link";
+  }
+  function mostrarReserva(urlLimpa) {
+    reservaAtual = { urlLimpa: urlLimpa };
+    if (el["reserva-nome"]) el["reserva-nome"].value = nomeDoSlug(urlLimpa);
+    if (el["reserva-manual"]) el["reserva-manual"].hidden = false;
+  }
+  function esconderReserva() {
+    reservaAtual = null;
+    if (el["reserva-manual"]) el["reserva-manual"].hidden = true;
+  }
+  function irParaProdutos() {
+    rolarPara(el["seus-produtos"]);
+    window.setTimeout(function () {
+      if (el["titulo-produtos"]) el["titulo-produtos"].focus({ preventScroll: true });
+    }, movimentoReduzido() ? 60 : 480);
+  }
+  function mensagemSucesso(produto, atualizado) {
+    var base = atualizado ? "Produto atualizado em “Seus produtos”. " : "Produto salvo em “Seus produtos”. ";
+    if (!estado.dadosCarregados) return base;
+    var loja = lojaDoProduto(produto);
+    if (!loja) return base + "Essa loja ainda não está no Radar, então não há cupons dela para mostrar.";
+    var validos = loja.cupons.filter(function (c) { return statusEfetivo(c) !== "expirado"; }).length;
+    if (!validos) return base + "A " + loja.nome + " está no Radar, mas sem cupom confiável na última conferência.";
+    return base + (validos === 1
+      ? "Achamos 1 cupom da " + loja.nome + " no Radar, junto do produto."
+      : "Achamos " + validos + " cupons da " + loja.nome + " no Radar, junto do produto.");
+  }
+
+  function enviarLink() {
+    if (enviandoLink || !el["link-produto"]) return;
+    var url = normalizarLinkColado(el["link-produto"].value);
+    if (!url) {
+      feedbackLink("Cole um link válido do produto, começando com https:// (ou o endereço da loja, tipo loja.com.br/produto).", true);
+      el["link-produto"].focus();
+      return;
+    }
+    enviandoLink = true;
+    esconderReserva();
+    feedbackLink("Lendo a página do produto para identificar a loja e os cupons…", false);
+    if (el["form-link"]) el["form-link"].setAttribute("aria-busy", "true");
+    if (el["achar-cupons"]) {
+      el["achar-cupons"].disabled = true;
+      el["achar-cupons"].textContent = "Procurando…";
+    }
+    if (el["colar-link"]) el["colar-link"].disabled = true;
+
+    var opcoes = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url })
+    };
+    var controlador = null;
+    if ("AbortController" in window) {
+      controlador = new AbortController();
+      opcoes.signal = controlador.signal;
+      window.setTimeout(function () { controlador.abort(); }, 25000);
+    }
+
+    fetch(FUNCAO_EXTRAIR, opcoes).then(function (resposta) {
+      return resposta.json().catch(function () { return null; }).then(function (dados) {
+        return { status: resposta.status, dados: dados };
+      });
+    }).then(function (resultado) {
+      var dados = resultado.dados;
+      if (dados && dados.ok && dados.produto) {
+        var produto = normalizarProduto(dados.produto);
+        if (produto) {
+          produto.avisos = produto.avisos.concat(
+            lista(dados.avisos).map(texto).filter(Boolean)).slice(0, 3);
+          var atualizado = salvarProduto(produto);
+          feedbackLink(mensagemSucesso(produto, atualizado), false);
+          el["link-produto"].value = "";
+          irParaProdutos();
+          return;
+        }
+      }
+      var erro = (dados && dados.erro) || {};
+      var mensagem = texto(erro.mensagem) ||
+        "Não consegui ler essa página agora. Confira se o link é da página do produto e tente de novo.";
+      feedbackLink(mensagem, true);
+      mostrarReserva(urlSegura(dados && dados.urlLimpa) || url);
+    }).catch(function () {
+      feedbackLink("Não consegui falar com a função que lê o link. Confira sua conexão e tente de novo — ou salve só o link aqui embaixo.", true);
+      mostrarReserva(url);
+    }).then(function () {
+      enviandoLink = false;
+      if (el["form-link"]) el["form-link"].removeAttribute("aria-busy");
+      if (el["achar-cupons"]) {
+        el["achar-cupons"].disabled = false;
+        el["achar-cupons"].textContent = "Achar cupons";
+      }
+      if (el["colar-link"]) el["colar-link"].disabled = false;
+    });
+  }
+
+  if (el["form-link"]) {
+    el["form-link"].addEventListener("submit", function (e) {
+      e.preventDefault();
+      enviarLink();
+    });
+  }
+  /* Colar da área de transferência só no clique (nunca na abertura da
+     página). Se o navegador não deixar ler, orienta a colar manualmente. */
+  if (el["colar-link"]) {
+    el["colar-link"].addEventListener("click", function () {
+      function manual() {
+        feedbackLink("O navegador não deixou ler a área de transferência. Toque no campo e cole o link manualmente (pressionar e segurar, depois “Colar”).", true);
+        if (el["link-produto"]) el["link-produto"].focus();
+      }
+      if (!navigator.clipboard || !navigator.clipboard.readText) { manual(); return; }
+      navigator.clipboard.readText().then(function (colado) {
+        var valor = texto(colado);
+        if (!valor) {
+          feedbackLink("Não achei nenhum link copiado. Copie o link do produto e toque em “Colar” de novo.", true);
+          return;
+        }
+        el["link-produto"].value = valor;
+        if (normalizarLinkColado(valor)) enviarLink();
+        else feedbackLink("Colei o texto, mas ele não parece um link de produto. Confira o campo e ajuste.", true);
+      }, manual);
+    });
+  }
+  if (el["reserva-salvar"]) {
+    el["reserva-salvar"].addEventListener("click", function () {
+      if (!reservaAtual) return;
+      var nome = texto(el["reserva-nome"] && el["reserva-nome"].value) || nomeDoSlug(reservaAtual.urlLimpa);
+      var produto = normalizarProduto({
+        nome: nome, lojaNome: null, dominio: dominioDeUrl(reservaAtual.urlLimpa),
+        preco: null, precoTexto: null, moeda: "BRL", imagem: null, categoria: null,
+        urlLimpa: reservaAtual.urlLimpa, fonte: "manual", avisos: []
+      });
+      if (!produto) return;
+      var atualizado = salvarProduto(produto);
+      esconderReserva();
+      if (el["link-produto"]) el["link-produto"].value = "";
+      feedbackLink(mensagemSucesso(produto, atualizado), false);
+      irParaProdutos();
+    });
+  }
+  if (el["reserva-cancelar"]) {
+    el["reserva-cancelar"].addEventListener("click", function () {
+      esconderReserva();
+      feedbackLink("", false);
+      if (el["link-produto"]) el["link-produto"].focus();
+    });
+  }
+  renderizarProdutos();
+
   /* ---------- disclosure do rodapé ---------- */
   if (el["disclosure-afiliado"] && afiliadoAtivo()) {
     el["disclosure-afiliado"].textContent =
@@ -1132,6 +1616,8 @@
     if (btn) btn.addEventListener("click", carregar);
     if (el.contador) el.contador.textContent = "";
     if (el["atualizado-em"]) el["atualizado-em"].textContent = "Dados indisponíveis no momento.";
+    estado.dadosCarregados = true;
+    renderizarProdutos();
     /* Mesmo sem os JSONs, mostra o que o usuário guardou localmente. */
     if (estado.locais.length) {
       el.estado.hidden = true;
@@ -1191,8 +1677,10 @@
           ? "Dados atualizados em " + formatarData(maisRecente) + ". Cada cupom mostra a própria data de conferência."
           : "Cada cupom mostra a própria data de conferência.";
       }
+      estado.dadosCarregados = true;
       preencherCategorias();
       renderizar();
+      renderizarProdutos();
       if (falhas > 0) toast("Parte dos dados não carregou; mostrando o que deu certo.");
     });
   }

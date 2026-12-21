@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Radar de Compras — cupons e promoções conferidos</title>
-  <meta name="description" content="Radar de Compras: cupons e promoções dos seus sites, dos principais marketplaces do Brasil e de anunciantes do Instagram, com fonte e data de conferência. Cupom candidato é marcado como não testado.">
+  <meta name="description" content="Radar de Compras: cole o link de um produto e veja os cupons daquela loja, com condição de uso, validade, fonte e data de conferência. Cupom candidato é marcado como não testado.">
   <meta name="theme-color" content="#2563eb">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Radar de Compras — cupons e promoções conferidos">
   <meta property="og:description" content="Cupons e promoções com fonte nomeada e data de conferência. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/img/placeholder.svg">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220f" type="image/svg+xml">
-  <script src="assets/js/tema.js?v=20261220f"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220f">
-  <script src="assets/js/config.js?v=20261220f" defer></script>
-  <script src="assets/js/app.js?v=20261220f" defer></script>
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220h" type="image/svg+xml">
+  <script src="assets/js/tema.js?v=20261220h"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220h">
+  <script src="assets/js/config.js?v=20261220h" defer></script>
+  <script src="assets/js/app.js?v=20261220h" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -70,11 +70,58 @@
   <main id="conteudo">
     <section class="hero" aria-labelledby="titulo-pagina">
       <div class="hero-text">
-        <h1 id="titulo-pagina">Cupons e promoções, com fonte e data</h1>
-        <p>Seus sites, os principais marketplaces do Brasil e anunciantes de eletrônicos e roupas do Instagram — num lugar só. Cada cupom mostra se foi <strong>confirmado</strong>, se é <strong>candidato não testado</strong> ou se já <strong>expirou</strong>, e a <strong>condição de uso</strong> (valor mínimo, primeira compra, só no app…) já aparece no card, sem precisar abrir os detalhes.</p>
+        <h1 id="titulo-pagina">Achou um produto? Cole o link e veja os cupons da loja</h1>
+        <p class="hero-lead">O Radar de Compras reúne, num lugar só, os cupons e promoções dos seus sites, dos principais marketplaces do Brasil e de anunciantes de eletrônicos e roupas do Instagram — para você pagar menos sem caçar cupom em dez abas, e sem cair em código vencido disfarçado de oferta.</p>
+
+        <form class="link-bar" id="form-link" aria-describedby="link-ajuda">
+          <label class="link-bar-label" for="link-produto">Cole o link do produto</label>
+          <div class="link-bar-row">
+            <input type="url" id="link-produto" name="link-produto" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://www.loja.com.br/produto…" aria-describedby="link-ajuda">
+            <button type="button" class="btn" id="colar-link">Colar</button>
+            <button type="submit" class="btn btn-primary" id="achar-cupons">Achar cupons</button>
+          </div>
+          <p class="link-bar-hint" id="link-ajuda">A gente tenta ler a página para identificar a loja, o produto e o preço, salva o produto neste aparelho e já mostra os cupons daquela loja que estão no Radar. Se a loja bloquear a leitura, o nome pode vir deduzido do próprio link, sem preço confirmado — o card avisa.</p>
+          <p class="form-feedback link-feedback" id="feedback-link" role="status" aria-live="polite"></p>
+          <div class="reserva-manual" id="reserva-manual" hidden>
+            <p class="reserva-manual-texto">Não consegui ler essa página, mas dá para salvar só o link aqui neste aparelho e abrir o produto depois:</p>
+            <div class="field">
+              <label for="reserva-nome">Nome do produto</label>
+              <input type="text" id="reserva-nome" name="reserva-nome" maxlength="160" autocomplete="off">
+            </div>
+            <div class="reserva-manual-acoes">
+              <button type="button" class="btn btn-primary" id="reserva-salvar">Salvar só o link</button>
+              <button type="button" class="btn btn-ghost" id="reserva-cancelar">Agora não</button>
+            </div>
+          </div>
+        </form>
+
+        <ul class="hero-features">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="m9 15 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="9.2" cy="9.2" r="0.6" fill="currentColor"></circle><circle cx="14.8" cy="14.8" r="0.6" fill="currentColor"></circle></svg>
+            <span><strong>Cupom com selo honesto:</strong> confirmado, candidato não testado ou expirado — com condição de uso e validade já no card.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+            <span><strong>Cole o link, ache o cupom:</strong> o produto fica salvo aqui e os cupons da loja aparecem junto dele.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span><strong>Página de cupons de cada loja:</strong> botão direto para a página oficial, quando a loja tem uma.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+            <span><strong>Favoritos e produtos neste aparelho:</strong> ficam salvos no seu navegador, sem conta e sem cadastro.</span>
+          </li>
+        </ul>
         <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
       </div>
-      <img class="hero-img" src="assets/img/placeholder.svg?v=20261220f" alt="Ilustração de um radar localizando uma sacola de compras" width="320" height="200">
+      <img class="hero-img" src="assets/img/placeholder.svg?v=20261220h" alt="Ilustração de um radar localizando uma sacola de compras" width="320" height="200">
+    </section>
+
+    <section id="seus-produtos" class="produtos-section" aria-labelledby="titulo-produtos" hidden>
+      <h2 id="titulo-produtos" tabindex="-1">Seus produtos</h2>
+      <p class="produtos-intro">Produtos que você colou aqui, salvos só neste aparelho. Os cupons de cada card são os que já estão verificados no Radar para aquela loja — não é uma conferência em tempo real dentro da loja, então confira o desconto no carrinho antes de pagar.</p>
+      <div id="grade-produtos" class="grid produtos-grid"></div>
     </section>
 
     <section id="lojas" aria-labelledby="titulo-lojas">
@@ -134,7 +181,7 @@
 
     <section id="adicionar" class="add-section" aria-labelledby="titulo-adicionar">
       <h2 id="titulo-adicionar">Adicionar</h2>
-      <p class="add-intro">O que você adicionar aqui fica salvo <strong>só neste aparelho</strong> (no navegador) e aparece junto aos cards, marcado como “Adicionado por você (neste aparelho)”. Nada é enviado para servidor nenhum.</p>
+      <p class="add-intro">O que você adicionar aqui fica salvo <strong>só neste aparelho</strong> (no navegador) e aparece junto aos cards, marcado como “Adicionado por você (neste aparelho)”. A única exceção é a barra de link no topo da página: o link que você cola é enviado à função deste próprio site só para ler a página do produto (loja, nome e preço) — e o produto encontrado também fica salvo só neste aparelho.</p>
 
       <div class="add-shortcuts" role="group" aria-label="Atalhos para adicionar">
         <button type="button" class="btn" data-add-target="loja">Adicionar loja</button>

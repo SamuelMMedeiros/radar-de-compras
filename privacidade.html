@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacidade — Radar de Compras</title>
-  <meta name="description" content="Como o Radar de Compras trata dados: favoritos e itens adicionados ficam só no seu navegador, sem conta e sem envio para servidor.">
+  <meta name="description" content="Como o Radar de Compras trata dados: favoritos e produtos salvos ficam só no seu navegador, sem conta. O link de produto colado vai só para a função do próprio site extrair nome e preço da página da loja.">
   <meta name="theme-color" content="#2563eb">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Privacidade — Radar de Compras">
-  <meta property="og:description" content="Favoritos e itens adicionados ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
+  <meta property="og:description" content="Favoritos e produtos salvos ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
   <meta property="og:locale" content="pt_BR">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220f" type="image/svg+xml">
-  <script src="assets/js/tema.js?v=20261220f"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220f">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220h" type="image/svg+xml">
+  <script src="assets/js/tema.js?v=20261220h"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220h">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -42,13 +42,23 @@
     <p>O Radar de Compras é um site simples, sem conta e sem cadastro. Esta página explica, sem juridiquês, o que acontece com os seus dados aqui.</p>
 
     <h2>O que fica salvo no seu navegador</h2>
-    <p>Para o site funcionar do seu jeito, três coisas são guardadas <strong>localmente, no seu próprio navegador</strong> (tecnologia chamada localStorage):</p>
+    <p>Para o site funcionar do seu jeito, estas coisas são guardadas <strong>localmente, no seu próprio navegador</strong> (tecnologia chamada localStorage):</p>
     <ul>
       <li>as lojas que você marcou como <strong>favoritas</strong>;</li>
       <li>os <strong>sites, anunciantes e anúncios do Instagram que você adicionou</strong> pelo formulário “Adicionar”;</li>
+      <li>os <strong>produtos que você salvou</strong> a partir de um link colado na barra da tela inicial (nome, preço, imagem e link do produto);</li>
       <li>a sua preferência de <strong>tema claro ou escuro</strong>.</li>
     </ul>
-    <p>Esses dados <strong>não são enviados para nenhum servidor</strong> e não saem do seu aparelho. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
+    <p>Esses dados salvos <strong>ficam só no seu aparelho</strong>: o Radar não tem conta nem banco de dados para onde eles sejam enviados. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
+
+    <h2>Colar o link de um produto</h2>
+    <p>Na tela inicial dá para colar o link de um produto de uma loja. Nesse caso, o link colado é enviado para uma <strong>função do próprio site</strong> (um programinha que roda no servidor da hospedagem, o Netlify) <strong>apenas para buscar a página da loja e extrair nome, preço, imagem e categoria</strong>, e assim mostrar os cupons daquela loja que já estão cadastrados aqui. É a única parte do site que recebe algo que você digitou.</p>
+    <ul>
+      <li>O link vai para a função <strong>do jeito que você colou</strong>; é a função que <strong>remove os parâmetros de rastreamento</strong> (aqueles códigos que algumas lojas e anúncios grudam no endereço) antes de buscar a página da loja e de o produto ser guardado aqui.</li>
+      <li>A função <strong>não coleta nem armazena dado pessoal seu</strong>: ela não pede nome, e-mail ou conta, não guarda o link num banco de dados e não monta perfil de visitante. Quando a leitura dá certo, o produto encontrado é <strong>salvo automaticamente neste aparelho</strong> (dá para remover a qualquer momento no botão “Remover produto”); ele não é enviado para nenhum banco de dados do site.</li>
+      <li>Sendo bem direto: como qualquer site, a hospedagem (Netlify) pode registrar <strong>logs técnicos padrão</strong> de acesso (por exemplo, horário e endereço acessado), conforme as regras dela. O Radar não cria um registro próprio dos links colados, mas também não promete que a hospedagem não registre nada.</li>
+      <li>Cole só <strong>link público de produto</strong>. Não cole link de pedido, de conta, de recuperação de senha ou qualquer endereço que carregue dado seu — a extração não precisa disso e esse tipo de link não deve ser compartilhado com site nenhum.</li>
+    </ul>
 
     <h2>O que o site não faz</h2>
     <ul>
@@ -58,7 +68,7 @@
     </ul>
 
     <h2>Links para lojas e afiliado</h2>
-    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Quando o link de afiliado do Mercado Livre estiver ativo, a compra feita por ele pode gerar uma comissão para o Samuel, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela.</p>
+    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Quando o link de afiliado do Mercado Livre estiver ativo, a compra feita por ele pode gerar uma comissão para o Samuel, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela. Isso vale também para o produto do Mercado Livre que você colar na barra de link: ao abrir esse produto a partir daqui, o link sai com o código de afiliado do Samuel.</p>
 
     <h2>Dúvidas</h2>
     <p>Se algo aqui não ficou claro, fale com o Samuel, dono do site. Se esta página mudar, a data no topo muda junto.</p>
