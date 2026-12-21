@@ -47,25 +47,59 @@
     '<circle cx="12" cy="13" r="1.8" fill="currentColor"></circle></svg>' +
     "<span>Radar</span>";
 
-  function fechar() {
+  function fechar(devolverFoco) {
+    var focoDentro = painel.contains(document.activeElement);
     painel.hidden = true;
     botao.setAttribute("aria-expanded", "false");
     botao.setAttribute("aria-label", "Abrir atalhos rápidos do Radar");
+    /* Esconder o painel com o foco num item jogaria o foco para o corpo
+       da página: devolve ao botão que abriu. */
+    if (devolverFoco || focoDentro) botao.focus();
   }
-  function alternar() {
+  function alternar(viaTeclado) {
     var abrir = painel.hidden;
     painel.hidden = !abrir;
     botao.setAttribute("aria-expanded", abrir ? "true" : "false");
     botao.setAttribute("aria-label", abrir
       ? "Fechar atalhos rápidos do Radar" : "Abrir atalhos rápidos do Radar");
+    /* Abrindo pelo teclado, o próximo passo natural é o 1º atalho —
+       e ele já vem logo depois do botão na ordem de Tab. */
+    if (abrir && viaTeclado) {
+      var primeiro = painel.querySelector(".flutuante-item");
+      if (primeiro) primeiro.focus();
+    }
   }
   botao.addEventListener("click", function (e) {
     e.stopPropagation();
-    alternar();
+    /* Clique de teclado (Enter/Espaço) chega com detail === 0. */
+    alternar(e.detail === 0);
   });
   painel.addEventListener("click", function (e) {
     var alvo = e.target.closest("[data-flutuante-acao='colar-link']");
-    fechar();
+    var link = e.target.closest("a.flutuante-item");
+    fechar(false);
+    /* Âncora na mesma página: rola e foca o título da seção, em vez de
+       deixar o foco no item que acabou de sumir. Link para outra página
+       segue o caminho normal do navegador. */
+    if (link && !alvo) {
+      var href = link.getAttribute("href") || "";
+      if (href.charAt(0) === "#") {
+        var secao = document.getElementById(href.slice(1));
+        if (secao) {
+          e.preventDefault();
+          var reduzido2 = window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          secao.scrollIntoView({ behavior: reduzido2 ? "auto" : "smooth", block: "start" });
+          try { window.history.pushState(null, "", href); } catch (err) { /* sem histórico */ }
+          var titulo = secao.querySelector("h1, h2");
+          if (titulo) {
+            if (!titulo.hasAttribute("tabindex")) titulo.setAttribute("tabindex", "-1");
+            window.setTimeout(function () { titulo.focus({ preventScroll: true }); },
+              reduzido2 ? 60 : 480);
+          }
+        }
+      }
+    }
     if (alvo && naHome) {
       var campo = document.getElementById("link-produto");
       if (campo) {
@@ -78,13 +112,15 @@
     }
   });
   document.addEventListener("click", function (e) {
-    if (!painel.hidden && !raiz.contains(e.target)) fechar();
+    if (!painel.hidden && !raiz.contains(e.target)) fechar(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !painel.hidden) { fechar(); botao.focus(); }
+    if (e.key === "Escape" && !painel.hidden) fechar(true);
   });
 
-  raiz.appendChild(painel);
+  /* Botão ANTES do painel no DOM: a ordem de Tab segue a ordem visual
+     (botão -> atalhos). O painel aparece acima pelo CSS (column-reverse). */
   raiz.appendChild(botao);
+  raiz.appendChild(painel);
   document.body.appendChild(raiz);
 })();

@@ -11,26 +11,28 @@
   <meta property="og:title" content="Privacidade — Radar de Compras">
   <meta property="og:description" content="Favoritos e produtos salvos ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://radar-de-compras.netlify.app/privacidade.html">
+  <link rel="canonical" href="https://radar-de-compras.netlify.app/privacidade.html">
   <meta property="og:image" content="https://radar-de-compras.netlify.app/assets/img/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Radar de Compras — cupons e ofertas das suas lojas">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220s" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png?v=20261220s" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261221b" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png?v=20261221b" sizes="32x32" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=20261220s">
-  <script src="assets/js/tema.js?v=20261220s"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220s">
-  <script src="assets/js/pwa.js?v=20261220s" defer></script>
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=20261221b">
+  <script src="assets/js/tema.js?v=20261221b"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261221b">
+  <script src="assets/js/pwa.js?v=20261221b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html" aria-label="Radar de Compras — início">
-        <img class="brand-icon" src="assets/img/logo.svg?v=20261220s" alt="" width="64" height="64" aria-hidden="true">
+        <img class="brand-icon" src="assets/img/logo.svg?v=20261221b" alt="" width="64" height="64" aria-hidden="true">
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
@@ -40,9 +42,9 @@
     </div>
   </header>
 
-  <main id="conteudo" class="text-page">
+  <main id="conteudo" class="text-page" tabindex="-1">
     <h1>Privacidade</h1>
-    <p class="updated">Atualizado em 20/12/2026.</p>
+    <p class="updated">Atualizado em 21/12/2026.</p>
     <p>O Radar de Compras é um site simples, sem conta e sem cadastro. Esta página explica, sem juridiquês, o que acontece com os seus dados aqui.</p>
 
     <h2>O que fica salvo no seu navegador</h2>
@@ -53,6 +55,9 @@
       <li>a sua preferência de <strong>tema claro ou escuro</strong>.</li>
     </ul>
     <p>Esses dados salvos <strong>ficam só no seu aparelho</strong>: o Radar não tem conta nem banco de dados para onde eles sejam enviados. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
+
+    <h2>Logo das lojas</h2>
+    <p>Os cards mostram o <strong>logo oficial da loja</strong>. Para as lojas já conhecidas do Radar, o logo é um arquivo guardado no próprio site. Para uma loja que você salvou e o Radar ainda não conhece, o navegador pode buscar o <strong>ícone (favicon) direto no site daquela loja</strong> para mostrar no card — é uma visita comum ao endereço dela, sem enviar dado seu; se não carregar, aparece só a inicial do nome.</p>
 
     <h2>Buscar uma loja pelo nome</h2>
     <p>Quando você digita o nome de uma loja, primeiro o site procura na <strong>base interna de lojas já conferidas</strong> (isso acontece no seu navegador). Se a loja não estiver lá, o <strong>nome digitado</strong> é enviado para uma <strong>função do próprio site</strong> (no servidor da hospedagem, o Netlify), que procura de dois jeitos ao mesmo tempo: consulta uma <strong>fonte pública de busca</strong> (Brave Search, Bing ou DuckDuckGo, nessa ordem de tentativa) e testa <strong>domínios prováveis derivados do nome digitado</strong> (por exemplo, de “growth suplementos” ela tenta endereços como <em>gsuplementos.com.br</em>), abrindo a página inicial de cada um só para conferir se ela combina com o nome procurado. Ela devolve sugestões de lojas para você conferir e confirmar. Vai só o nome da loja que você digitou — sem nome seu, e-mail ou conta. A fonte de busca recebe esse termo conforme as regras dela, e os sites dos domínios testados recebem uma visita comum à página inicial, sem identificar você. Para não repetir a mesma consulta em seguida, a função pode guardar por alguns minutos, só na memória dela, o termo buscado e as sugestões encontradas — sem identificar quem buscou; ela também registra um diagnóstico técnico da busca (qual fonte respondeu ou bloqueou e quais domínios foram testados — como esses domínios são derivados do nome digitado, dá para inferir o nome da loja a partir deles), sem identificar quem buscou. As sugestões <strong>não são garantia de loja oficial</strong>: confira o domínio antes de salvar. A loja que você confirmar fica salva <strong>só neste aparelho</strong>.</p>
@@ -66,6 +71,9 @@
       <li>Cole só <strong>link público de produto</strong>. Não cole link de pedido, de conta, de recuperação de senha ou qualquer endereço que carregue dado seu — a leitura não precisa disso e esse tipo de link não deve ser compartilhado com site nenhum.</li>
     </ul>
 
+    <h2>Compartilhar um link para o Radar (app instalado)</h2>
+    <p>Se você instalou o Radar no Android, dá para <strong>compartilhar um link direto para ele</strong> pelo botão “Compartilhar” de outro aplicativo. Nesse caso, o link compartilhado <strong>só preenche o campo “Link do produto”</strong> da parte “Monitorar preço”: <strong>nada é enviado nem lido automaticamente</strong>. A leitura da página só acontece se você conferir o link e tocar em “Acompanhar preço” — aí vale tudo o que está explicado na seção acima. O Radar usa só o endereço do link e <strong>não guarda o título nem o texto</strong> que vieram junto no compartilhamento; depois de preencher o campo, ele limpa esses parâmetros da barra de endereço. Como o compartilhamento chega pelo endereço da página, os logs técnicos padrão da hospedagem podem registrar esse endereço, conforme as regras dela.</p>
+
     <h2>Testar cupons pra você</h2>
     <p>Se você pedir para a gente testar os cupons (página <a href="extensao.html">Testar cupons pra você</a>), o que o site faz é só montar um <strong>texto pronto para você copiar e enviar na conversa</strong>: nada é enviado pelo site, e o teste só acontece com a sua aprovação, parando antes de pagar.</p>
 
@@ -77,7 +85,7 @@
     </ul>
 
     <h2>Links para lojas e afiliado</h2>
-    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Quando o link de afiliado do Mercado Livre estiver ativo, a compra feita por ele pode gerar uma comissão para quem mantém o site, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela. Isso vale também para o produto do Mercado Livre cujo preço você acompanhar: ao abrir esse produto a partir daqui, o link sai com o código de afiliado do site.</p>
+    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Os botões do Mercado Livre usam o <strong>link de afiliado ativo deste site</strong>: a compra feita por ele pode gerar uma comissão para quem mantém o site, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela. Isso vale também para o produto do Mercado Livre cujo preço você acompanhar: ao abrir esse produto a partir daqui, o link sai com o código de afiliado do site.</p>
 
     <h2>Dúvidas</h2>
     <p>Se algo aqui não ficou claro, fale com quem mantém o site. Se esta página mudar, a data no topo muda junto.</p>
@@ -85,7 +93,7 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><strong>Radar de Compras.</strong> Cupom “não testado ainda” pode não funcionar — confira sempre na loja antes de pagar.</p>
+      <p><strong>Radar de Compras.</strong> Cupom “não testado ainda” pode não funcionar — confira sempre na loja antes de pagar. Links de afiliado: os botões do Mercado Livre usam o link de afiliado ativo deste site; comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="index.html">Início</a>
         <a href="extensao.html">Testar cupons pra você</a>

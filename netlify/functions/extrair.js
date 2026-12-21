@@ -283,14 +283,25 @@ async function validarDestino(url) {
   if (net.isIP(host)) return { url, enderecos: [host] };
 
   let registros;
+  let relogioDns = null;
   try {
-    registros = await dns.lookup(host, { all: true, verbatim: true });
+    // dns.lookup não aceita timeout: corrida com um teto curto (como na
+    // buscar-loja) para um DNS travado não segurar a função além do
+    // orçamento da requisição.
+    registros = await Promise.race([
+      dns.lookup(host, { all: true, verbatim: true }),
+      new Promise((_, rejeitar) => {
+        relogioDns = setTimeout(() => rejeitar(new Error('dns-tempo')), 4000);
+      }),
+    ]);
   } catch {
     throw new ErroExtracao(
       'nao-extraido',
       422,
       'Não consegui localizar esse site (o endereço não resolveu). Confira o link.',
     );
+  } finally {
+    if (relogioDns) clearTimeout(relogioDns);
   }
   if (!registros || registros.length === 0) {
     throw new ErroExtracao('nao-extraido', 422, 'Não consegui localizar esse site. Confira o link.');

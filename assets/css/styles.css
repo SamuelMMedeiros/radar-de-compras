@@ -159,6 +159,8 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .resultados-busca { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 1rem; }
 .resultados-busca[hidden] { display: none; }
 .resultados-titulo { margin: 0; font-size: 1.1rem; }
+.resultados-titulo:focus:not(:focus-visible) { outline: none; }
+.hero h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
 .resultados-nota { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .resultados-outras { margin: 0; }
 .resultados-outras .btn { min-height: 44px; }
@@ -248,7 +250,7 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .link-bar-hint { margin: 0; font-size: 0.88rem; color: var(--muted); }
 .link-feedback { min-height: 0; }
 .link-feedback:empty { display: none; }
-.btn[disabled] { opacity: 0.65; cursor: wait; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.65; cursor: wait; }
 .reserva-manual {
   display: grid; gap: 0.6rem;
   background: var(--surface); border: 1px dashed var(--border);
@@ -556,6 +558,22 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 @media (min-width: 768px) {
   .bottom-nav { display: none; }
 }
+/* Faixa intermediária (tablet/desktop estreito): a barra superior cabia
+   em duas linhas e passava do --topbar-offset, cobrindo as âncoras.
+   Compacta numa linha só; abaixo de ~920px o nome da marca e o rótulo
+   do tema saem (ícones com nome acessível continuam). */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .topbar-inner { flex-wrap: nowrap; gap: 0.4rem; padding: 0.45rem 0.6rem; }
+  .brand { gap: 0.4rem; }
+  .brand-name { font-size: 0.95rem; white-space: nowrap; }
+  .topnav { flex-wrap: nowrap; gap: 0.1rem; }
+  .topnav a { font-size: 0.84rem; padding: 0.4rem 0.45rem; white-space: nowrap; }
+  .topnav .icon-btn { font-size: 0.84rem; padding: 0.4rem 0.55rem; white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  .brand-name { display: none; }
+  .topnav .theme-toggle-label { display: none; }
+}
 /* Celular estreito: os rotulos da barra inferior cabem sem vazar. */
 @media (max-width: 380px) {
   .bottom-nav-item { font-size: 0.66rem; }
@@ -664,7 +682,8 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
   /* Abaixo da barra inferior (45) e do modal (60): nunca cobre os dois. */
   position: fixed; right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 44;
   bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.9rem);
-  display: grid; justify-items: end; gap: 0.6rem;
+  /* DOM: botão antes do painel (ordem de Tab); visual: painel acima. */
+  display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 0.6rem;
 }
 .flutuante-botao {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -797,7 +816,9 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
   padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem;
 }
 .feed-card:hover { border-color: var(--accent); }
-.feed-card.is-expirado { opacity: 0.78; }
+/* 0,9 mantém o texto secundário (--muted) acima de 4,5:1 nos dois temas;
+   0,78 derrubava para ~3,8:1 no claro. */
+.feed-card.is-expirado { opacity: 0.9; }
 .feed-topo { display: flex; gap: 0.8rem; align-items: flex-start; min-width: 0; }
 .feed-desconto {
   flex: none; width: 92px; min-height: 92px;
@@ -977,3 +998,44 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
   .brand-icon { transition: transform 0.2s ease; }
   .brand:hover .brand-icon { transform: rotate(-6deg) scale(1.06); }
 }
+
+/* ---------- Logo oficial da loja (card, avatar e header) ----------
+   Arquivo local em assets/img/lojas/ (ou favicon do domínio da loja
+   salva pela pessoa). Fundo branco neutro: logo claro ou escuro lê nos
+   dois temas. object-fit: contain, sem distorcer nem cortar. Se a
+   imagem não carregar, ela sai (JS) e a letra de reserva aparece. */
+.loja-avatar { position: relative; overflow: hidden; }
+.loja-avatar .loja-logo-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: #ffffff; padding: 3px;
+}
+.loja-avatar-grande .loja-logo-img { padding: 5px; }
+.card-head { align-items: center; }
+.card-head h3 { flex: 1 1 auto; min-width: 0; }
+.modal-cabeca { display: flex; align-items: center; gap: 0.7rem; margin-right: 2.5rem; }
+.modal-cabeca .loja-avatar { width: 44px; height: 44px; font-size: 1.2rem; }
+.modal-cabeca h2 { margin: 0; }
+.candidato-head .loja-avatar { width: 34px; height: 34px; }
+/* Topo do card (tile): logo numa caixa branca sobre a cor da loja,
+   letra atrás como reserva, nome embaixo. */
+.marca-loja { position: relative; }
+.marca-loja-logo-caixa {
+  position: absolute; top: 0.7rem; left: 50%; transform: translateX(-50%);
+  width: min(74%, 230px); height: 62px;
+  background: #ffffff; border-radius: 12px; padding: 7px 14px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(22, 35, 58, 0.18);
+}
+.marca-loja-logo-caixa .loja-logo-img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  object-fit: contain;
+}
+.feed-media .marca-loja-logo-caixa {
+  top: 50%; transform: translate(-50%, -50%);
+  width: calc(100% - 14px); height: calc(100% - 14px); padding: 5px;
+}
+.marca-loja { justify-content: flex-end; }
+.marca-loja-inicial {
+  position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%);
+}
+.feed-media .marca-loja-inicial { top: 50%; }

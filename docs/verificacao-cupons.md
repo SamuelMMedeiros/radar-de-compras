@@ -63,8 +63,14 @@ Nenhum cupom entra no painel nem no diretório do site sem conferir, na fonte:
   disfarçada de condição verificada;
 - **Validade/prazo** (`validade`), quando a fonte informar; se não informar,
   deixar sem validade em vez de chutar data;
-- **Fonte e data da conferência**: `fonte_nome`, `fonte_url` e `conferido_em`
+- **Fonte e data da conferência**: `fonte_nome` e `conferido_em`
   preenchidos em todo cupom/oferta, junto de `url_destino` quando houver.
+  `fonte_url` é o link público da fonte; ela só fica `null` quando a fonte
+  é **interna** (ex.: painel interno de sites para compras) e `fonte_nome`
+  declara isso ("Painel interno …; sem link público da fonte") — nunca
+  apontar `fonte_url` para a home da loja fingindo fonte oficial, e cupom
+  **confirmado nunca** tem `fonte_url` null. O `scripts/validar.py` erra
+  nesses casos.
 
 ## Regra de publicação
 
@@ -74,6 +80,15 @@ Nenhum cupom entra no painel nem no diretório do site sem conferir, na fonte:
   confirmado — por mais confiável que o agregador pareça.
 - **Candidato sempre rotulado "não testado"**: cupom de agregador, notícia ou
   criador aparece como candidato, nunca como garantido.
+- **Mercado Livre é exceção combinada (2026-12-21)**: nada de cupom
+  individual do ML como candidato no Radar. O card/botão aponta para a
+  **central oficial de cupons** (`mercadolivre.com.br/ofertas/cupons`) já
+  com o código de afiliado de quem mantém o site (matt_word/matt_tool/
+  ref/forceInApp do link dele, montados em `comCodigoAfiliado`); os
+  cupons disponíveis aparecem lá dentro, conforme a conta da pessoa.
+  Não reintroduzir código/desconto/validade do ML sem verificar na
+  própria loja — o `scripts/validar.py` reprova cupom/oferta do Mercado
+  Livre nos JSONs.
 - **Sem `condicoes` preenchido, não publica**: nenhum cupom (confirmado ou
   candidato) entra no painel nem no diretório do site com a condição de uso vazia ou
   omitida. Ou a condição verificada na fonte, em texto curto e direto em
@@ -84,8 +99,13 @@ Nenhum cupom entra no painel nem no diretório do site sem conferir, na fonte:
   `validade` anterior à data da conferência muda para `expirado` (histórico,
   não some sem registro) antes de qualquer commit/push.
 - **`scripts/validar.py` verde é obrigatório**: rodar
-  `python3 scripts/validar.py` e só publicar com ele verde e sem avisos
-  (ele já erra se `validade` < `conferido_em` sem status `expirado`).
+  `python3 scripts/validar.py` e só publicar com ele verde e sem avisos.
+  Ele erra se: `validade` já venceu (comparada com **hoje**) sem status
+  `expirado`; cupom `confirmado` com fonte fora do domínio da loja
+  (subdomínio/alias contam; perfil oficial em rede social vira aviso
+  forte para conferir à mão, pois o script não prova que o perfil é o
+  oficial); ou fonte interna declarada com `fonte_url` preenchida /
+  `fonte_url` null sem declaração de fonte interna.
 - **Ids estáveis, sem duplicar**: manter a chave da loja e a chave do cupom
   (código, ou título quando não há código); atualizar o existente em vez de
   criar outro igual. O mesmo vale para o painel "Sites para compras".

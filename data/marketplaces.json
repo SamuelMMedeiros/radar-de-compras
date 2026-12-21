@@ -11,58 +11,13 @@
         "roupas"
       ],
       "url": "https://www.mercadolivre.com.br/",
-      "url_cupons": "https://www.mercadolivre.com.br/cupons",
+      "url_cupons": "https://www.mercadolivre.com.br/ofertas/cupons",
       "instagram": null,
-      "descricao": "Maior marketplace do Brasil, com cupons de ativação e códigos em produtos selecionados.",
+      "descricao": "Maior marketplace do Brasil. Os cupons ficam na central oficial do Mercado Livre, conforme a conta de cada pessoa.",
       "favorito_padrao": false,
-      "ofertas": [
-        {
-          "conferido_em": "2026-12-20",
-          "detalhe": "Tecnoblog (atualizado em 18/12/2026) lista cupons de Natal para celulares, smartwatches, tablets e outros produtos selecionados; confira na página oficial de cupons com a conta conectada.",
-          "fonte_nome": "Tecnoblog",
-          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
-          "titulo": "Cupons de Natal de até 35% OFF"
-        }
-      ],
-      "cupons": [
-        {
-          "codigo": "SUPERPROMO35",
-          "condicoes": "Compra mínima de R$ 1 e desconto máximo de R$ 500, em produtos selecionados, segundo o Tecnoblog atualizado em 18/12/2026. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
-          "desconto": "35% OFF",
-          "fonte_nome": "Tecnoblog",
-          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
-          "status": "candidato",
-          "titulo": "35% OFF em selecionados",
-          "url_destino": "https://www.mercadolivre.com.br/cupons",
-          "validade": null
-        },
-        {
-          "codigo": "OFFPRAVC30",
-          "condicoes": "Compra mínima de R$ 1 e desconto máximo de R$ 500 em selecionados (Tecnoblog, 18/12/2026); o Seletronic informa validade até 28/12/2026, sujeita ao limite de resgates. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
-          "desconto": "30% OFF",
-          "fonte_nome": "Seletronic",
-          "fonte_url": "https://seletronic.com.br/cupom-mercado-livre-4-descontos-22-a-30-off-03-12-2026/",
-          "status": "candidato",
-          "titulo": "30% OFF em selecionados",
-          "url_destino": "https://www.mercadolivre.com.br/cupons",
-          "validade": "2026-12-28"
-        },
-        {
-          "codigo": "LEVEAGORA",
-          "condicoes": "Compra mínima de R$ 29 e desconto máximo de R$ 500, em produtos selecionados, segundo o Tecnoblog atualizado em 18/12/2026. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
-          "desconto": "25% OFF",
-          "fonte_nome": "Tecnoblog",
-          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-mercado-livre/",
-          "status": "candidato",
-          "titulo": "25% OFF em selecionados",
-          "url_destino": "https://www.mercadolivre.com.br/cupons",
-          "validade": null
-        }
-      ],
-      "observacao": "Página oficial de cupons: mercadolivre.com.br/cupons (exige conta conectada para ver/resgatar, segundo guias de 12/12 e 19/12/2026); a leitura direta do domínio foi bloqueada na pesquisa de 20/12/2026, então nenhum código foi confirmado na própria loja. Os botões levam a essa página já com o código de afiliado do dono do site."
+      "ofertas": [],
+      "cupons": [],
+      "observacao": "Central oficial de cupons: mercadolivre.com.br/ofertas/cupons. Decisão de 2026-12-21: o Radar não lista cupom individual do Mercado Livre sem verificar na própria loja; os botões abrem a central oficial já com o código de afiliado de quem mantém o site (pode abrir no app), e os cupons disponíveis aparecem lá dentro, conforme a conta da pessoa."
     },
     {
       "id": "shopee",

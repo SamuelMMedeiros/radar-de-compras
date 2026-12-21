@@ -107,9 +107,17 @@
   }
   function texto(valor) { return typeof valor === "string" ? valor.trim() : ""; }
   function lista(valor) { return Array.isArray(valor) ? valor : []; }
+  /* Só https e sem usuário/senha embutidos na URL (userinfo disfarça o
+     domínio real: https://loja.com@site-ruim.com). */
   function urlSegura(valor) {
     var u = texto(valor);
-    return /^https?:\/\//i.test(u) ? u : "";
+    if (!/^https:\/\//i.test(u)) return "";
+    try {
+      var parsed = new URL(u);
+      if (parsed.protocol !== "https:" || parsed.username || parsed.password ||
+          !parsed.hostname) return "";
+    } catch (e) { return ""; }
+    return u;
   }
   function formatarData(valor) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(valor));
@@ -145,6 +153,10 @@
     document.documentElement.setAttribute("data-theme", tema);
     document.querySelectorAll(".theme-toggle-btn").forEach(function (botao) {
       botao.setAttribute("aria-pressed", tema === "dark" ? "true" : "false");
+      /* Nome acessível começa pelo texto visível (label-in-name). */
+      botao.setAttribute("aria-label",
+        (tema === "dark" ? "Tema claro" : "Tema escuro") +
+        ": alternar tema claro e escuro");
     });
     document.querySelectorAll(".theme-toggle-label").forEach(function (rotulo) {
       rotulo.textContent = tema === "dark" ? "Tema claro" : "Tema escuro";
@@ -175,6 +187,27 @@
     window.setTimeout(function () {
       if (elemento) elemento.focus({ preventScroll: true });
     }, movimentoReduzido() ? 60 : 480);
+  }
+  /* Foco após re-render: o elemento clicado some do DOM e o foco cairia
+     no corpo da página. Estas ajudas devolvem o foco ao equivalente que
+     ficou (mesma loja/produto) ou ao título da seção. */
+  function focarAgora(elemento) {
+    if (elemento && elemento.isConnected) {
+      elemento.focus({ preventScroll: true });
+      return true;
+    }
+    return false;
+  }
+  function focarTituloSecao(idSecao) {
+    var secao = document.getElementById(idSecao);
+    var titulo = secao ? secao.querySelector("h1, h2") : null;
+    if (titulo && !titulo.hasAttribute("tabindex")) titulo.setAttribute("tabindex", "-1");
+    return focarAgora(titulo);
+  }
+  function focarEquivalente(raiz, seletor, idSecaoReserva) {
+    var alvo = raiz ? raiz.querySelector(seletor) : null;
+    if (focarAgora(alvo)) return true;
+    return idSecaoReserva ? focarTituloSecao(idSecaoReserva) : false;
   }
 
   /* ---------- normalização dos dados do diretório ---------- */
@@ -310,6 +343,19 @@
       if (existente && existente !== etiqueta) return { url: destino, afiliado: false };
       u.searchParams.set("matt_word", etiqueta);
       u.searchParams.set("matt_tool", ferramenta);
+      /* ref e forceInApp vêm do próprio link de afiliado configurado
+         (config.js), sem inventar parâmetro: é o formato que o Mercado
+         Livre gerou para quem mantém o site, inclusive abrir no app. */
+      var vitrine = urlSegura(CONFIG.mercadoLivreAfiliadoUrl);
+      var paramsVitrine = vitrine ? new URL(vitrine).searchParams : null;
+      ["ref", "forceInApp"].forEach(function (chave) {
+        var valor = paramsVitrine ? paramsVitrine.get(chave) : null;
+        /* Substituir/remover o que já veio no destino: ref/forceInApp de
+           outra origem não pode acompanhar a etiqueta do site. (Etiqueta
+           de terceiro, acima, continua intocada e sem afiliado nosso.) */
+        if (valor) u.searchParams.set(chave, valor);
+        else u.searchParams.delete(chave);
+      });
       return { url: u.toString(), afiliado: true };
     } catch (e) { return { url: destino, afiliado: false }; }
   }
@@ -320,7 +366,7 @@
   }
   function destinoLoja(loja) { return comCodigoAfiliado(loja.url); }
   function destinoCuponsLoja(loja) { return comCodigoAfiliado(loja.url_cupons); }
-  function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener"; }
+  function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"; }
   function textoDisclosure() {
     return afiliadoAtivo()
       ? "Link de afiliado: comprar por ele pode gerar comissão para quem mantém o site, sem custo extra para você. " +
@@ -529,14 +575,24 @@
       .replace(/\bcandidatos?\b/gi, "não testado ainda");
   }
 
-  function fonteHTML(item) {
+  function fonteHTML(item, nomeLoja) {
     if (!item.fonte_nome && !item.fonte_url) return "";
     var nome = esc(item.fonte_nome || "Fonte");
     var destinoFonte = comCodigoAfiliado(item.fonte_url);
     var link = destinoFonte.url
-      ? ' <a href="' + esc(destinoFonte.url) + '" target="_blank" rel="' + relDe(destinoFonte) + '">ver fonte</a>'
+      ? ' <a href="' + esc(destinoFonte.url) + '" target="_blank" rel="' + relDe(destinoFonte) + '"' +
+        (nomeLoja ? ' aria-label="ver fonte de ' + esc(nomeLoja) + '"' : "") + ">ver fonte</a>"
       : "";
     return "Fonte: <strong>" + nome + "</strong>" + link;
+  }
+  /* Validade da oferta: ela não tem campo próprio; se o detalhe/título
+     traz prazo, não negar dizendo "não informada". */
+  function validadeOfertaTexto(oferta) {
+    var textoOferta = (oferta.titulo || "") + " " + (oferta.detalhe || "");
+    if (/(válid[oa] até|até \d{1,2}\/\d{1,2}|de \d{1,2} a \d{1,2}\/\d{1,2}|campanha de \d)/i.test(textoOferta)) {
+      return "veja o prazo no detalhe acima e confirme na loja";
+    }
+    return "não informada pela fonte";
   }
 
 
@@ -795,6 +851,23 @@
 
   /* ---------- card de loja (favorita e Mercado Livre fixo) ---------- */
   function destaqueCupomHTML(loja) {
+    /* Mercado Livre: nada de cupom individual não verificado. O caminho
+       é a central oficial de cupons (com afiliado), onde os cupons da
+       conta da pessoa aparecem lá dentro. */
+    if (loja.id === ID_MERCADO_LIVRE) {
+      var central = destinoCuponsLoja(loja);
+      return '<div class="best">' +
+        '<span class="best-label">Central de cupons</span>' +
+        '<span class="best-title">Cupons direto na central oficial do Mercado Livre</span>' +
+        '<span class="best-meta">Os cupons disponíveis aparecem lá dentro, conforme a sua conta. ' +
+        "Toque para abrir — pode abrir no app do Mercado Livre.</span>" +
+        (central.url
+          ? '<a class="btn btn-small btn-primary" href="' + esc(central.url) +
+            '" target="_blank" rel="' + relDe(central) + '">' + ICONE_EXTERNO +
+            "Abrir central de cupons do Mercado Livre</a>"
+          : "") +
+        "</div>";
+    }
     var cupom = melhorCupom(loja);
     var oferta = loja.ofertas[0] || null;
     if (cupom) {
@@ -809,14 +882,15 @@
           ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
             /* Expirado é só histórico: sem botão de copiar nem de usar. */
             (statusCupom !== "expirado"
-              ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+              ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) +
+                '" aria-label="Copiar cupom de ' + esc(loja.nome) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
               : "") + "</span>"
           : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
         condicaoHTML(cupom, true) +
         cupomMetaHTML(cupom) +
         (validos > 1
           ? '<span class="best-meta">Tem mais cupons em “Ver detalhes”.</span>' : "") +
-        (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+        (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
         (statusCupom === "expirado" ? '<span class="best-meta">Esse cupom já venceu; fica aqui só para você ver.</span>' : "") +
         "</div>";
     }
@@ -826,7 +900,7 @@
         (oferta.detalhe ? '<span class="best-meta">' + esc(oferta.detalhe) + "</span>" : "") +
         (formatarData(oferta.conferido_em)
           ? '<span class="cupom-meta"><span><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</span>" +
-            "<span><strong>Validade:</strong> não informada pela fonte</span></span>"
+            "<span><strong>Validade:</strong> " + esc(validadeOfertaTexto(oferta)) + "</span></span>"
           : "") +
         "</div>";
     }
@@ -873,7 +947,7 @@
     }
 
     return '<article class="card' + (opcoes.fixo ? " card-ml" : "") + '" data-card-loja="' + esc(loja.id) + '">' +
-      '<div class="card-head"><h3>' + esc(loja.nome) + "</h3>" +
+      '<div class="card-head">' + avatarLojaHTML(loja) + "<h3>" + esc(loja.nome) + "</h3>" +
       (opcoes.fixo ? "" :
         '<span class="fav-marca" aria-hidden="true">' + ICONE_ESTRELA + "</span>") +
       "</div>" +
@@ -883,11 +957,16 @@
       corpo +
       (opcoes.fixo ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
       '<div class="card-foot">' +
-        '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes</button>' +
+        '<button type="button" class="btn" data-detalhes="' + esc(loja.id) +
+          '" aria-label="Ver detalhes de ' + esc(loja.nome) + '">Ver detalhes</button>' +
         (destinoCupons && destinoCupons.url
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
-            'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
-        (destino.url ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
+            (opcoes.fixo
+              ? 'aria-label="Ver cupons no app: abrir a central de cupons do Mercado Livre">' + ICONE_EXTERNO + "Ver cupons no app</a>"
+              : 'aria-label="Ver cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>")
+          : "") +
+        (destino.url ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" ' +
+          'aria-label="Ir para a loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
         (opcoes.fixo ? "" :
           '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) + '" ' +
           'aria-label="Remover ' + esc(loja.nome) + ' das suas lojas">Remover</button>') +
@@ -922,7 +1001,7 @@
       tipo: "marketplace",
       categorias: [],
       url: "https://www.mercadolivre.com.br/",
-      url_cupons: urlSegura(CONFIG.mercadoLivreCuponsUrl) || "https://www.mercadolivre.com.br/cupons",
+      url_cupons: urlSegura(CONFIG.mercadoLivreCuponsUrl) || "https://www.mercadolivre.com.br/ofertas/cupons",
       instagram: null,
       descricao: "",
       ofertas: [],
@@ -961,7 +1040,8 @@
     var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
     var dominio = dominioDeUrl(loja.url);
     var ehML = loja.id === ID_MERCADO_LIVRE;
-    var html = "<h2 id=\"modal-titulo\">" + esc(loja.nome) + "</h2>" +
+    var html = '<div class="modal-cabeca">' + avatarLojaHTML(loja) +
+      "<h2 id=\"modal-titulo\">" + esc(loja.nome) + "</h2></div>" +
       (dominio ? '<p class="card-dominio">' + esc(dominio) + "</p>" : "") +
       '<div class="card-tags">' +
       (ehML ? '<span class="tag tag-fixo">Sempre no Radar</span>' : "") +
@@ -971,21 +1051,30 @@
       (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
       (loja.cupons.length ? "<p>" + seloComSignificadoHTML(statusDaLoja(loja)) + "</p>" : "") +
       '<div class="detail-actions">' +
-      (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
+      (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" aria-label="Ir para a loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
       (destinoCupons && destinoCupons.url
         ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
-          'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Página de cupons da loja</a>" : "") +
+          (ehML
+            ? 'aria-label="Abrir central de cupons do Mercado Livre">' + ICONE_EXTERNO + "Abrir central de cupons do Mercado Livre</a>"
+            : 'aria-label="Página de cupons da loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Página de cupons da loja</a>")
+        : "") +
       (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
       (loja.favorita
-        ? '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) + '">Remover das suas lojas</button>'
+        ? '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) +
+          '" aria-label="Remover das suas lojas: ' + esc(loja.nome) + '">Remover das suas lojas</button>'
         : loja.diretorio && !ehML && !lojaEstaSalva(loja)
-          ? '<button type="button" class="btn btn-primary" data-favoritar-loja="' + esc(loja.id) + '">' + ICONE_ESTRELA + "Salvar nas suas lojas</button>"
+          ? '<button type="button" class="btn btn-primary" data-favoritar-loja="' + esc(loja.id) +
+            '" aria-label="Salvar nas suas lojas: ' + esc(loja.nome) + '">' + ICONE_ESTRELA + "Salvar nas suas lojas</button>"
           : "") +
       "</div>" +
       (ehML ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "");
 
     html += "<h3>Cupons</h3>";
-    if (loja.cupons.length) {
+    if (ehML) {
+      html += '<p class="modal-note">Os cupons do Mercado Livre ficam na central oficial: ' +
+        "os disponíveis para a sua conta aparecem lá dentro. O Radar não lista código " +
+        "individual do Mercado Livre sem verificar na própria loja.</p>";
+    } else if (loja.cupons.length) {
       html += cuponsOrdenados(loja).map(function (c) { return cupomDetalheHTML(loja, c); }).join("");
     } else if (!estado.dadosCarregados && estado.dadosFalharam) {
       html += '<p class="modal-note">Não consegui carregar os cupons do Radar agora. Os links da loja acima continuam funcionando.</p>';
@@ -1002,11 +1091,11 @@
 
     if (loja.ofertas.length) {
       html += "<h3>Promoções</h3>" + loja.ofertas.map(function (oferta) {
-        var fonte = fonteHTML(oferta);
+        var fonte = fonteHTML(oferta, loja.nome);
         return '<div class="detail-item"><h4>' + esc(oferta.titulo) + "</h4>" +
           (oferta.detalhe ? '<p class="detail-meta">' + esc(oferta.detalhe) + "</p>" : "") +
           (oferta.conferido_em ? '<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</p>" +
-            '<p class="detail-meta"><strong>Validade:</strong> não informada pela fonte</p>' : "") +
+            '<p class="detail-meta"><strong>Validade:</strong> ' + esc(validadeOfertaTexto(oferta)) + "</p>" : "") +
           (fonte ? '<p class="detail-meta">' + fonte + "</p>" : "") + "</div>";
       }).join("");
     }
@@ -1021,10 +1110,17 @@
     el["modal-fechar"].focus();
   }
 
-  function fecharModal() {
+  function fecharModal(focoReserva) {
     el["modal-backdrop"].hidden = true;
     document.body.style.overflow = "";
-    if (estado.ultimoFoco && estado.ultimoFoco.focus) estado.ultimoFoco.focus();
+    if (estado.ultimoFoco && estado.ultimoFoco.isConnected) {
+      estado.ultimoFoco.focus();
+    } else if (typeof focoReserva === "function") {
+      focoReserva();
+    } else {
+      focarTituloSecao("suas-lojas");
+    }
+    estado.ultimoFoco = null;
   }
 
   if (el["modal-fechar"]) el["modal-fechar"].addEventListener("click", fecharModal);
@@ -1057,7 +1153,8 @@
       partes.push('<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
         /* Expirado é só histórico: sem botão de copiar nem de usar. */
         (status !== "expirado"
-          ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+          ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) +
+            '" aria-label="Copiar cupom de ' + esc(loja.nome) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
           : "") + "</span>");
     } else {
       partes.push('<p class="detail-meta">Sem código: o desconto é aplicado na página da loja.</p>');
@@ -1073,7 +1170,7 @@
         esc(textoSimples(cupom.condicoes)) + "</p>");
     }
     partes.push(cupomMetaHTML(cupom));
-    var fonte = fonteHTML(cupom);
+    var fonte = fonteHTML(cupom, loja.nome);
     if (fonte) partes.push('<p class="detail-meta">' + fonte + "</p>");
     if (status === "candidato") {
       partes.push('<p class="detail-meta">Esse cupom foi achado fora da loja e <strong>ainda não foi testado</strong>. Pode não funcionar — confira o desconto antes de pagar.</p>');
@@ -1083,7 +1180,7 @@
     }
     if (destino.url && status !== "expirado") {
       partes.push('<div class="detail-actions"><a class="btn btn-small btn-primary" href="' + esc(destino.url) +
-        '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a></div>");
+        '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a></div>");
     }
     if (loja.id === "mercado-livre") {
       partes.push('<p class="disclosure">' + esc(textoDisclosure()) + "</p>");
@@ -1252,10 +1349,13 @@
     } else if (salvo === "suas-lojas") {
       acao = '<span class="candidato-salvo">' + ICONE_CHECK + "Já está nas suas lojas</span>";
     } else {
-      acao = '<button type="button" class="btn btn-primary" data-confirmar-candidato="' + indice + '">Salvar esta loja</button>';
+      acao = '<button type="button" class="btn btn-primary" data-confirmar-candidato="' + indice +
+        '" aria-label="Salvar esta loja: ' + esc(candidato.nome) + '">Salvar esta loja</button>';
     }
     return '<article class="candidato">' +
-      '<div class="candidato-head"><h3>' + esc(candidato.nome) + "</h3>" + seloFonte + "</div>" +
+      '<div class="candidato-head">' +
+      avatarLojaHTML({ id: candidato.diretorioId || "", nome: candidato.nome, url: candidato.url }) +
+      "<h3>" + esc(candidato.nome) + "</h3>" + seloFonte + "</div>" +
       '<p class="card-dominio">' + esc(candidato.dominio) + "</p>" +
       (candidato.titulo && normalizar(candidato.titulo) !== normalizar(candidato.nome)
         ? '<p class="candidato-titulo">' + esc(candidato.titulo) + "</p>" : "") +
@@ -1263,9 +1363,11 @@
       '<div class="candidato-acoes">' + acao +
       (destino.url
         ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" ' +
-          'aria-label="Abrir ' + esc(candidato.nome) + ' para conferir se é a loja certa">' +
+          'aria-label="Abrir para conferir: ' + esc(candidato.nome) + '">' +
           ICONE_EXTERNO + "Abrir para conferir</a>" : "") +
-      "</div></article>";
+      "</div>" +
+      (destino.afiliado ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+      "</article>";
   }
   /* estadoBusca: {termo, candidatos, fase: "diretorio"|"buscando"|
      "pronto"|"erro", mensagemExtra, mostrarOutras} */
@@ -1274,7 +1376,7 @@
     if (!caixa) return;
     estado.candidatos = estadoBusca.candidatos;
     caixa.hidden = false;
-    var html = '<h2 class="resultados-titulo">É alguma destas?</h2>';
+    var html = '<h2 class="resultados-titulo" tabindex="-1">É alguma destas?</h2>';
     if (estadoBusca.candidatos.length) {
       html += '<p class="resultados-nota">Confira o endereço de cada uma antes de salvar. ' +
         "Sugestão da busca pode não ser a loja oficial.</p>" +
@@ -1310,7 +1412,7 @@
     var seq = ++buscaSeq;
     buscandoExterno = true;
     if (el["buscar-loja-btn"]) {
-      el["buscar-loja-btn"].disabled = true;
+      el["buscar-loja-btn"].setAttribute("aria-disabled", "true");
       el["buscar-loja-btn"].textContent = "Buscando…";
     }
     if (el["form-busca-loja"]) el["form-busca-loja"].setAttribute("aria-busy", "true");
@@ -1401,7 +1503,7 @@
       if (seq !== buscaSeq) return;
       buscandoExterno = false;
       if (el["buscar-loja-btn"]) {
-        el["buscar-loja-btn"].disabled = false;
+        el["buscar-loja-btn"].removeAttribute("aria-disabled");
         el["buscar-loja-btn"].textContent = "Buscar";
       }
       if (el["form-busca-loja"]) el["form-busca-loja"].removeAttribute("aria-busy");
@@ -1433,6 +1535,10 @@
   if (el["form-busca-loja"]) {
     el["form-busca-loja"].addEventListener("submit", function (e) {
       e.preventDefault();
+      /* Botão em aria-disabled durante a busca: clique nele não repete.
+         Enter no campo continua podendo trocar a busca em andamento. */
+      if (e.submitter && e.submitter === el["buscar-loja-btn"] &&
+          el["buscar-loja-btn"].getAttribute("aria-disabled") === "true") return;
       buscarLoja(el["termo-loja"] ? el["termo-loja"].value : "");
     });
   }
@@ -1475,10 +1581,16 @@
       feedbackBusca(candidato.nome + " salva em “Suas lojas”.", false);
       toast(candidato.nome + " salva em “Suas lojas”.");
     }
-    /* Atualiza os botões dos candidatos (salvo vira "já está"). */
+    /* Atualiza os botões dos candidatos (salvo vira "já está") e devolve
+       o foco ao card confirmado (o botão clicado vira texto). */
     if (el["resultados-busca"] && !el["resultados-busca"].hidden) {
       var termo = el["termo-loja"] ? texto(el["termo-loja"].value) : "";
       renderizarResultados({ termo: termo, candidatos: estado.candidatos, fase: "pronto" });
+      var cartao = el["resultados-busca"].querySelectorAll(".candidato")[indice];
+      if (!focarEquivalente(cartao, "a.btn, button", null) &&
+          !focarEquivalente(el["resultados-busca"], "[data-confirmar-candidato]", null)) {
+        focarAgora(el["resultados-busca"].querySelector(".resultados-titulo"));
+      }
     }
   }
 
@@ -1541,6 +1653,7 @@
       toast(nome + " salva em “Suas lojas”.");
       el["form-manual"].reset();
       rolarPara(document.getElementById("suas-lojas"));
+      focarDepois(document.getElementById("titulo-suas-lojas"));
     });
   }
 
@@ -1564,8 +1677,14 @@
     var favoritar = e.target.closest("[data-favoritar-loja]");
     if (favoritar) {
       e.stopPropagation();
-      favoritarLojaDiretorio(favoritar.getAttribute("data-favoritar-loja"));
-      if (!el["modal-backdrop"].hidden) fecharModal();
+      var idFavoritar = favoritar.getAttribute("data-favoritar-loja");
+      var modalAbertoFav = !el["modal-backdrop"].hidden;
+      favoritarLojaDiretorio(idFavoritar, favoritar, modalAbertoFav);
+      if (modalAbertoFav) {
+        fecharModal(function () {
+          focarEquivalente(document, '[data-detalhes="' + idFavoritar + '"]', "feed");
+        });
+      }
       return;
     }
     if (e.target.closest("[data-recarregar]")) { window.location.reload(); return; }
@@ -1588,8 +1707,8 @@
       e.stopPropagation();
       var urlFav = removerFav.getAttribute("data-remover-favorita");
       var alvo = estado.favoritas.filter(function (f) { return f.url === urlFav; })[0];
+      var modalAbertoRem = !el["modal-backdrop"].hidden;
       if (alvo && removerFavorita(alvo)) {
-        if (!el["modal-backdrop"].hidden) fecharModal();
         toast(alvo.nome + " removida das suas lojas.");
         if (el["resultados-busca"] && !el["resultados-busca"].hidden) {
           renderizarResultados({
@@ -1597,6 +1716,13 @@
             candidatos: estado.candidatos, fase: "pronto"
           });
         }
+        /* O card removido some: foco no próximo card ou no estado vazio. */
+        var focarSuasLojas = function () {
+          focarEquivalente(document.getElementById("suas-lojas"),
+            ".card [data-detalhes], #vazio-buscar", "suas-lojas");
+        };
+        if (modalAbertoRem) fecharModal(focarSuasLojas);
+        else focarSuasLojas();
       }
       return;
     }
@@ -1660,6 +1786,22 @@
       rolarPara(destino);
       try { window.history.pushState(null, "", "#" + (destino ? destino.id : nome)); }
       catch (err) { /* file:// sem histórico */ }
+      var tituloDestino = destino ? destino.querySelector("h1, h2") : null;
+      if (tituloDestino) focarDepois(tituloDestino);
+    });
+  });
+  /* Âncoras comuns (rodapé, pular para o conteúdo): rolar e focar o
+     título da seção, para teclado/leitor de tela acompanharem o salto. */
+  document.querySelectorAll('a[href^="#"]:not([data-nav])').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = (link.getAttribute("href") || "").slice(1);
+      var destino = id ? document.getElementById(id) : null;
+      if (!destino) return;
+      e.preventDefault();
+      rolarPara(destino);
+      try { window.history.pushState(null, "", "#" + id); } catch (err) { /* sem histórico */ }
+      var titulo = destino.querySelector ? destino.querySelector("h1, h2") : null;
+      focarDepois(titulo || destino);
     });
   });
   if ("IntersectionObserver" in window) {
@@ -1800,17 +1942,56 @@
     for (var i = 0; i < chave.length; i++) soma += chave.charCodeAt(i) * (i + 1);
     return "marca-cor-" + (soma % 8);
   }
+  /* Logo oficial da loja: arquivo local versionado (assets/img/lojas/,
+     baixado uma vez do site oficial) para as lojas do diretório. Loja
+     salva pela pessoa ou nova no diretório, sem logo local, tenta o
+     favicon do próprio domínio dela; se não carregar, fica a letra
+     (reserva atrás da imagem, ver handler de erro de imagem). */
+  var VERSAO_ASSETS = "20261221b";
+  var LOGOS_LOJAS = {
+    "aliexpress": "aliexpress.png", "alpha-co": "alpha-co.png",
+    "amazon-brasil": "amazon-brasil.png", "americanas": "americanas.png",
+    "berzerk-oversized": "berzerk-oversized.png",
+    "black-dragon-esporte": "black-dragon-esporte.png",
+    "casas-bahia": "casas-bahia.png", "insider-store": "insider-store.png",
+    "kabum": "kabum.png", "lojas-renner": "lojas-renner.png",
+    "magalu": "magalu.png", "mercado-livre": "mercado-livre.svg",
+    "nike-brasil": "nike-brasil.png", "pichau": "pichau.png",
+    "reserva": "reserva.png", "samsung-brasil": "samsung-brasil.png",
+    "shein-brasil": "shein-brasil.png", "shopee": "shopee.png",
+    "terabyte": "terabyte.png"
+  };
+  function logoDaLoja(loja) {
+    if (loja && LOGOS_LOJAS[loja.id]) {
+      return "assets/img/lojas/" + LOGOS_LOJAS[loja.id] + "?v=" + VERSAO_ASSETS;
+    }
+    var dominio = dominioDeUrl(loja && loja.url);
+    if (dominio && !ehDominioGenerico(dominio)) {
+      return "https://" + dominio + "/favicon.ico";
+    }
+    return "";
+  }
+  function imgLogoHTML(loja, classe) {
+    var src = logoDaLoja(loja);
+    if (!src) return "";
+    /* Decorativo: o nome da loja está em texto ao lado. */
+    return '<img class="loja-logo-img' + (classe ? " " + classe : "") +
+      '" src="' + esc(src) + '" alt="" aria-hidden="true" loading="lazy" ' +
+      'referrerpolicy="no-referrer">';
+  }
   function avatarLojaHTML(loja) {
     return '<span class="loja-avatar ' + classeCorLoja(loja) + '" aria-hidden="true">' +
-      esc(inicialLoja(loja.nome)) + "</span>";
+      esc(inicialLoja(loja.nome)) + imgLogoHTML(loja) + "</span>";
   }
   /* Arte do card sem foto inventada: inicial grande da loja sobre a cor
      dela, com anéis de radar desenhados em CSS. Decorativa (aria-hidden):
      o nome da loja já está em texto no card. */
   function marcaLojaHTML(loja, classeExtra) {
+    var logo = imgLogoHTML(loja);
     return '<span class="marca-loja ' + classeCorLoja(loja) +
       (classeExtra ? " " + classeExtra : "") + '" aria-hidden="true">' +
       '<span class="marca-loja-inicial">' + esc(inicialLoja(loja.nome)) + "</span>" +
+      (logo ? '<span class="marca-loja-logo-caixa">' + logo + "</span>" : "") +
       '<span class="marca-loja-nome">' + esc(loja.nome) + "</span></span>";
   }
   /* Linha da loja no card: nome (abre detalhes) + salvar com um toque. */
@@ -1839,25 +2020,29 @@
     var html = "";
     if (destinoCupons && destinoCupons.url && !opcoes.semVerCupons) {
       html += '<a class="btn btn-small btn-cupons" href="' + esc(destinoCupons.url) +
-        '" target="_blank" rel="' + relDe(destinoCupons) + '" aria-label="Ver a página de cupons de ' +
-        esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>";
+        '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
+        (loja.id === ID_MERCADO_LIVRE
+          ? 'aria-label="Ver cupons no app: abrir a central de cupons do Mercado Livre">' + ICONE_EXTERNO + "Ver cupons no app</a>"
+          : 'aria-label="Ver cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>");
     }
     if (destino.url) {
       html += '<a class="btn btn-small" href="' + esc(destino.url) +
-        '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>";
+        '" target="_blank" rel="' + relDe(destino) + '" aria-label="Ir para a loja: ' +
+        esc(loja.nome) + '">' + ICONE_EXTERNO + "Ir para a loja</a>";
     }
     html += '<button type="button" class="btn btn-small" data-detalhes="' + esc(loja.id) +
-      '">Detalhes</button>';
+      '" aria-label="Detalhes de ' + esc(loja.nome) + '">Detalhes</button>';
     return html;
   }
-  function codigoCupomHTML(cupom, status) {
+  function codigoCupomHTML(cupom, status, loja) {
     if (!cupom.codigo) {
       return '<span class="best-meta">Sem código para copiar: o desconto é aplicado na página da loja.</span>';
     }
     return '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
       (status !== "expirado"
         ? '<button type="button" class="btn btn-small btn-primary" data-copiar="' +
-          esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+          esc(cupom.codigo) + '" aria-label="Copiar cupom de ' + esc(loja ? loja.nome : "loja") + '">' +
+          ICONE_COPIAR + "Copiar cupom</button>"
         : "") + "</span>";
   }
 
@@ -1866,7 +2051,7 @@
     var cupom = item.cupom;
     var status = statusEfetivo(cupom);
     var destino = destinoCupom(loja, cupom);
-    var fonte = fonteHTML(cupom);
+    var fonte = fonteHTML(cupom, loja.nome);
     return '<article class="feed-card' + (status === "expirado" ? " is-expirado" : "") + '">' +
       '<div class="feed-topo">' +
         '<div class="feed-desconto' + (cupom.desconto ? "" : " is-sem-desconto") + '">' +
@@ -1878,7 +2063,7 @@
           seloComSignificadoHTML(status) +
         "</div>" +
       "</div>" +
-      codigoCupomHTML(cupom, status) +
+      codigoCupomHTML(cupom, status, loja) +
       condicaoHTML(cupom, true) +
       cupomMetaHTML(cupom) +
       (fonte ? '<p class="feed-fonte">' + fonte + "</p>" : "") +
@@ -1887,7 +2072,7 @@
       '<div class="feed-acoes">' +
         (destino.url && status !== "expirado"
           ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
-            '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
+            '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
           : "") +
         botoesSaidaHTML(loja, {}) +
       "</div></article>";
@@ -1896,7 +2081,7 @@
   function cardFeedOfertaHTML(item) {
     var loja = item.loja;
     var oferta = item.oferta;
-    var fonte = fonteHTML(oferta);
+    var fonte = fonteHTML(oferta, loja.nome);
     return '<article class="feed-card">' +
       '<div class="feed-topo">' +
         '<div class="feed-media">' + marcaLojaHTML(loja, "marca-loja-pequena") + "</div>" +
@@ -1909,7 +2094,7 @@
       (oferta.detalhe ? '<p class="feed-detalhe">' + esc(oferta.detalhe) + "</p>" : "") +
       '<span class="cupom-meta"><span><strong>Conferido em:</strong> ' +
         esc(formatarData(oferta.conferido_em) || "data não informada") + "</span>" +
-        "<span><strong>Validade:</strong> não informada pela fonte</span></span>" +
+        "<span><strong>Validade:</strong> " + esc(validadeOfertaTexto(oferta)) + "</span></span>" +
       (fonte ? '<p class="feed-fonte">' + fonte + "</p>" : "") +
       (loja.id === ID_MERCADO_LIVRE
         ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
@@ -1939,7 +2124,7 @@
       '<div class="destaque-corpo">' + lojaLinhaHTML(loja) +
         "<h3>" + esc(cupom.titulo) + "</h3>" +
         seloComSignificadoHTML(status) +
-        codigoCupomHTML(cupom, status) +
+        codigoCupomHTML(cupom, status, loja) +
         condicaoHTML(cupom, true) +
         cupomMetaHTML(cupom) +
         (loja.id === ID_MERCADO_LIVRE
@@ -1947,7 +2132,7 @@
         '<div class="feed-acoes">' +
           (destino.url && status !== "expirado"
             ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
-              '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
+              '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
             : "") +
           botoesSaidaHTML(loja, {}) +
         "</div>" +
@@ -1961,7 +2146,7 @@
     return '<article class="loja-card">' +
       '<div class="loja-card-topo"><span class="loja-avatar loja-avatar-grande ' +
         classeCorLoja(loja) + '" aria-hidden="true">' +
-        esc(inicialLoja(loja.nome)) + "</span>" +
+        esc(inicialLoja(loja.nome)) + imgLogoHTML(loja) + "</span>" +
         '<div class="loja-card-nome"><h3>' + esc(loja.nome) + "</h3>" +
         '<p class="card-dominio">' + esc(dominioDeUrl(loja.url)) + "</p></div></div>" +
       (loja.categorias.length
@@ -1987,9 +2172,10 @@
       "</div></article>";
   }
 
-  function favoritarLojaDiretorio(id) {
+  function favoritarLojaDiretorio(id, origem, semFoco) {
     var loja = lojaDiretorioPorId(id);
     if (!loja) return;
+    var secaoOrigem = origem && origem.closest ? origem.closest("section") : null;
     var resultado = adicionarFavorita(favoritaDoDiretorio(loja, "diretorio"));
     if (resultado.resultado === "mercado-livre") { irParaMercadoLivre(); return; }
     if (resultado.resultado === "ja-estava") {
@@ -1998,6 +2184,13 @@
       toast(loja.nome + " salva em “Suas lojas”.");
     }
     renderizarHome();
+    /* O botão "Salvar" vira "Nas suas lojas" (texto): foco no Detalhes
+       da mesma loja, na mesma seção de onde a pessoa clicou. */
+    if (!semFoco) {
+      focarEquivalente(secaoOrigem || document,
+        '[data-detalhes="' + id + '"]',
+        secaoOrigem ? secaoOrigem.id : "feed");
+    }
   }
 
   function atualizarStats() {
@@ -2155,8 +2348,16 @@
   }
   if (el["feed-mais"]) {
     el["feed-mais"].addEventListener("click", function () {
+      var antes = el["grade-feed"] ? el["grade-feed"].children.length : 0;
       estado.feedLimite += FEED_PAGINA;
       renderizarHome();
+      if (el["feed-mais"].hidden) {
+        /* Acabou: o botão some; foco no primeiro card novo. */
+        var novo = el["grade-feed"] ? el["grade-feed"].children[antes] : null;
+        if (!focarEquivalente(novo, "a.btn, button", null)) focarTituloSecao("feed");
+      } else {
+        focarAgora(el["feed-mais"]);
+      }
     });
   }
   function limparFiltrosFeed() {
@@ -2171,6 +2372,8 @@
       });
     }
     renderizarHome();
+    /* O "Ver tudo" some junto do estado vazio: foco no título do feed. */
+    focarTituloSecao("feed");
   }
   if (el["feed-limpar"]) el["feed-limpar"].addEventListener("click", limparFiltrosFeed);
   /* Digitar na busca já filtra o feed; o botão Buscar continua sendo o
@@ -2268,12 +2471,23 @@
     renderizarProdutos();
     return existia;
   }
+  function focarBotaoProduto(atributo, urlLimpa) {
+    var botoes = el["grade-produtos"]
+      ? el["grade-produtos"].querySelectorAll("[" + atributo + "]") : [];
+    for (var i = 0; i < botoes.length; i += 1) {
+      if (botoes[i].getAttribute(atributo) === urlLimpa) return focarAgora(botoes[i]);
+    }
+    return false;
+  }
   function removerProdutoSalvo(urlLimpa) {
     var chave = chaveProduto(urlLimpa);
     estado.produtos = estado.produtos.filter(function (p) { return chaveProduto(p.urlLimpa) !== chave; });
     salvarJSON(LS_PRODUTOS, estado.produtos);
     renderizarProdutos();
     toast("Produto removido deste aparelho.");
+    if (!focarEquivalente(el["grade-produtos"], "[data-remover-produto]", null)) {
+      focarTituloSecao("monitorar-preco");
+    }
   }
   function formatarPreco(produto) {
     /* Vale o preço numérico formatado aqui; precoTexto da resposta é só
@@ -2298,11 +2512,12 @@
       seloComSignificadoHTML(status) +
       (cupom.codigo
         ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
-          '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button></span>"
+          '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) +
+          '" aria-label="Copiar cupom de ' + esc(loja.nome) + '">' + ICONE_COPIAR + "Copiar cupom</button></span>"
         : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
       condicaoHTML(cupom, true) +
       cupomMetaHTML(cupom) +
-      (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+      (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
       "</div>";
   }
 
@@ -2382,7 +2597,7 @@
       .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
     if (!atual) return;
     conferindoPreco[chave] = true;
-    if (botao) { botao.disabled = true; botao.textContent = "Conferindo…"; }
+    if (botao) { botao.setAttribute("aria-disabled", "true"); botao.textContent = "Conferindo…"; }
     fetch(FUNCAO_EXTRAIR, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2404,6 +2619,7 @@
           var resumoAntes = window.RadarRecursos
             ? window.RadarRecursos.resumoHistorico(atual.historico) : null;
           salvarProduto(produto);
+          focarBotaoProduto("data-conferir-preco", produto.urlLimpa);
           if (produto.preco && resumoAntes && produto.preco < resumoAntes.ultimo.preco - 0.005) {
             toast("Preço caiu: de " + formatarValor(resumoAntes.ultimo.preco, produto.moeda) +
               " para " + formatarValor(produto.preco, produto.moeda) + ".");
@@ -2417,9 +2633,11 @@
       }
       toast("Não consegui reler essa página agora. O histórico continua como estava.");
       renderizarProdutos();
+      focarBotaoProduto("data-conferir-preco", atual.urlLimpa);
     }).catch(function () {
       toast("Não consegui falar com a função que lê o link. Confira sua conexão e tente de novo.");
       renderizarProdutos();
+      focarBotaoProduto("data-conferir-preco", atual.urlLimpa);
     }).then(function () { delete conferindoPreco[chave]; });
   }
 
@@ -2532,16 +2750,24 @@
       historicoHTML(produto) +
       '<div class="produto-acoes">' +
         (destinoProduto.url
-          ? '<a class="btn btn-primary" href="' + esc(destinoProduto.url) + '" target="_blank" rel="' + relDe(destinoProduto) + '">' + ICONE_EXTERNO + "Ver produto</a>" : "") +
+          ? '<a class="btn btn-primary" href="' + esc(destinoProduto.url) + '" target="_blank" rel="' + relDe(destinoProduto) + '" aria-label="Ver produto: ' + esc(produto.nome) + '">' + ICONE_EXTERNO + "Ver produto</a>" : "") +
         (destinoCupons && destinoCupons.url
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
-            'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
-        (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Detalhes da loja</button>' : "") +
-        '<button type="button" class="btn" data-conferir-preco="' + esc(produto.urlLimpa) + '">Conferir preço agora</button>' +
-        '<button type="button" class="btn" data-testar-pra-mim="' + esc(produto.urlLimpa) + '">Testar cupons pra mim</button>' +
+            (loja.id === ID_MERCADO_LIVRE
+              ? 'aria-label="Ver cupons no app: abrir a central de cupons do Mercado Livre">' + ICONE_EXTERNO + "Ver cupons no app</a>"
+              : 'aria-label="Ver cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>")
+          : "") +
+        (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) +
+          '" aria-label="Detalhes da loja: ' + esc(loja.nome) + '">Detalhes da loja</button>' : "") +
+        '<button type="button" class="btn" data-conferir-preco="' + esc(produto.urlLimpa) +
+          '" aria-label="Conferir preço agora: ' + esc(produto.nome) + '">Conferir preço agora</button>' +
+        '<button type="button" class="btn" data-testar-pra-mim="' + esc(produto.urlLimpa) +
+          '" aria-label="Testar cupons pra mim: ' + esc(produto.nome) + '">Testar cupons pra mim</button>' +
         (!loja && !favorita && estado.dadosCarregados
-          ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) + '">Salvar loja nas suas lojas</button>' : "") +
-        '<button type="button" class="btn btn-danger" data-remover-produto="' + esc(produto.urlLimpa) + '">Remover produto</button>' +
+          ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) +
+            '" aria-label="Salvar loja nas suas lojas: ' + esc(nomeLoja) + '">Salvar loja nas suas lojas</button>' : "") +
+        '<button type="button" class="btn btn-danger" data-remover-produto="' + esc(produto.urlLimpa) +
+          '" aria-label="Remover produto: ' + esc(produto.nome) + '">Remover produto</button>' +
       "</div>" +
       (temAfiliado ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
       "</article>";
@@ -2558,6 +2784,10 @@
   document.addEventListener("error", function (e) {
     var alvo = e.target;
     if (alvo && alvo.classList && alvo.classList.contains("produto-foto")) alvo.remove();
+    if (alvo && alvo.classList && alvo.classList.contains("loja-logo-img")) {
+      var caixa = alvo.closest(".marca-loja-logo-caixa");
+      if (caixa) caixa.remove(); else alvo.remove();
+    }
   }, true);
 
   /* Loja do produto fora do diretório: salva direto nas favoritas. */
@@ -2580,6 +2810,10 @@
       toast(resultado.favorita.nome + " salva em “Suas lojas”.");
     }
     renderizarProdutos();
+    /* O botão "Salvar loja" some do card: foco numa ação do mesmo produto. */
+    if (!focarBotaoProduto("data-remover-produto", produto.urlLimpa)) {
+      focarTituloSecao("seus-produtos");
+    }
   }
 
   /* ---------- fluxo da barra de link ---------- */
@@ -2601,7 +2835,9 @@
     try {
       var u = new URL(bruto);
       if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      if (u.username || u.password) return "";
       if (u.hostname.indexOf(".") < 0) return "";
+      u.protocol = "https:";
       return u.toString();
     } catch (e) { return ""; }
   }
@@ -2657,10 +2893,10 @@
     feedbackLink("Abrindo a página do produto para anotar o preço e achar os cupons da loja…", false);
     if (el["form-link"]) el["form-link"].setAttribute("aria-busy", "true");
     if (el["achar-cupons"]) {
-      el["achar-cupons"].disabled = true;
+      el["achar-cupons"].setAttribute("aria-disabled", "true");
       el["achar-cupons"].textContent = "Procurando…";
     }
-    if (el["colar-link"]) el["colar-link"].disabled = true;
+    if (el["colar-link"]) el["colar-link"].setAttribute("aria-disabled", "true");
 
     var opcoes = {
       method: "POST",
@@ -2704,16 +2940,18 @@
       enviandoLink = false;
       if (el["form-link"]) el["form-link"].removeAttribute("aria-busy");
       if (el["achar-cupons"]) {
-        el["achar-cupons"].disabled = false;
+        el["achar-cupons"].removeAttribute("aria-disabled");
         el["achar-cupons"].textContent = "Acompanhar preço";
       }
-      if (el["colar-link"]) el["colar-link"].disabled = false;
+      if (el["colar-link"]) el["colar-link"].removeAttribute("aria-disabled");
     });
   }
 
   if (el["form-link"]) {
     el["form-link"].addEventListener("submit", function (e) {
       e.preventDefault();
+      if (e.submitter && e.submitter === el["achar-cupons"] &&
+          el["achar-cupons"].getAttribute("aria-disabled") === "true") return;
       enviarLink();
     });
   }
@@ -2721,6 +2959,7 @@
      página). Se o navegador não deixar ler, orienta a colar manualmente. */
   if (el["colar-link"]) {
     el["colar-link"].addEventListener("click", function () {
+      if (el["colar-link"].getAttribute("aria-disabled") === "true" || enviandoLink) return;
       function manual() {
         feedbackLink("O navegador não deixou ler a área de transferência. Toque no campo e cole o link manualmente (pressionar e segurar, depois “Colar”).", true);
         if (el["link-produto"]) el["link-produto"].focus();
@@ -2837,4 +3076,16 @@
   if (chaveExiste(LS_FAVORITAS)) migrarFavoritasAntigas();
   renderizarTudo();
   carregar();
+  /* Chegando de outra página com âncora (ex.: index.html#feed): o
+     navegador rola, mas o foco ficaria no corpo. Rola de novo (o layout
+     já assentou) e foca o título da seção. */
+  if (window.location.hash && window.location.hash.length > 1) {
+    var destinoAncora = document.getElementById(window.location.hash.slice(1));
+    if (destinoAncora) {
+      rolarPara(destinoAncora);
+      var tituloAncora = destinoAncora.querySelector
+        ? destinoAncora.querySelector("h1, h2") : null;
+      focarDepois(tituloAncora || destinoAncora);
+    }
+  }
 })();

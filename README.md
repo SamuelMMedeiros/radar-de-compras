@@ -96,8 +96,8 @@ por nome/domínio e os cupons exibidos nas favoritas:
 
 - `data/meus-sites.json`, `data/marketplaces.json` e
   `data/anunciantes-instagram.json` — 19 lojas na conferência de
-  2026-12-20, com **48 cupons (9 confirmados, 38 candidatos não testados,
-  1 expirado) e 21 ofertas**, todos com fonte nomeada e data da
+  2026-12-20, com **45 cupons (9 confirmados, 35 candidatos não testados,
+  1 expirado) e 20 ofertas**, todos com fonte nomeada e data da
   conferência. Os nomes dos arquivos são herança da organização anterior
   (painel "Sites para compras" / marketplaces / anunciantes); o que vale
   é o conteúdo: loja conhecida + domínio + cupons conferidos.
@@ -301,8 +301,10 @@ nesta virada de conceito (front, funções, dados/documentação).
 
 ## Testes e registros
 
-- Conferência de 2026-12-20: 19 lojas, 21 ofertas, 48 cupons
-  (9 confirmados, 38 candidatos, 1 expirado) no diretório interno;
+- Conferência de 2026-12-20, ajustada em 2026-12-21: 19 lojas, 20 ofertas, 45 cupons
+  (9 confirmados, 35 candidatos, 1 expirado) no diretório interno;
+  os 3 cupons candidatos e a oferta do Mercado Livre saíram — o ML aponta
+  para a central oficial de cupons com o afiliado, sem código não verificado;
   validador verde e sem avisos nessa rodada.
 - As pesquisas que originaram o diretório estão em
   `docs/pesquisa-marketplaces.md` e `docs/pesquisa-instagram.md`:

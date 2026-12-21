@@ -81,6 +81,49 @@
     if (campo) campo.addEventListener("input", atualizarPedido);
     if (campo) campo.addEventListener("change", atualizarPedido);
   });
+  /* Cópia do pedido: clipboard quando houver; senão, seleciona a própria
+     área do pedido (ou uma temporária) e usa o comando antigo. O feedback
+     vai no aviso da página e no rótulo do botão, sem tirar o foco dele. */
+  function copiar(textoCopiar, botao, mensagemSucesso, area) {
+    var rotuloOriginal = botao ? botao.textContent : "";
+    function avisar(mensagem, erro) {
+      if (avisoPedido) {
+        avisoPedido.textContent = mensagem;
+        avisoPedido.classList.toggle("is-error", !!erro);
+      }
+      if (botao && !erro) {
+        botao.textContent = mensagemSucesso;
+        window.setTimeout(function () { botao.textContent = rotuloOriginal; }, 2200);
+      }
+    }
+    function sucesso() { avisar(mensagemSucesso + ". Cole na conversa com quem vai testar pra você.", false); }
+    function falha() {
+      avisar("Não consegui copiar automaticamente. Toque no texto do pedido, selecione tudo e copie manualmente.", true);
+      if (area) { area.focus(); area.select(); }
+    }
+    function fallback() {
+      try {
+        var alvo = area;
+        if (!alvo) {
+          alvo = document.createElement("textarea");
+          alvo.value = textoCopiar;
+          alvo.setAttribute("readonly", "");
+          alvo.style.position = "fixed";
+          alvo.style.opacity = "0";
+          document.body.appendChild(alvo);
+        }
+        alvo.select();
+        var ok = document.execCommand("copy");
+        if (alvo !== area) document.body.removeChild(alvo);
+        if (ok) sucesso(); else falha();
+      } catch (e) { falha(); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textoCopiar).then(sucesso, fallback);
+    } else {
+      fallback();
+    }
+  }
   if (btnCopiarPedido) {
     btnCopiarPedido.addEventListener("click", function () {
       copiar(areaPedido.value, btnCopiarPedido, "Pedido copiado", areaPedido);

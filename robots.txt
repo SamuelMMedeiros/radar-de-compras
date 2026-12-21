@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /supabase/
 
 Sitemap: https://radar-de-compras.netlify.app/sitemap.xml

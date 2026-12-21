@@ -19,14 +19,14 @@
 // network-first e asset versionado é imutável por URL. Um SW novo assumindo
 // na hora não mistura versões; ele só troca a estratégia de cache.
 
-const VERSION = 'v9';
+const VERSION = 'v11';
 const SHELL_CACHE = `radar-shell-${VERSION}`; // páginas HTML (casca)
 const ASSETS_CACHE = `radar-assets-${VERSION}`; // CSS/JS/img/manifest/ícones
 const DATA_CACHE = `radar-data-${VERSION}`; // data/*.json (última cópia vista)
 const CURRENT_CACHES = [SHELL_CACHE, ASSETS_CACHE, DATA_CACHE];
 
 // Versão dos assets precacheados — tem que ser a mesma do ?v= no index.html.
-const ASSET_VERSION = '20261220s';
+const ASSET_VERSION = '20261221b';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -44,6 +44,25 @@ const PRECACHE_URLS = [
   `/assets/img/favicon.svg?v=${ASSET_VERSION}`,
   `/assets/img/logo.svg?v=${ASSET_VERSION}`,
   `/assets/img/favicon-32.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/aliexpress.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/alpha-co.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/amazon-brasil.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/americanas.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/berzerk-oversized.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/black-dragon-esporte.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/casas-bahia.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/insider-store.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/kabum.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/lojas-renner.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/magalu.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/mercado-livre.svg?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/nike-brasil.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/pichau.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/reserva.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/samsung-brasil.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/shein-brasil.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/shopee.png?v=${ASSET_VERSION}`,
+  `/assets/img/lojas/terabyte.png?v=${ASSET_VERSION}`,
   '/manifest.webmanifest',
   // Os ícones do manifest entram dinamicamente no install (lidos do próprio
   // manifest), para este arquivo não precisar adivinhar nome de ícone.
@@ -141,8 +160,14 @@ async function handleNavigation(request) {
     const response = await fetch(request);
     if (response.ok) {
       const cache = await caches.open(SHELL_CACHE);
+      // Chave limpa (só origem + caminho): parâmetros de share
+      // (title/text/url) e qualquer outra query nunca entram na chave
+      // do Cache Storage — a página de privacidade promete isso.
+      const urlLimpa = new URL(request.url);
+      urlLimpa.search = '';
+      urlLimpa.hash = '';
       // Não bloqueia a resposta esperando gravar no cache.
-      cache.put(request, response.clone()).catch(() => {});
+      cache.put(urlLimpa.toString(), response.clone()).catch(() => {});
     }
     return response;
   } catch {

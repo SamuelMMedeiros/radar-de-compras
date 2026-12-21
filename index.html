@@ -11,23 +11,25 @@
   <meta property="og:title" content="Radar de Compras — cupons e ofertas das suas lojas">
   <meta property="og:description" content="Ofertas e cupons com condição de uso e validade. Copie com um toque e confira o desconto na loja antes de pagar.">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://radar-de-compras.netlify.app/">
+  <link rel="canonical" href="https://radar-de-compras.netlify.app/">
   <meta property="og:image" content="https://radar-de-compras.netlify.app/assets/img/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Radar de Compras — cupons e ofertas das suas lojas">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220s" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png?v=20261220s" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261221b" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png?v=20261221b" sizes="32x32" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=20261220s">
-  <script src="assets/js/tema.js?v=20261220s"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220s">
-  <script src="assets/js/config.js?v=20261220s" defer></script>
-  <script src="assets/js/radar-recursos.js?v=20261220s" defer></script>
-  <script src="assets/js/app.js?v=20261220s" defer></script>
-  <script src="assets/js/botao-flutuante.js?v=20261220s" defer></script>
-  <script src="assets/js/pwa.js?v=20261220s" defer></script>
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=20261221b">
+  <script src="assets/js/tema.js?v=20261221b"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261221b">
+  <script src="assets/js/config.js?v=20261221b" defer></script>
+  <script src="assets/js/radar-recursos.js?v=20261221b" defer></script>
+  <script src="assets/js/app.js?v=20261221b" defer></script>
+  <script src="assets/js/botao-flutuante.js?v=20261221b" defer></script>
+  <script src="assets/js/pwa.js?v=20261221b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -35,7 +37,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html" aria-label="Radar de Compras — início">
-        <img class="brand-icon" src="assets/img/logo.svg?v=20261220s" alt="" width="64" height="64" aria-hidden="true">
+        <img class="brand-icon" src="assets/img/logo.svg?v=20261221b" alt="" width="64" height="64" aria-hidden="true">
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
@@ -45,7 +47,7 @@
         <a href="#suas-lojas" data-nav="suas-lojas">Suas lojas</a>
         <a href="#mercado-livre" data-nav="mercado-livre">Mercado Livre</a>
         <a href="#seus-produtos" data-nav="produtos">Preços que acompanho</a>
-        <button type="button" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+        <button type="button" class="icon-btn theme-toggle-btn" aria-label="Tema escuro: alternar tema claro e escuro" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
           <span class="theme-toggle-label">Tema escuro</span>
         </button>
@@ -53,9 +55,9 @@
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <section class="hero" id="buscar" aria-labelledby="titulo-pagina">
-      <h1 id="titulo-pagina">Cupons e ofertas das lojas que você gosta</h1>
+      <h1 id="titulo-pagina" tabindex="-1">Cupons e ofertas das lojas que você gosta</h1>
       <p class="hero-sub">Veja as ofertas aqui embaixo, copie o cupom com um toque e use na loja. Sem cadastro e sem precisar colar link de nada.</p>
 
       <form class="busca-loja" id="form-busca-loja" aria-describedby="busca-ajuda">
@@ -69,6 +71,23 @@
       </form>
 
       <div id="resultados-busca" class="resultados-busca" hidden></div>
+
+      <div class="manual-reserva">
+        <button type="button" class="manual-toggle" id="manual-toggle" aria-expanded="false" aria-controls="form-manual">Não achou? Salvar pelo endereço da loja</button>
+        <form class="form-manual" id="form-manual" hidden aria-describedby="manual-ajuda">
+          <p class="busca-ajuda" id="manual-ajuda">Cole o endereço da loja (tipo loja.com.br) e ela fica salva em “Suas lojas”, neste aparelho. Se o Radar já conhecer a loja, os cupons dela aparecem junto.</p>
+          <div class="field">
+            <label for="manual-url">Endereço da loja</label>
+            <input type="text" id="manual-url" name="manual-url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="loja.com.br ou https://www.loja.com.br">
+          </div>
+          <div class="field">
+            <label for="manual-nome">Nome da loja (opcional)</label>
+            <input type="text" id="manual-nome" name="manual-nome" maxlength="80" autocomplete="off" placeholder="Se deixar vazio, vale o endereço">
+          </div>
+          <p class="form-feedback" id="feedback-manual" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary">Salvar loja</button>
+        </form>
+      </div>
 
 
       <ul class="passos" aria-label="Como funciona">
@@ -153,7 +172,7 @@
 
     <section id="mercado-livre" class="secao" aria-labelledby="titulo-mercado-livre">
       <h2 id="titulo-mercado-livre" tabindex="-1">Mercado Livre</h2>
-      <p class="secao-intro">Sempre no Radar, com os cupons conferidos e a página oficial de cupons.</p>
+      <p class="secao-intro">Sempre no Radar, com acesso à central oficial de cupons — os cupons disponíveis aparecem lá dentro, conforme a sua conta.</p>
       <div id="card-mercado-livre" class="ml-wrap"></div>
     </section>
 
@@ -193,9 +212,9 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p class="footer-brand"><img class="footer-logo" src="assets/img/logo.svg?v=20261220s" alt="" width="64" height="64" aria-hidden="true" loading="lazy"><span><strong>Radar de Compras.</strong></span></p>
+      <p class="footer-brand"><img class="footer-logo" src="assets/img/logo.svg?v=20261221b" alt="" width="64" height="64" aria-hidden="true" loading="lazy"><span><strong>Radar de Compras.</strong></span></p>
       <p> Cupom “não testado ainda” foi achado fora da loja e pode não funcionar — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
-      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
+      <p id="disclosure-afiliado">Links de afiliado: os botões do Mercado Livre usam o link de afiliado ativo deste site. Comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="#feed">Ofertas e cupons</a>
         <a href="#buscar">Buscar uma loja</a>
@@ -223,7 +242,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5 5.6 4.5h12.8l1.1 5a3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-2.2-1.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M5.5 13v6.5h13V13M9.5 19.5v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
       <span>Lojas</span>
     </a>
-    <button type="button" class="bottom-nav-item theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+    <button type="button" class="bottom-nav-item theme-toggle-btn" aria-label="Tema escuro: alternar tema claro e escuro" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
       <span class="theme-toggle-label">Tema escuro</span>
     </button>

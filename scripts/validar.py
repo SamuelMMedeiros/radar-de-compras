@@ -4,8 +4,11 @@
 Contrato: data/schema.json (JSON Schema draft 2020-12). Este script aplica as
 mesmas regras de formato e ainda as que o schema não alcança por validar um
 documento por vez: ids únicos entre os três arquivos, tipo coerente com o
-arquivo, fonte obrigatória em cupom confirmado/candidato e código de cupom
-duplicado dentro da mesma loja.
+arquivo, fonte obrigatória em cupom confirmado/candidato, código de cupom
+duplicado dentro da mesma loja, validade vencida (comparada com hoje) fora
+do status expirado, confirmado só com fonte no domínio da loja (ou perfil
+oficial em rede social, com aviso forte) e fonte interna declarada sem
+link público fingindo fonte oficial. Ver docs/verificacao-cupons.md.
 
 Uso:
     python3 scripts/validar.py                 # valida ../data/*.json
@@ -104,6 +107,69 @@ def checar_url_ou_nulo(rel, onde, campo, valor):
         rel.erro(onde, f"{campo} deve ser URL http/https ou null: {valor!r}")
 
 
+def dominio_de_url(valor):
+    if not eh_url(valor):
+        return ""
+    host = (urlparse(valor).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+# Mesma loja com endereços diferentes (espelha DOMINIOS_ALIAS do app.js).
+DOMINIOS_ALIAS = [
+    {"shein.com.br", "br.shein.com"},
+    {"mercadolivre.com.br", "mercadolibre.com"},
+]
+# Perfil oficial em rede social também sustenta confirmado
+# (docs/verificacao-cupons.md, fonte 3), mas o validador não tem como
+# conferir se o perfil é mesmo o oficial: vira aviso forte, não erro.
+DOMINIOS_PERFIL_OFICIAL = {"instagram.com", "facebook.com"}
+
+
+def mesmo_dominio(a, b):
+    if not a or not b:
+        return False
+    if a == b or a.endswith("." + b) or b.endswith("." + a):
+        return True
+    return any(
+        any(d == m or d.endswith("." + m) for m in grupo) and
+        any(e == m or e.endswith("." + m) for m in grupo)
+        for grupo in DOMINIOS_ALIAS for d, e in [(a, b)]
+    )
+
+
+def fonte_eh_interna(fonte_nome):
+    return isinstance(fonte_nome, str) and "interno" in fonte_nome.lower()
+
+
+def checar_fonte(rel, onde, item, status=None):
+    """Fonte honesta: link público de verdade ou fonte interna declarada.
+
+    fonte_url null só vale com fonte_nome declarando fonte interna (sem
+    link público) e nunca em cupom confirmado. Fonte interna COM link
+    para a home da loja finge fonte oficial: erro."""
+    nome = item.get("fonte_nome")
+    url = item.get("fonte_url")
+    if not eh_texto(nome):
+        rel.erro(onde, "fonte_nome deve ser texto não vazio")
+    if url is None:
+        if status == "confirmado":
+            rel.erro(onde, "cupom confirmado exige fonte_url pública da loja")
+        elif not fonte_eh_interna(nome):
+            rel.erro(
+                onde,
+                "fonte_url null só com fonte interna declarada em fonte_nome "
+                "(ex.: 'Painel interno ...; sem link público da fonte')",
+            )
+    elif not eh_url(url):
+        rel.erro(onde, f"fonte_url deve ser URL http/https ou null: {url!r}")
+    elif fonte_eh_interna(nome):
+        rel.erro(
+            onde,
+            "fonte interna declarada não pode trazer fonte_url (link para a "
+            "loja fingiria fonte oficial); use fonte_url null",
+        )
+
+
 def checar_texto_ou_nulo(rel, onde, campo, valor):
     if valor is not None and not eh_texto(valor):
         rel.erro(onde, f"{campo} deve ser texto não vazio ou null: {valor!r}")
@@ -116,10 +182,7 @@ def validar_oferta(rel, onde, oferta, atualizado_em):
         rel.erro(onde, "titulo deve ser texto não vazio")
     if not isinstance(oferta.get("detalhe"), str):
         rel.erro(onde, "detalhe deve ser texto")
-    if not eh_texto(oferta.get("fonte_nome")):
-        rel.erro(onde, "fonte_nome deve ser texto não vazio")
-    if not eh_url(oferta.get("fonte_url")):
-        rel.erro(onde, f"fonte_url deve ser URL http/https: {oferta.get('fonte_url')!r}")
+    checar_fonte(rel, onde, oferta)
     conferido = eh_data(oferta.get("conferido_em"))
     if conferido is None:
         rel.erro(onde, f"conferido_em deve ser data YYYY-MM-DD: {oferta.get('conferido_em')!r}")
@@ -127,7 +190,7 @@ def validar_oferta(rel, onde, oferta, atualizado_em):
         rel.aviso(onde, "conferido_em posterior ao atualizado_em do arquivo")
 
 
-def validar_cupom(rel, onde, cupom, atualizado_em):
+def validar_cupom(rel, onde, cupom, atualizado_em, url_loja=None):
     if not checar_campos(rel, onde, cupom, CAMPOS_CUPOM):
         return
     checar_texto_ou_nulo(rel, onde, "codigo", cupom.get("codigo"))
@@ -142,19 +205,33 @@ def validar_cupom(rel, onde, cupom, atualizado_em):
         rel.erro(onde, f"status inválido: {status!r} (esperado um de {sorted(STATUS_CUPOM)})")
 
     # Fonte é o que separa cupom confiável de boato: confirmado/candidato sem
-    # fonte nomeada, link e data de conferência não entram.
+    # fonte nomeada e data de conferência não entram. Link público é
+    # obrigatório no confirmado; candidato de fonte interna declara isso
+    # em fonte_nome e fica sem link (checar_fonte).
+    checar_fonte(rel, onde, cupom, status=status)
     if status in ("confirmado", "candidato"):
-        if not eh_texto(cupom.get("fonte_nome")):
-            rel.erro(onde, f"cupom {status} exige fonte_nome")
-        if not eh_url(cupom.get("fonte_url")):
-            rel.erro(onde, f"cupom {status} exige fonte_url http/https")
         if eh_data(cupom.get("conferido_em")) is None:
             rel.erro(onde, f"cupom {status} exige conferido_em em YYYY-MM-DD")
-    else:
-        if not eh_texto(cupom.get("fonte_nome")):
-            rel.erro(onde, "fonte_nome deve ser texto não vazio")
-        if not eh_url(cupom.get("fonte_url")):
-            rel.erro(onde, f"fonte_url deve ser URL http/https: {cupom.get('fonte_url')!r}")
+    # Confirmado só com fonte oficial da loja: domínio da fonte tem que
+    # ser o da loja (subdomínio/alias contam). Agregador/notícia/criador
+    # é candidato, mesmo dizendo "verificado". Perfil oficial em rede
+    # social é a exceção do processo, com aviso forte para conferir à mão.
+    if status == "confirmado" and eh_url(cupom.get("fonte_url")):
+        dominio_fonte = dominio_de_url(cupom.get("fonte_url"))
+        dominio_loja = dominio_de_url(url_loja)
+        if dominio_fonte in DOMINIOS_PERFIL_OFICIAL:
+            rel.aviso(
+                onde,
+                "AVISO FORTE: confirmado com fonte em rede social "
+                f"({dominio_fonte}); conferir à mão se é o perfil oficial da loja",
+            )
+        elif dominio_loja and not mesmo_dominio(dominio_fonte, dominio_loja):
+            rel.erro(
+                onde,
+                f"cupom confirmado com fonte fora do domínio da loja "
+                f"({dominio_fonte} != {dominio_loja}): fonte oficial da loja "
+                "ou rebaixar para candidato",
+            )
 
     conferido = eh_data(cupom.get("conferido_em"))
     if conferido is None and status not in ("confirmado", "candidato"):
@@ -166,14 +243,25 @@ def validar_cupom(rel, onde, cupom, atualizado_em):
     validade = eh_data(validade_bruta) if validade_bruta is not None else None
     if validade_bruta is not None and validade is None:
         rel.erro(onde, f"validade deve ser data YYYY-MM-DD ou null: {validade_bruta!r}")
+    hoje = datetime.date.today()
+    if status != "expirado" and validade and validade < hoje:
+        rel.erro(
+            onde,
+            f"validade vencida ({validade} < hoje, {hoje}) com status "
+            f"{status!r}: marcar como expirado antes de publicar",
+        )
     if status != "expirado" and validade and conferido and validade < conferido:
+        rel.erro(
+            onde,
+            f"validade ({validade}) anterior ao conferido_em ({conferido}) "
+            "sem status expirado",
+        )
+    if status == "expirado" and validade and validade >= hoje:
         rel.aviso(
             onde,
-            f"validade ({validade}) anterior ao conferido_em ({conferido}): "
-            "se já venceu, marcar status como expirado",
+            f"status expirado mas a validade ({validade}) ainda não venceu "
+            "(pode ter encerrado antes; conferir se é isso mesmo)",
         )
-    if status == "expirado" and validade and conferido and validade >= conferido:
-        rel.aviso(onde, "status expirado mas a validade ainda não tinha vencido na conferência")
 
     checar_url_ou_nulo(rel, onde, "url_destino", cupom.get("url_destino"))
 
@@ -219,6 +307,19 @@ def validar_loja(rel, onde, loja, tipo_esperado, atualizado_em):
         rel.erro(onde, "favorito_padrao deve ser true ou false")
     checar_texto_ou_nulo(rel, onde, "observacao", loja.get("observacao"))
 
+    # Mercado Livre é só central oficial de cupons (decisão de 2026-12-21):
+    # cupom/oferta individual do ML nos dados é erro, para a checagem
+    # diária não reintroduzir código não verificado como candidato.
+    dominio_loja = dominio_de_url(loja.get("url"))
+    if loja_id == "mercado-livre" or mesmo_dominio(dominio_loja, "mercadolivre.com.br") \
+            or mesmo_dominio(dominio_loja, "mercadolibre.com"):
+        if loja.get("cupons"):
+            rel.erro(onde, "Mercado Livre não entra com cupom individual nos dados: "
+                           "só a central oficial de cupons (url_cupons)")
+        if loja.get("ofertas"):
+            rel.erro(onde, "Mercado Livre não entra com oferta individual nos dados: "
+                           "só a central oficial de cupons (url_cupons)")
+
     ofertas = loja.get("ofertas")
     if not isinstance(ofertas, list):
         rel.erro(onde, "ofertas deve ser lista")
@@ -233,7 +334,7 @@ def validar_loja(rel, onde, loja, tipo_esperado, atualizado_em):
     codigos = {}
     for i, cupom in enumerate(cupons):
         onde_cupom = f"{onde} cupons[{i}]"
-        validar_cupom(rel, onde_cupom, cupom, atualizado_em)
+        validar_cupom(rel, onde_cupom, cupom, atualizado_em, url_loja=loja.get("url"))
         if isinstance(cupom, dict) and eh_texto(cupom.get("codigo")):
             chave = cupom["codigo"].strip().upper()
             if chave in codigos:

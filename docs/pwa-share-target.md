@@ -23,9 +23,10 @@ indo à função `buscar-loja` e à fonte pública de busca (seção 5 de
 Contexto assumido (se a implementação divergir, ajustar o texto antes de
 publicar — nunca publicar texto que descreve o que o site não faz):
 
-- Share target GET com `title`/`text`/`url`; o link compartilhado preenche
-  a barra e dispara a **mesma** extração do link colado
-  (`POST /.netlify/functions/extrair` lê a página da loja no servidor).
+- Share target GET com `title`/`text`/`url`; o link compartilhado **só
+  pré-preenche** o campo e pede o toque em "Acompanhar preço" (mudança de
+  2026-12-21: nada é extraído automaticamente). Só após o toque vale o
+  mesmo fluxo do link colado (`POST /.netlify/functions/extrair`).
 - Produto salvo continua só no aparelho (`localStorage`).
 - Service worker guarda cópia local da casca (páginas/CSS/JS/ícones) e pode
   guardar a última cópia do diretório interno (lojas conhecidas/cupons) no

@@ -382,6 +382,9 @@
       if (existente && existente !== AFILIADO_ML.matt_word) return null;
       u.searchParams.set("matt_word", AFILIADO_ML.matt_word);
       u.searchParams.set("matt_tool", AFILIADO_ML.matt_tool);
+      /* ref/forceInApp de outra origem não acompanham a etiqueta. */
+      u.searchParams.delete("ref");
+      u.searchParams.delete("forceInApp");
       return u.toString();
     } catch (e) { return null; }
   }
@@ -617,9 +620,11 @@
       }
       testando = true;
       parar = false;
+      btnParar.hidden = false;
+      /* Foco no Parar ANTES de desabilitar o botão focado. */
+      try { btnParar.focus({ preventScroll: true }); } catch (e) { /* foco é bônus */ }
       btnTestar.disabled = true;
       btnTestar.style.opacity = "0.55";
-      btnParar.hidden = false;
       registro.textContent = "";
 
       function aplicar(codigo) {
@@ -670,9 +675,13 @@
         }
       }).then(function (resultado) {
         testando = false;
-        btnParar.hidden = true;
         btnTestar.disabled = false;
         btnTestar.style.opacity = "1";
+        var focoNoParar = doc.activeElement === btnParar;
+        btnParar.hidden = true;
+        if (focoNoParar) {
+          try { btnTestar.focus({ preventScroll: true }); } catch (e) { /* foco é bônus */ }
+        }
         if (!resultado.ok) {
           status.textContent = resultado.motivo;
           return;
