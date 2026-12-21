@@ -489,6 +489,11 @@
     var oferta = loja.ofertas[0] || null;
     var conferido = formatarData(ultimaConferencia(loja));
     var destino = destinoLoja(loja);
+    /* Página de cupons da loja, quando existe: mesmo caminho do modal
+       (destinoCuponsLoja -> comCodigoAfiliado), então o Mercado Livre já
+       sai com o código de afiliado mesmo sem copiar cupom. Sem
+       url_cupons, nenhum botão é renderizado. */
+    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
     var favorito = ehFavorito(loja);
 
     var tags = loja.categorias.map(function (c) {
@@ -546,6 +551,9 @@
           (conferido ? ' <span>Conferido em ' + esc(conferido) + "</span>" : "") + "</div>") +
       '<div class="card-foot">' +
         '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes</button>' +
+        (destinoCupons && destinoCupons.url
+          ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
+            'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
         (destino.url ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
         (loja.local ? '<button type="button" class="btn btn-danger" data-remover-local="' + esc(loja.id) + '">Remover</button>' : "") +
       "</div></article>";
@@ -695,6 +703,7 @@
     var loja = todasAsLojas().filter(function (l) { return l.id === id; })[0];
     if (!loja || !el["modal-conteudo"]) return;
     var destino = destinoLoja(loja);
+    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
     var favorito = ehFavorito(loja);
     var html = "<h2 id=\"modal-titulo\">" + esc(loja.nome) + "</h2>" +
       '<div class="card-tags">' +
@@ -706,8 +715,9 @@
       "<p>" + seloComSignificadoHTML(statusDaLoja(loja)) + "</p>" +
       '<div class="detail-actions">' +
       (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
-      (loja.url_cupons
-        ? '<a class="btn" href="' + esc(destinoCuponsLoja(loja).url) + '" target="_blank" rel="' + relDe(destinoCuponsLoja(loja)) + '">Página de cupons da loja</a>' : "") +
+      (destinoCupons && destinoCupons.url
+        ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
+          'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Página de cupons da loja</a>" : "") +
       (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
       '<button type="button" class="btn" data-favorito="' + esc(loja.id) + '" aria-pressed="' + (favorito ? "true" : "false") + '">' +
         ICONE_ESTRELA + (favorito ? "Favoritado" : "Favoritar") + "</button>" +

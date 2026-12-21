@@ -268,7 +268,14 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .condicao-hint { font-size: 0.8rem; color: var(--muted); }
 
 .card-foot { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.3rem; }
-.card-foot .btn { flex: 1 1 auto; }
+/* Padding lateral menor e min-width: 0 para "Ver detalhes" + "Ver cupons"
+   caberem lado a lado em 320px sem vazar; o restante quebra de linha.
+   min-height de 44px vem de .btn. */
+.card-foot .btn { flex: 1 1 auto; min-width: 0; padding-left: 0.65rem; padding-right: 0.65rem; }
+/* Página de cupons da loja: destaque pela borda/texto no accent-strong
+   (contraste >= 4.5:1 sobre surface e surface-muted nos dois temas). */
+.btn-cupons { border-color: var(--accent); color: var(--accent-strong); }
+.btn-cupons:hover { background: var(--surface-muted); border-color: var(--accent-strong); }
 .disclosure { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
 /* ---------- Adicionar ---------- */

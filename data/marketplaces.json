@@ -62,7 +62,7 @@
           "validade": null
         }
       ],
-      "observacao": "Página oficial de cupons: mercadolivre.com.br/cupons (exige conta conectada, segundo guias de 12/12/2026); a leitura direta do domínio foi bloqueada nesta pesquisa, então nenhum código foi confirmado na própria loja. Botões devem apontar para essa página oficial pública, sem link de afiliado, até Samuel enviar o dele."
+      "observacao": "Página oficial de cupons: mercadolivre.com.br/cupons (exige conta conectada para ver/resgatar, segundo guias de 12/12 e 19/12/2026); a leitura direta do domínio foi bloqueada na pesquisa de 20/12/2026, então nenhum código foi confirmado na própria loja. Os botões levam a essa página já com o código de afiliado do dono do site."
     },
     {
       "id": "shopee",
@@ -200,7 +200,7 @@
         "roupas"
       ],
       "url": "https://www.magazineluiza.com.br/",
-      "url_cupons": null,
+      "url_cupons": "https://especiais.magazineluiza.com.br/cupom-de-desconto/",
       "instagram": null,
       "descricao": "Varejista e marketplace com cupons por categoria, marca e valor de compra, muitos só no app.",
       "favorito_padrao": false,
@@ -251,7 +251,7 @@
           "validade": null
         }
       ],
-      "observacao": "Segundo o Tecnoblog (18/12/2026), o Magazine Luiza não tem página dedicada à divulgação de cupons; por isso url_cupons é null e os códigos são candidatos não testados."
+      "observacao": "Página oficial de cupons conferida em 20/12/2026 (especiais.magazineluiza.com.br/cupom-de-desconto). Os códigos listados aqui seguem candidatos não testados até serem vistos nessa página oficial."
     },
     {
       "id": "americanas",
@@ -263,7 +263,7 @@
         "roupas"
       ],
       "url": "https://americanas.com.br",
-      "url_cupons": null,
+      "url_cupons": "https://www.americanas.com.br/hotsite/melhoresofertas",
       "instagram": null,
       "descricao": "Varejista e marketplace com cupons por categoria e benefícios no aplicativo.",
       "favorito_padrao": false,
@@ -314,7 +314,7 @@
           "validade": null
         }
       ],
-      "observacao": "Nenhuma página oficial pública de cupons foi localizada em fonte aberta nesta pesquisa; o cupom oficial 12DO12 divulgado no Instagram da Americanas em 10/12/2026 não foi incluído por ser da campanha 12.12, sem validade atual confirmada."
+      "observacao": "Página oficial de ofertas conferida em 20/12/2026 (americanas.com.br/hotsite/melhoresofertas); não há hub público de cupons localizado, só hotsites por campanha. O cupom oficial 12DO12 divulgado no Instagram da Americanas em 10/12/2026 não foi incluído por ser da campanha 12.12, sem validade atual confirmada."
     },
     {
       "id": "casas-bahia",
@@ -325,7 +325,7 @@
         "eletronicos"
       ],
       "url": "https://casasbahia.com.br",
-      "url_cupons": null,
+      "url_cupons": "https://www.casasbahia.com.br/cupons/pede-cupom.aspx",
       "instagram": null,
       "descricao": "Varejista de eletrodomésticos, eletrônicos e móveis, com marketplace e cupons por seleção.",
       "favorito_padrao": false,
@@ -376,7 +376,7 @@
           "validade": null
         }
       ],
-      "observacao": "A seleção Pede Cupom foi citada por fonte de terceiros sem URL oficial exata localizada nesta pesquisa; por isso url_cupons é null e os códigos são candidatos não testados."
+      "observacao": "Página oficial de cupons conferida em 20/12/2026 (casasbahia.com.br/cupons/pede-cupom.aspx, seleção Pede Cupom). Os códigos listados aqui seguem candidatos não testados até serem vistos nessa página oficial."
     },
     {
       "id": "aliexpress",
@@ -449,7 +449,7 @@
         "eletronicos"
       ],
       "url": "https://kabum.com.br",
-      "url_cupons": null,
+      "url_cupons": "https://www.kabum.com.br/hotsite/cupons/",
       "instagram": "@kabum",
       "descricao": "Loja de informática, hardware e games com cupons por categoria e marca.",
       "favorito_padrao": false,
@@ -512,7 +512,7 @@
           "validade": "2026-12-31"
         }
       ],
-      "observacao": "A home oficial kabum.com.br foi lida em 20/12/2026, mas só retornou banners, sem códigos; nenhuma página oficial pública de cupons foi localizada, então os códigos são candidatos não testados. Também é anunciante no Instagram (@kabum); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @kabum indicado nos canais oficiais do app KaBuM! (Google Play/App Store). Nenhum cupom foi confirmado em página oficial da loja nesta conferência; os dois são candidatos de fontes externas."
+      "observacao": "Página oficial de cupons conferida em 20/12/2026 (kabum.com.br/hotsite/cupons, linkada pela página oficial de Black Friday da loja). Os códigos listados aqui são candidatos de fontes externas, não confirmados nessa página. Também é anunciante no Instagram (@kabum); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @kabum indicado nos canais oficiais do app KaBuM! (Google Play/App Store)."
     },
     {
       "id": "pichau",
@@ -578,7 +578,7 @@
         "eletronicos"
       ],
       "url": "https://www.terabyteshop.com.br/",
-      "url_cupons": null,
+      "url_cupons": "https://www.terabyteshop.com.br/cupons",
       "instagram": "@terabyteshop",
       "descricao": "Loja de hardware e periféricos com cupons por categoria e campanhas sazonais.",
       "favorito_padrao": false,
