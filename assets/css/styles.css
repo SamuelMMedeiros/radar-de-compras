@@ -756,6 +756,8 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
   display: flex; gap: 0.5rem; overflow-x: auto; max-width: 100%;
   padding: 0.25rem 0.1rem 0.6rem;
   scroll-snap-type: x proximity;
+  /* Encaixe/foco nunca embaixo da setinha (28px = RESPIRO_PX do trilhos.js). */
+  scroll-padding-inline: 1.75rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
@@ -776,17 +778,23 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .secao-cabeca .secao-intro { margin-bottom: 0.9rem; }
 .carregando { color: var(--muted); margin: 0; padding: 0.6rem 0; }
 
-/* Trilhos horizontais (destaques e lojas) com snap. */
+/* Trilhos horizontais (destaques e lojas) com snap suave (proximity:
+   encaixa sem prender quem está deslizando com o dedo). A largura do
+   card é fração do trilho para o próximo sempre aparecer cortado na
+   borda (peek): 1 card + ~1/5 do seguinte no celular, 2 + peek no
+   tablet, 3 + peek no desktop — o corte nunca fecha exato. */
 .trilho {
   display: flex; gap: 0.85rem; overflow-x: auto; max-width: 100%;
   padding: 0.25rem 0.1rem 0.85rem;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.75rem;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
-.trilho > .estado { flex: 1 1 auto; }
+.trilho > .estado, .trilho > .carregando { flex: 1 1 0; min-width: 0; }
 .destaque-card {
-  flex: 0 0 min(86vw, 340px); scroll-snap-align: start; min-width: 0;
+  flex: 0 0 calc((100% - 0.85rem) / 1.22);
+  scroll-snap-align: start; min-width: 0;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
   overflow: hidden; display: flex; flex-direction: column;
@@ -882,7 +890,8 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 
 /* Lojas em destaque: cards pequenos no trilho (grade no desktop). */
 .loja-card {
-  flex: 0 0 min(78vw, 280px); scroll-snap-align: start; min-width: 0;
+  flex: 0 0 calc((100% - 0.85rem) / 1.22);
+  scroll-snap-align: start; min-width: 0;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;
@@ -891,12 +900,105 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .loja-card-nome { min-width: 0; }
 .loja-card-nome h3 { margin: 0; font-size: 1.08rem; line-height: 1.25; overflow-wrap: break-word; }
 .loja-card-meta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+@media (min-width: 640px) {
+  .destaque-card, .loja-card { flex-basis: calc((100% - 0.85rem) / 2.35); }
+}
 @media (min-width: 1024px) {
+  .destaque-card { flex-basis: calc((100% - 2 * 0.85rem) / 3.35); }
   .trilho-lojas {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     overflow-x: visible; scroll-snap-type: none;
   }
   .loja-card { flex: none; }
+}
+
+/* ---------- Setinhas dos trilhos (assets/js/trilhos.js) ----------
+   No lugar da barra de rolagem: setinha circular nas extremidades
+   avisa que ainda tem item para o lado, junto do próximo card cortado
+   na borda (peek). Só existem com JS (.com-setas): sem JS, a barra de
+   rolagem continua visível e o trilho funciona como antes.
+   Alvo de 44px, foco visível global, cores dos dois temas com
+   contraste AA (accent-strong sobre surface; no fim, on-accent sobre
+   accent). Ficam dentro do respiro lateral da página (main tem 1rem),
+   sem cobrir o miolo dos cards, a barra inferior nem o botão flutuante
+   (são absolutas dentro da seção, não fixas na tela). */
+.trilho-wrap { position: relative; }
+.trilho-wrap.com-setas > .trilho,
+.trilho-wrap.com-setas > .filtros-linha {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.trilho-wrap.com-setas > .trilho::-webkit-scrollbar,
+.trilho-wrap.com-setas > .filtros-linha::-webkit-scrollbar {
+  display: none; width: 0; height: 0;
+}
+/* Espaço no fim do trilho para o último item parar antes da setinha
+   de "voltar ao início", sem ficar embaixo dela. ::after em vez de
+   padding porque padding-right em flex rolável falha em navegador
+   antigo; na grade de lojas do desktop ele não entra. */
+.trilho-wrap.com-setas > .trilho::after,
+.trilho-wrap.com-setas > .filtros-linha::after {
+  content: ""; flex: 0 0 2.6rem;
+}
+@media (min-width: 1024px) {
+  .trilho-wrap.com-setas > .trilho-lojas::after { content: none; }
+}
+/* Degradê discreto na borda que ainda tem item: reforça o peek sem
+   esconder o card cortado. Não captura toque. */
+.trilho-wrap::before, .trilho-wrap::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 2rem;
+  z-index: 4; pointer-events: none; opacity: 0;
+}
+.trilho-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg), transparent);
+}
+.trilho-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg), transparent);
+}
+.trilho-wrap.tem-anterior::before,
+.trilho-wrap.tem-proximo::after { opacity: 1; }
+.trilho-seta {
+  position: absolute; top: 50%; z-index: 5;
+  transform: translateY(-50%);
+  width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center;
+  border-radius: 50%; cursor: pointer;
+  background: var(--surface); color: var(--accent-strong);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font: inherit;
+}
+.trilho-seta svg { width: 22px; height: 22px; flex: none; }
+.trilho-seta-anterior { left: -0.45rem; }
+.trilho-seta-proxima { right: -0.45rem; }
+.trilho-seta[hidden] { display: none; }
+/* Hover preenchido só onde há hover de verdade: no toque ele gruda após
+   o tap e imitaria o estado "voltar ao início" (.is-inicio, também
+   preenchido), confundindo o sinal. */
+@media (hover: hover) and (pointer: fine) {
+  .trilho-seta:hover {
+    background: var(--accent); border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .trilho-seta.is-inicio:hover { background: var(--accent-strong); }
+}
+/* No fim do trilho, a setinha da direita volta ao início: preenchida
+   para deixar claro que a ação mudou (o rótulo também muda, no JS). */
+.trilho-seta.is-inicio {
+  background: var(--accent); border-color: var(--accent);
+  color: var(--on-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trilho-wrap::before, .trilho-wrap::after {
+    transition: opacity 0.18s ease;
+  }
+  .trilho-seta {
+    transition: background-color 0.18s ease, color 0.18s ease,
+      border-color 0.18s ease, transform 0.12s ease;
+  }
+  .trilho-seta:active { transform: translateY(-50%) scale(0.94); }
 }
 
 /* Monitorar preço: discreto, no fim, opcional. */

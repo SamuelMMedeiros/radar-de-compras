@@ -1947,7 +1947,7 @@
      salva pela pessoa ou nova no diretório, sem logo local, tenta o
      favicon do próprio domínio dela; se não carregar, fica a letra
      (reserva atrás da imagem, ver handler de erro de imagem). */
-  var VERSAO_ASSETS = "20261221b";
+  var VERSAO_ASSETS = "20261221d";
   var LOGOS_LOJAS = {
     "aliexpress": "aliexpress.png", "alpha-co": "alpha-co.png",
     "amazon-brasil": "amazon-brasil.png", "americanas": "americanas.png",

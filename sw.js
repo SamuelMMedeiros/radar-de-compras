@@ -19,14 +19,14 @@
 // network-first e asset versionado é imutável por URL. Um SW novo assumindo
 // na hora não mistura versões; ele só troca a estratégia de cache.
 
-const VERSION = 'v11';
+const VERSION = 'v13';
 const SHELL_CACHE = `radar-shell-${VERSION}`; // páginas HTML (casca)
 const ASSETS_CACHE = `radar-assets-${VERSION}`; // CSS/JS/img/manifest/ícones
 const DATA_CACHE = `radar-data-${VERSION}`; // data/*.json (última cópia vista)
 const CURRENT_CACHES = [SHELL_CACHE, ASSETS_CACHE, DATA_CACHE];
 
 // Versão dos assets precacheados — tem que ser a mesma do ?v= no index.html.
-const ASSET_VERSION = '20261221b';
+const ASSET_VERSION = '20261221d';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -37,6 +37,7 @@ const PRECACHE_URLS = [
   `/assets/js/tema.js?v=${ASSET_VERSION}`,
   `/assets/js/config.js?v=${ASSET_VERSION}`,
   `/assets/js/app.js?v=${ASSET_VERSION}`,
+  `/assets/js/trilhos.js?v=${ASSET_VERSION}`,
   `/assets/js/pwa.js?v=${ASSET_VERSION}`,
   `/assets/js/radar-recursos.js?v=${ASSET_VERSION}`,
   `/assets/js/recursos.js?v=${ASSET_VERSION}`,
