@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20",
+  "atualizado_em": "2026-12-21",
   "lojas": [
     {
       "categorias": [
@@ -75,10 +75,10 @@
       "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "Preços da coleção oversized conferidos no baseline; 10% de cashback anunciado pela loja.",
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
+          "conferido_em": "2026-12-21",
+          "detalhe": "Reconferido em 21/12/2026: Rising R$ 49,90, Kurabu R$ 57,90, demais modelos R$ 59,90; 10% de cashback anunciado.",
+          "fonte_nome": "Berzerk (coleção oversized oficial)",
+          "fonte_url": "https://berzerk.com.br/collections/oversized",
           "titulo": "Oversized entre R$ 49,90 e R$ 59,90"
         }
       ],
@@ -124,11 +124,11 @@
       "observacao": "Loja de camisetas e oversized.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "Frete grátis acima de R$ 149, 10% de cashback e 3% extra no Pix, conforme baseline conferido.",
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
-          "titulo": "Oversized a R$ 39,99"
+          "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99",
+          "detalhe": "Conferido em 21/12/2026: Essential R$ 29,99 (última oferta do ano), Poliamida R$ 39,99 sem mínimo, oversized State of Alpha R$ 59,90; frete grátis acima de R$ 149, 10% de cashback e 3% extra no Pix.",
+          "fonte_nome": "Alpha Co (site oficial)",
+          "fonte_url": "https://usealphaco.com.br",
+          "conferido_em": "2026-12-21"
         }
       ],
       "tipo": "meu-site",
@@ -146,7 +146,7 @@
       "id": "black-dragon-esporte",
       "instagram": null,
       "nome": "Black Dragon Esporte",
-      "observacao": "Nenhum cupom de desconto confiável encontrado na conferência de 2026-12-20.",
+      "observacao": "Nenhum cupom confiável. Leitura da página inicial em 21/12/2026 retornou vazia (bloqueio/JS); preços mantidos são os conferidos em 20/12/2026 — confirmar na loja.",
       "ofertas": [
         {
           "conferido_em": "2026-12-20",

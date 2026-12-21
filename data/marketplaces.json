@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20",
+  "atualizado_em": "2026-12-21",
   "lojas": [
     {
       "id": "mercado-livre",
@@ -161,10 +161,10 @@
       "favorito_padrao": false,
       "ofertas": [
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "O Tecnoblog, atualizado em 18/12/2026, lista cupons do Magalu de até R$ 350 para celulares, smartwatches, tablets, TVs e outras categorias.",
-          "fonte_nome": "Tecnoblog",
-          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-magalu/",
+          "conferido_em": "2026-12-21",
+          "detalhe": "Página oficial reconferida em 21/12/2026: até R$ 300 OFF em Casa/Construção e em Notebooks/Tablets, até R$ 200 OFF em Móveis e até R$ 300 OFF em Motorola; códigos e condições por categoria na página.",
+          "fonte_nome": "Magalu (página oficial de cupons)",
+          "fonte_url": "https://especiais.magazineluiza.com.br/cupom-de-desconto/",
           "titulo": "Cupons de Natal de até R$ 350"
         }
       ],
@@ -392,6 +392,42 @@
           "titulo": "R$ 80 OFF em compras a partir de R$ 622",
           "url_destino": "https://pt.aliexpress.com/",
           "validade": null
+        },
+        {
+          "codigo": "BDBR4",
+          "titulo": "R$ 62 OFF em compras a partir de R$ 610 (Brand Day)",
+          "desconto": "R$ 62 OFF",
+          "condicoes": "Brand Day: pedidos a partir de R$ 610, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
+          "status": "candidato",
+          "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
+          "conferido_em": "2026-12-21",
+          "validade": "2026-12-23",
+          "url_destino": "https://pt.aliexpress.com/"
+        },
+        {
+          "codigo": "BDBR5",
+          "titulo": "R$ 93 OFF em compras a partir de R$ 860 (Brand Day)",
+          "desconto": "R$ 93 OFF",
+          "condicoes": "Brand Day: pedidos a partir de R$ 860, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
+          "status": "candidato",
+          "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
+          "conferido_em": "2026-12-21",
+          "validade": "2026-12-23",
+          "url_destino": "https://pt.aliexpress.com/"
+        },
+        {
+          "codigo": "BDBR6",
+          "titulo": "R$ 185 OFF em compras a partir de R$ 1.650 (Brand Day)",
+          "desconto": "R$ 185 OFF",
+          "condicoes": "Brand Day: pedidos a partir de R$ 1.650, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
+          "status": "candidato",
+          "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
+          "conferido_em": "2026-12-21",
+          "validade": "2026-12-23",
+          "url_destino": "https://pt.aliexpress.com/"
         }
       ],
       "observacao": "Códigos TDP do 12.12 valiam até 13/12/2026 segundo fonte da campanha e foram excluídos por já estarem vencidos em 20/12/2026; os SNBR são candidatos não testados e podem esgotar."
@@ -410,10 +446,10 @@
       "favorito_padrao": false,
       "ofertas": [
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "Página de terceiros listada em 20/12/2026 reúne códigos do KaBuM!; confira o desconto no carrinho antes de pagar, sem testar cupom fora da compra real.",
-          "fonte_nome": "Thiago Rodrigo",
-          "fonte_url": "https://thiagorodrigo.com.br/cupom-desconto-kabum/",
+          "conferido_em": "2026-12-21",
+          "detalhe": "Página oficial aberta em 21/12/2026 sem códigos legíveis no texto (conteúdo dinâmico); cupons abaixo seguem candidatos. FRIOZINHO tinha validade até 21/12/2026 — último dia.",
+          "fonte_nome": "KaBuM! (página oficial de cupons)",
+          "fonte_url": "https://www.kabum.com.br/hotsite/cupons/",
           "titulo": "Central de cupons com até 30% de desconto"
         }
       ],
@@ -546,9 +582,9 @@
           "titulo": "Natal na Tera com até 75% de desconto"
         },
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "A loja mantém página oficial com cupons ativos, quantidades restantes e validades por produto selecionado.",
-          "fonte_nome": "TerabyteShop (site oficial)",
+          "conferido_em": "2026-12-21",
+          "detalhe": "6 cupons ativos em 21/12/2026, incluindo R$ 50 OFF em produtos selecionados até 04/01/2027 e R$ 4,90 OFF em filamentos eSUN (mínimo R$ 80) até 14/01/2027; códigos aparecem ao tocar no cupom na página oficial.",
+          "fonte_nome": "TerabyteShop (página oficial de cupons)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons",
           "titulo": "Página oficial de cupons ativos"
         }
@@ -556,12 +592,12 @@
       "cupons": [
         {
           "codigo": "MONIPROMO",
-          "condicoes": "Só nos modelos selecionados da campanha, até 21/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Só nos modelos selecionados da campanha, até 21/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado. Não constava na página oficial de cupons em 21/12/2026.",
+          "conferido_em": "2026-12-21",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "CupomDescontos",
           "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 30 OFF em modelos selecionados",
           "url_destino": "https://www.terabyteshop.com.br/",
           "validade": "2026-12-21"
@@ -569,7 +605,7 @@
         {
           "codigo": "30OFFDDR4",
           "condicoes": "Só em memórias selecionadas, até 28/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "CupomDescontos",
           "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
@@ -581,7 +617,7 @@
         {
           "codigo": "AIR1-DEZ-3",
           "condicoes": "Só em produtos selecionados, até 01/01/2027 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "3% OFF",
           "fonte_nome": "CupomDescontos",
           "fonte_url": "https://cupomdescontos.com/cupom/terabyte",
@@ -593,7 +629,7 @@
         {
           "codigo": "PLMPROMAXINSTA",
           "condicoes": "Só nas placas-mãe selecionadas da página oficial do cupom (13 modelos na conferência); quantidade de cupons limitada.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "5% OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/PLMPROMAXINSTA",
@@ -605,7 +641,7 @@
         {
           "codigo": "30OFFDDR5",
           "condicoes": "Só nas memórias DDR5 selecionadas da página oficial do cupom (4 modelos na conferência); quantidade de cupons limitada.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5",

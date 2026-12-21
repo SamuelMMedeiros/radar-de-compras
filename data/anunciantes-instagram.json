@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20",
+  "atualizado_em": "2026-12-21",
   "lojas": [
     {
       "categorias": [
@@ -9,7 +9,7 @@
         {
           "codigo": "LIVESHOP",
           "condicoes": "Ofertas relâmpago de quinta a domingo em produtos selecionados, com até 60% OFF segundo a página oficial; 1 cupom por compra, inserir no checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "até 60% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -29,6 +29,30 @@
           "titulo": "Cupom da Live Shop do 12.12 (encerrado)",
           "url_destino": "https://www.samsung.com/br/offer/holiday/",
           "validade": "2026-12-13"
+        },
+        {
+          "codigo": "EXCLUSIVOAPP",
+          "titulo": "até 10% OFF publicado na página oficial de cupons",
+          "desconto": "até 10% OFF",
+          "condicoes": "Até 10% OFF no app Samsung Shop em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
+          "status": "confirmado",
+          "fonte_nome": "Samsung Brasil (página oficial de cupons)",
+          "fonte_url": "https://www.samsung.com/br/offer/coupons/",
+          "conferido_em": "2026-12-21",
+          "validade": "2026-12-31",
+          "url_destino": "https://www.samsung.com/br/offer/coupons/"
+        },
+        {
+          "codigo": "BEMVINDO",
+          "titulo": "até 10% OFF publicado na página oficial de cupons",
+          "desconto": "até 10% OFF",
+          "condicoes": "Até 10% OFF em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
+          "status": "confirmado",
+          "fonte_nome": "Samsung Brasil (página oficial de cupons)",
+          "fonte_url": "https://www.samsung.com/br/offer/coupons/",
+          "conferido_em": "2026-12-21",
+          "validade": "2026-12-31",
+          "url_destino": "https://www.samsung.com/br/offer/coupons/"
         }
       ],
       "descricao": "Loja oficial da Samsung no Brasil, com celulares, TVs e eletrodomésticos.",
@@ -123,7 +147,15 @@
       "instagram": "@insiderstore",
       "nome": "Insider Store",
       "observacao": "Perfil @insiderstore indicado na página da empresa e na página oficial de redes sociais da marca. Análise pública da Biblioteca de Anúncios da Meta (CreHub, 04/12/2026) registrou centenas de anúncios em vídeo da Insider no Brasil, muitos via criadores com cupom próprio.",
-      "ofertas": [],
+      "ofertas": [
+        {
+          "titulo": "Camiseta Oversized Comfy de R$ 249 por R$ 149",
+          "detalhe": "40% OFF na página Minhas Promos da Insider (leitura de 20/12/2026); confira tamanhos e disponibilidade.",
+          "fonte_nome": "Insider Store (Minhas Promos oficial)",
+          "fonte_url": "https://www.insiderstore.com.br/collections/minhas-promos",
+          "conferido_em": "2026-12-21"
+        }
+      ],
       "tipo": "anunciante-instagram",
       "url": "https://www.insiderstore.com.br",
       "url_cupons": "https://www.insiderstore.com.br/collections/minhas-promos"
@@ -135,12 +167,12 @@
       "cupons": [
         {
           "codigo": "RENNERDAY",
-          "condicoes": "Toda a seleção, acima de R$ 199, de 18/12/2026 às 09h até 21/12/2026 às 09h ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Toda a seleção, acima de R$ 199, de 18/12/2026 às 09h até 21/12/2026 às 09h ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo. Encerrou em 21/12/2026 às 09h e saiu da página oficial.",
+          "conferido_em": "2026-12-21",
           "desconto": "25% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
-          "status": "confirmado",
+          "status": "expirado",
           "titulo": "25% OFF extra acima de R$ 199",
           "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2026-12-21"
@@ -148,7 +180,7 @@
         {
           "codigo": "GANHE10",
           "condicoes": "Seleção Alameda, acima de R$ 199, de 01/12/2026 a 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "10% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -156,6 +188,30 @@
           "titulo": "10% OFF extra acima de R$ 199 na seleção Alameda",
           "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-03"
+        },
+        {
+          "codigo": "GANHE15",
+          "titulo": "15% OFF extra na seleção Alameda",
+          "desconto": "15% OFF",
+          "condicoes": "Seleção Alameda, de 01/12/2026 até 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
+          "status": "confirmado",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "conferido_em": "2026-12-21",
+          "validade": "2027-01-03",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto"
+        },
+        {
+          "codigo": "GANHE20",
+          "titulo": "20% OFF extra na seleção Alameda",
+          "desconto": "20% OFF",
+          "condicoes": "Seleção Alameda, de 01/12/2026 até 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
+          "status": "confirmado",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "conferido_em": "2026-12-21",
+          "validade": "2027-01-03",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto"
         }
       ],
       "descricao": "Varejista brasileira de moda que anuncia campanhas e cupons no Instagram.",
@@ -164,7 +220,15 @@
       "instagram": "@lojasrenner",
       "nome": "Lojas Renner",
       "observacao": "Perfil @lojasrenner verificado em post público da conta oficial. Cupons confirmados na página oficial de cupons da loja.",
-      "ofertas": [],
+      "ofertas": [
+        {
+          "titulo": "Progressivo: R$ 199 = 15% OFF ou R$ 249 = 35% OFF",
+          "detalhe": "Toda a seleção, de 21/12/2026 às 09h até 23/12/2026 às 09h (horário de Brasília), segundo a página oficial de cupons; também 5% OFF na primeira compra no app. Confira se o desconto é automático na sacola.",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "conferido_em": "2026-12-21"
+        }
+      ],
       "tipo": "anunciante-instagram",
       "url": "https://www.lojasrenner.com.br",
       "url_cupons": "https://www.lojasrenner.com.br/cupom-de-desconto"
@@ -215,7 +279,7 @@
         {
           "codigo": "PRIMEIRACOMPRA",
           "condicoes": "Somente na primeira compra pelo Nike App, uso único por conta; aplicar no carrinho do app. Valor mínimo e validade não informados na página — confira no regulamento da campanha.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-21",
           "desconto": "5% OFF",
           "fonte_nome": "Nike Brasil (página oficial de cupons)",
           "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",
