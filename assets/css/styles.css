@@ -7,6 +7,7 @@
   --text: #16233a;
   --muted: #52627c;
   --border: #d5deec;
+  --border-strong: #64748f; /* borda de campo: >= 3:1 sobre fundo/surface */
   --accent: #2563eb;
   --accent-strong: #1d4ed8;
   --on-accent: #ffffff;
@@ -31,6 +32,7 @@ html[data-theme="dark"] {
   --text: #eef2fa;
   --muted: #a9b8d0;
   --border: #2c3f63;
+  --border-strong: #7d90b5;
   --accent: #5b93ff;
   --accent-strong: #7faeff;
   --on-accent: #0b1220;
@@ -47,7 +49,12 @@ html[data-theme="dark"] {
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Foco/âncora nunca escondidos atrás da barra superior nem da inferior. */
+  scroll-padding-top: var(--topbar-offset);
+  scroll-padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 1rem);
+}
 
 body {
   margin: 0;
@@ -56,6 +63,10 @@ body {
   color: var(--text);
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
+  /* Preço/desconto não "dançam" ao atualizar; palavra/link longo quebra
+     em vez de empurrar a página para o lado em 320px. */
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
 }
 
 .visually-hidden {
@@ -66,6 +77,7 @@ body {
 .skip-link {
   position: absolute; left: 1rem; top: -4rem; z-index: 80;
   background: var(--accent); color: var(--on-accent);
+  display: inline-flex; align-items: center; min-height: 44px;
   padding: 0.5rem 1rem; border-radius: 0 0 10px 10px; font-weight: 600;
 }
 .skip-link:focus { top: 0; }
@@ -90,7 +102,7 @@ a { color: var(--accent-strong); }
   gap: 0.75rem; padding: 0.55rem 1rem; flex-wrap: wrap;
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 0.55rem;
+  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px;
   color: var(--accent); text-decoration: none; font-weight: 800; font-size: 1.05rem;
 }
 .brand-icon { width: 34px; height: 34px; flex: none; }
@@ -140,7 +152,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .busca-feedback:empty { display: none; }
 
 /* Candidatos da busca (diretório primeiro, sugestões depois) */
-.resultados-busca { display: grid; gap: 0.7rem; margin-top: 1rem; }
+.resultados-busca { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.7rem; margin-top: 1rem; }
 .resultados-busca[hidden] { display: none; }
 .resultados-titulo { margin: 0; font-size: 1.1rem; }
 .resultados-nota { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -199,7 +211,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 /* ---------- Seções (Suas lojas / Mercado Livre) ---------- */
 .secao { margin-bottom: 1.8rem; }
 .secao h2 { margin: 0 0 0.3rem; font-size: 1.35rem; }
-.secao h2:focus { outline: none; }
+.secao h2:focus:not(:focus-visible) { outline: none; }
 .secao-intro { color: var(--muted); margin: 0 0 1rem; max-width: 65ch; }
 .ml-wrap { max-width: 720px; }
 .card-ml { border-color: var(--accent); border-width: 2px; }
@@ -225,7 +237,7 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .link-bar-row input {
   flex: 1 1 100%; min-width: 0; min-height: 48px;
   font: inherit; color: var(--text); background: var(--surface);
-  border: 1px solid var(--border); border-radius: 10px;
+  border: 1px solid var(--border-strong); border-radius: 10px;
   padding: 0.65rem 0.75rem;
 }
 .link-bar-row .btn { flex: 1 1 auto; min-height: 48px; min-width: 0; }
@@ -251,10 +263,10 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
    Uma coluna sempre (lista), largura contida no desktop. */
 .produtos-section { margin-bottom: 1.6rem; max-width: 840px; }
 .produtos-section h2 { margin: 0 0 0.35rem; font-size: 1.35rem; }
-.produtos-section h2:focus { outline: none; }
+.produtos-section h2:focus:not(:focus-visible) { outline: none; }
 .produtos-intro { color: var(--muted); margin: 0 0 1rem; max-width: 70ch; }
 /* Especificidade maior que .grid p/ a lista não virar 2/3 colunas. */
-.grid.produtos-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+.grid.produtos-grid { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
 .produto-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
@@ -309,7 +321,7 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .field label { font-weight: 700; font-size: 0.88rem; }
 .field input, .field select, .field textarea {
   font: inherit; color: var(--text); background: var(--bg);
-  border: 1px solid var(--border); border-radius: 10px;
+  border: 1px solid var(--border-strong); border-radius: 10px;
   padding: 0.6rem 0.7rem; width: 100%; min-height: 44px;
 }
 .field textarea { resize: vertical; }
@@ -339,9 +351,10 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .estado p { margin: 0.2rem 0; }
 
 /* ---------- Cards ---------- */
-.grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
 
 .card {
+  min-width: 0;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem;
@@ -473,7 +486,9 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 .footer-inner { max-width: 1120px; margin: 0 auto; padding: 1.4rem 1rem 2rem; color: var(--muted); font-size: 0.93rem; }
 .footer-inner strong { color: var(--text); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-top: 0.8rem; }
-.footer-nav a { font-weight: 700; }
+.footer-nav a {
+  font-weight: 700; display: inline-flex; align-items: center; min-height: 44px;
+}
 
 .toast {
   position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
@@ -571,17 +586,115 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Páginas de texto (sem JS): respeitam o tema do sistema. */
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) {
     --bg: #0e1524; --surface: #17233a; --surface-muted: #1e2d4a;
-    --text: #eef2fa; --muted: #a9b8d0; --border: #2c3f63;
+    --text: #eef2fa; --muted: #a9b8d0; --border: #2c3f63; --border-strong: #7d90b5;
     --accent: #5b93ff; --accent-strong: #7faeff; --on-accent: #0b1220;
     --amber: #fbbf24; --amber-bg: #3a2d08; --green: #4ade80; --green-bg: #0e2f1a;
     --red: #f87171; --red-bg: #3a1212; --gray-bg: #24344f;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
+}
+
+/* ---------- Página da extensão (extensao.html) ----------
+   Mesmo visual das páginas de texto, com respiro para cards de recurso,
+   passos numerados e botão de download grande no celular. Só variáveis
+   de tema: claro/escuro saem de graça, sem cor fixa nova. */
+.ext-page { max-width: 820px; }
+.ext-lead { font-size: 1.05rem; }
+.ext-download { display: grid; gap: 0.5rem; margin: 1.2rem 0; }
+.ext-download-btn { min-height: 54px; font-size: 1.05rem; padding: 0.8rem 1.2rem; }
+.ext-download-note { font-size: 0.9rem; color: var(--muted); }
+.ext-features {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0.8rem; grid-template-columns: minmax(0, 1fr);
+}
+.ext-features li {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 0.95rem 1rem;
+}
+.ext-features h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--text); }
+.ext-features p { margin: 0; }
+.ext-steps { padding-left: 1.4rem; display: grid; gap: 0.45rem; }
+.ext-steps li::marker { font-weight: 800; color: var(--accent-strong); }
+.ext-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em; color: var(--text);
+  background: var(--surface-muted); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.08rem 0.35rem;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .ext-features { grid-template-columns: repeat(2, 1fr); }
+  .ext-download { justify-items: start; }
+  .ext-download-note { max-width: 62ch; }
+}
+
+/* ---------- Histórico de preço no card do produto ---------- */
+.produto-historico { display: grid; gap: 0.45rem; }
+.historico-grafico {
+  width: 100%; height: 72px; color: var(--accent-strong);
+  background: var(--surface-muted); border: 1px solid var(--border);
+  border-radius: 10px; padding: 4px;
+}
+.historico-alerta { margin: 0; font-weight: 700; font-size: 0.92rem; }
+.historico-queda { color: var(--green); }
+.historico-alta { color: var(--amber); }
+
+/* ---------- Botão flutuante do site + painel rápido ----------
+   Fica acima da barra inferior no celular (nunca cobre a navegação) e
+   respeita a área segura do aparelho. */
+.flutuante {
+  /* Abaixo da barra inferior (45) e do modal (60): nunca cobre os dois. */
+  position: fixed; right: calc(1rem + env(safe-area-inset-right, 0px)); z-index: 44;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.9rem);
+  display: grid; justify-items: end; gap: 0.6rem;
+}
+.flutuante-botao {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 52px; padding: 0.6rem 1.05rem;
+  border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 800; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.flutuante-botao svg { width: 24px; height: 24px; }
+.flutuante-painel {
+  display: grid; gap: 0.25rem; width: min(300px, calc(100vw - 2rem));
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.5rem;
+}
+.flutuante-painel[hidden] { display: none; }
+.flutuante-item {
+  display: flex; align-items: center; min-height: 48px;
+  padding: 0.55rem 0.75rem; border-radius: 10px;
+  color: var(--text); text-decoration: none; font-weight: 600;
+}
+.flutuante-item:hover, .flutuante-item:focus-visible { background: var(--surface-muted); }
+@media (min-width: 900px) {
+  .flutuante { bottom: 1.4rem; }
+}
+
+/* ---------- Página de recursos: pedido assistido ---------- */
+.pedido-form { display: grid; gap: 0.8rem; margin: 1rem 0; }
+.pedido-form textarea, .ext-page textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 0.65rem 0.75rem; resize: vertical;
+}
+.pedido-form select {
+  width: 100%; min-height: 48px; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 0.55rem 0.75rem;
 }

@@ -1,6 +1,8 @@
 # Radar de Compras — site estático, sem etapa de build.
 # Publica a raiz do repositório: index.html, privacidade.html, termos.html,
-# assets/ e data/*.json. Sem redirects: as páginas são arquivos .html reais e
+# extensao.html (página de recursos: botão da loja e teste assistido),
+# sw.js, manifest.webmanifest, assets/ e data/*.json. Sem redirects: as
+# páginas são arquivos .html reais e
 # qualquer regra de reescrita só criaria risco de quebrar link direto.
 # Como a raiz é publicada, docs/, scripts/ e supabase/ também ficam acessíveis
 # pela URL — por isso nenhum segredo pode morar neste repositório (ver
@@ -24,10 +26,14 @@
 # código e o restante continua fechado — script-src/connect-src seguem 'self'.
 # Se um dia entrar fonte/logo/API externa ou Supabase, a origem nova precisa
 # ser adicionada aqui de propósito — nunca liberar com 'unsafe-inline'.
+# worker-src/manifest-src 'self' são explícitos por causa do service worker
+# (/sw.js) e do manifest.webmanifest: sem eles cairiam no default-src 'self'
+# (mesmo efeito hoje), mas explícito deixa claro que worker/manifest de fora
+# continuam proibidos se o default um dia mudar. Nada foi afrouxado.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
@@ -52,16 +58,41 @@
 
 # Dados de cupons/ofertas: revalidar sempre. É o conteúdo que muda todo dia;
 # cache velho aqui significa cupom vencido aparecendo como válido.
+# Access-Control-Allow-Origin "*" só aqui: o bookmarklet "Botão na loja"
+# roda na aba da loja e lê esta base pública de cupons de outra origem.
+# São dados públicos, sem cookie nem dado pessoal — CORS aberto não
+# expõe nada além do que qualquer visita já baixa.
 [[headers]]
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"
 
 # Assets sem fingerprint no nome (assets/js/config.js guarda o link de
-# afiliado!): cache curto de 1 hora com revalidação, para correção e troca
-# de link não ficarem presas no navegador de ninguém por dias. Se um dia os
-# arquivos ganharem hash no nome, dá para subir para immutable.
+# afiliado!): revalidar sempre no cache HTTP, para correção e troca de link
+# não ficarem presas no navegador de ninguém. Quem dá velocidade/offline é
+# o service worker, e só para URL versionada (?v=... no HTML): HTML novo
+# pede URL nova, então nunca casa com CSS/JS velho — foi esse casamento que
+# quebrou o mobile em outro site do dono. Se um dia os arquivos ganharem
+# hash no nome, dá para subir para immutable.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Service worker: revalidar sempre. SW preso em cache HTTP significa
+# estratégia de cache velha rodando por dias sem ninguém perceber. Sem
+# Service-Worker-Allowed: o sw.js mora na raiz, então o escopo já é "/".
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Manifest do PWA: revalidar sempre (nome/ícones/tema mudam sem trocar a
+# URL) e MIME explícito para o navegador aceitar sem depender do padrão
+# do servidor para a extensão .webmanifest.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Content-Type = "application/manifest+json"

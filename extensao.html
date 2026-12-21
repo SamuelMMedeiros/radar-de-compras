@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Testar cupons e histórico de preço — Radar de Compras</title>
+  <meta name="description" content="Recursos do Radar de Compras sem instalar extensão: botão da loja (bookmarklet) para testar cupons no seu carrinho, histórico de preço local dos produtos colados e teste assistido parando antes de pagar.">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Testar cupons e histórico de preço — Radar de Compras">
+  <meta property="og:description" content="Botão da loja para testar cupons no carrinho, histórico de preço no seu aparelho e teste assistido — sem extensão e sem conta.">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220o" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script src="assets/js/tema.js?v=20261220o"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220o">
+  <script src="assets/js/radar-recursos.js?v=20261220o" defer></script>
+  <script src="assets/js/recursos.js?v=20261220o" defer></script>
+  <script src="assets/js/pwa.js?v=20261220o" defer></script>
+  <script src="assets/js/botao-flutuante.js?v=20261220o" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Radar de Compras — início">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="currentColor" opacity="0.14"></rect>
+          <circle cx="32" cy="34" r="20" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"></circle>
+          <circle cx="32" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="3" opacity="0.85"></circle>
+          <path d="M32 34 L48 18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="32" cy="34" r="4" fill="currentColor"></circle>
+          <circle cx="46" cy="24" r="3.5" fill="#f59e0b"></circle>
+        </svg>
+        <span class="brand-name">Radar de Compras</span>
+      </a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="index.html">Buscar loja</a>
+        <a href="extensao.html" aria-current="page">Testar cupons</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="text-page ext-page">
+    <h1>Testar cupons, sem instalar extensão</h1>
+    <p class="ext-lead">Um site <strong>não consegue colocar um botão flutuante dentro da aba de outro site</strong> — o navegador bloqueia isso por segurança (cada site só manda nas próprias páginas). O equivalente sem extensão é o <strong>botão da loja</strong> abaixo: um favorito especial que você toca já estando na aba da loja, e ele abre um painel do Radar ali dentro, com os cupons daquela loja e o teste no seu carrinho.</p>
+
+    <h2 id="botao-na-loja">Botão na loja (bookmarklet)</h2>
+    <p>Na página do produto ou no carrinho da loja, tocar nesse favorito abre um painel flutuante que reconhece a loja pelo endereço, mostra produto e preço quando a página deixa ler, lista os cupons verificados do Radar para aquela loja (com botão de copiar) e — <strong>só depois do seu clique em “Testar cupons neste carrinho”</strong> — tenta os códigos um de cada vez no campo de cupom, com pausa entre as tentativas, mostrando o total antes e depois e mantendo o melhor. Dá para parar no meio. <strong>Ele nunca finaliza compra nem mexe em pagamento.</strong></p>
+
+    <h3>No computador: arraste para os favoritos</h3>
+    <ol class="ext-steps">
+      <li>Mostre a barra de favoritos do navegador (Ctrl+Shift+B no Chrome/Edge).</li>
+      <li><strong>Arraste</strong> o botão abaixo para a barra de favoritos. Não clique nele aqui — nesta página ele não faz nada; ele funciona na aba da loja.</li>
+      <li>Abra o carrinho de uma loja conhecida do Radar e clique no favorito “Radar: testar cupons”.</li>
+    </ol>
+    <p class="ext-download">
+      <a class="btn btn-primary ext-download-btn" id="bookmarklet-link" href="#">Radar: testar cupons</a>
+      <span class="ext-download-note">Arraste este botão para a barra de favoritos. O código dele só carrega um script enxuto e auditável servido por este site (<code>assets/js/bookmarklet.js</code>).</span>
+    </p>
+
+    <h3>No Android: copiar e colar (Chrome ou Kiwi)</h3>
+    <p>No celular não dá para arrastar. O caminho é criar um favorito comum e trocar o endereço dele pelo código do botão:</p>
+    <ol class="ext-steps">
+      <li>Toque em <strong>“Copiar código do botão”</strong> aqui embaixo.</li>
+      <li>Salve esta página nos favoritos (menu ⋮ → estrela/favoritar).</li>
+      <li>Abra os favoritos, edite o que você acabou de salvar: mude o nome para <strong>Radar: testar cupons</strong> e cole o código no lugar do endereço (URL), apagando o endereço antigo.</li>
+      <li>Na aba da loja (carrinho aberto), toque na barra de endereços, digite <strong>Radar: testar cupons</strong> e toque no favorito que aparecer. No Kiwi Browser, o favorito também aparece na lista de favoritos do menu.</li>
+    </ol>
+    <div class="field">
+      <label for="bookmarklet-codigo">Código do botão (para colar no favorito)</label>
+      <textarea id="bookmarklet-codigo" rows="3" readonly></textarea>
+    </div>
+    <p><button type="button" class="btn btn-primary" id="bookmarklet-copiar">Copiar código do botão</button></p>
+    <p>É trabalhoso na primeira vez — limitação do navegador do celular, não do Radar. Depois de salvo, é um toque na aba da loja. Se não quiser esse caminho, use o <a href="#testar-pra-mim">teste assistido</a> abaixo.</p>
+
+    <h3>Limites honestos do botão</h3>
+    <ul>
+      <li><strong>Algumas lojas bloqueiam.</strong> Lojas com política de segurança rígida (CSP) podem impedir o script de carregar ou de buscar os cupons — aí o painel nem abre, e não há o que fazer pelo site. O teste assistido continua valendo nesses casos.</li>
+      <li><strong>Só lojas conhecidas.</strong> O botão reconhece as lojas da base do Radar pelo domínio. Fora delas, ele avisa e não testa nada.</li>
+      <li><strong>Campo de cupom nem sempre existe.</strong> No Mercado Livre, por exemplo, muitos cupons são de ativação na conta, sem campo de código no checkout; sem campo, o painel mostra os cupons para copiar, mas não testa.</li>
+      <li><strong>Cupom candidato continua candidato.</strong> O teste mostra o que a loja aceitou naquele carrinho, naquela hora. Confira o total final antes de pagar.</li>
+      <li><strong>Afiliado só com clique.</strong> No Mercado Livre, o painel pode mostrar um botão para abrir a página com o link de afiliado do Radar, com o aviso junto. Nada é trocado nos bastidores; comprando por ele, pode gerar comissão para quem mantém o site, sem custo extra para você, com atribuição de 24 horas após o clique.</li>
+      <li><strong>Sem dado pessoal.</strong> O botão não pede login nem senha e não envia nada seu: a única leitura de rede é a base pública de cupons deste site.</li>
+    </ul>
+
+    <h2 id="historico">Histórico de preço dos seus produtos</h2>
+    <p>Quando você <a href="index.html#buscar">cola o link de um produto</a> no Radar, o preço lido fica anotado <strong>só neste aparelho</strong>. No card do produto, em “Seus produtos”, aparece o gráfico do histórico, o menor preço visto, a variação desde o primeiro registro e um aviso quando o preço cai ou sobe em relação à última conferência. O botão <strong>“Conferir preço agora”</strong> relê a página do produto e anexa um registro novo.</p>
+    <p>Sem conta, <strong>não há monitoramento 24h</strong>: o histórico começa quando você cola o link e só ganha registro quando você abre o Radar e confere (ou cola o link de novo). Trocar de aparelho ou limpar os dados do navegador apaga o histórico.</p>
+
+    <h2 id="testar-pra-mim">Testar cupons pra mim (assistido)</h2>
+    <p>Quando o teste precisa acontecer dentro do checkout com a sua conta logada, ele é feito <strong>no navegador do Muse, com o seu login e a sua aprovação</strong>, parando antes de pagar — não é automação pública do site, e o site não finge que é. Monte o pedido aqui: escolha a loja, cole o link do produto e copie o texto pronto para enviar na conversa. No card de cada produto salvo também há um botão “Testar cupons pra mim” que copia o mesmo pedido já preenchido.</p>
+
+    <form class="pedido-form" id="form-pedido">
+      <div class="field">
+        <label for="pedido-loja">Loja</label>
+        <select id="pedido-loja" name="pedido-loja">
+          <option value="">Carregando lojas…</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pedido-produto">Produto (opcional)</label>
+        <input type="text" id="pedido-produto" name="pedido-produto" maxlength="160" autocomplete="off" placeholder="Nome do produto">
+      </div>
+      <div class="field">
+        <label for="pedido-link">Link do produto</label>
+        <input type="url" id="pedido-link" name="pedido-link" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://www.loja.com.br/produto…">
+      </div>
+      <div class="field">
+        <label for="pedido-texto">Pedido pronto para copiar</label>
+        <textarea id="pedido-texto" rows="10" readonly></textarea>
+      </div>
+      <p class="form-feedback" id="pedido-aviso" role="status" aria-live="polite"></p>
+      <p><button type="button" class="btn btn-primary" id="pedido-copiar">Copiar pedido</button></p>
+    </form>
+    <p>O pedido já leva o combinado por escrito: testar um cupom de cada vez no carrinho, anotar o total antes e depois, manter o melhor e <strong>parar antes de pagar</strong>, sem finalizar compra nem mexer em pagamento. Quem decide comprar é você, depois de ver o resultado.</p>
+
+    <h2>Privacidade, em linguagem simples</h2>
+    <ul>
+      <li><strong>Histórico e produtos ficam no seu aparelho</strong> (armazenamento local do navegador). Nada disso vai para um banco de dados do Radar.</li>
+      <li><strong>O botão da loja lê a página onde você tocou nele</strong> (loja, produto, preço e campo de cupom) para mostrar o painel e, com o seu clique, testar os códigos. Ele não lê senha e não mexe em pagamento.</li>
+      <li><strong>A base de cupons é pública</strong>: o botão e esta página leem os mesmos arquivos de dados deste site. Como em qualquer visita, a hospedagem pode registrar logs técnicos padrão de acesso — ver a <a href="privacidade.html">página de privacidade</a>.</li>
+      <li><strong>Sem conta e sem cadastro</strong> em nenhum desses recursos.</li>
+    </ul>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>Radar de Compras.</strong> Cupons candidatos não foram testados — confira sempre na loja antes de pagar. Links de afiliado: comprar pelo link de afiliado do Mercado Livre pode gerar uma comissão para quem mantém o site, sem custo extra para você.</p>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="index.html">Início</a>
+        <a href="extensao.html" aria-current="page">Testar cupons</a>
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos de uso</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

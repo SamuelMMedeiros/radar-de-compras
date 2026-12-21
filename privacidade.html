@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacidade — Radar de Compras</title>
   <meta name="description" content="Como o Radar de Compras trata dados: lojas favoritas e produtos salvos ficam só no seu navegador, sem conta. O nome da loja buscada e o link de produto colado vão só para as funções do próprio site.">
   <meta name="theme-color" content="#2563eb">
@@ -11,12 +11,12 @@
   <meta property="og:title" content="Privacidade — Radar de Compras">
   <meta property="og:description" content="Favoritos e produtos salvos ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
   <meta property="og:locale" content="pt_BR">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220l" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220o" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220l"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220l">
-  <script src="assets/js/pwa.js?v=20261220l" defer></script>
+  <script src="assets/js/tema.js?v=20261220o"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220o">
+  <script src="assets/js/pwa.js?v=20261220o" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -48,7 +48,7 @@
     <p>Para o site funcionar do seu jeito, estas coisas são guardadas <strong>localmente, no seu próprio navegador</strong> (tecnologia chamada localStorage):</p>
     <ul>
       <li>as lojas que você confirmou e salvou como <strong>favoritas</strong> (“Suas lojas”);</li>
-      <li>os <strong>produtos que você salvou</strong> a partir de um link colado na barra da tela inicial (nome, preço, imagem e link do produto);</li>
+      <li>os <strong>produtos que você salvou</strong> a partir de um link colado na barra da tela inicial (nome, preço, imagem e link do produto), incluindo o <strong>histórico de preço</strong> registrado neste aparelho quando você cola o link ou toca em “Conferir preço agora” (sem monitoramento em segundo plano);</li>
       <li>a sua preferência de <strong>tema claro ou escuro</strong>.</li>
     </ul>
     <p>Esses dados salvos <strong>ficam só no seu aparelho</strong>: o Radar não tem conta nem banco de dados para onde eles sejam enviados. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
@@ -64,6 +64,9 @@
       <li>Sendo bem direto: como qualquer site, a hospedagem (Netlify) pode registrar <strong>logs técnicos padrão</strong> de acesso (por exemplo, horário e endereço acessado), conforme as regras dela. O Radar não cria um registro próprio dos links colados, mas também não promete que a hospedagem não registre nada.</li>
       <li>Cole só <strong>link público de produto</strong>. Não cole link de pedido, de conta, de recuperação de senha ou qualquer endereço que carregue dado seu — a extração não precisa disso e esse tipo de link não deve ser compartilhado com site nenhum.</li>
     </ul>
+
+    <h2>Botão na loja e teste assistido</h2>
+    <p>O <strong>botão da loja</strong> (bookmarklet da página <a href="extensao.html">Testar cupons</a>) só roda quando você toca no favorito já estando na aba da loja. Ele lê aquela página (loja, produto, preço e campo de cupom) para mostrar os cupons e, só depois do seu clique, testar os códigos no seu carrinho, parando antes de pagar. Ele <strong>não envia nada seu</strong>: a única leitura de rede é a base pública de cupons deste site, e a hospedagem pode registrar os logs técnicos padrão dessa leitura, como em qualquer visita. No Mercado Livre, o painel pode mostrar um botão de link de afiliado, que só abre se você clicar, com o aviso junto. O <strong>teste assistido</strong> (“Testar cupons pra mim”) é um texto que você copia e envia na conversa: nada é enviado pelo site.</p>
 
     <h2>O que o site não faz</h2>
     <ul>
@@ -84,6 +87,7 @@
       <p><strong>Radar de Compras.</strong> Cupons candidatos não foram testados — confira sempre na loja antes de pagar.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="index.html">Início</a>
+        <a href="extensao.html">Testar cupons</a>
         <a href="privacidade.html" aria-current="page">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
       </nav>

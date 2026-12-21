@@ -12,14 +12,16 @@
   <meta property="og:description" content="Busque a loja pelo nome, confirme e acompanhe os cupons dela. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/img/placeholder.svg">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220l" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220o" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220l"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220l">
-  <script src="assets/js/config.js?v=20261220l" defer></script>
-  <script src="assets/js/app.js?v=20261220l" defer></script>
-  <script src="assets/js/pwa.js?v=20261220l" defer></script>
+  <script src="assets/js/tema.js?v=20261220o"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220o">
+  <script src="assets/js/config.js?v=20261220o" defer></script>
+  <script src="assets/js/radar-recursos.js?v=20261220o" defer></script>
+  <script src="assets/js/app.js?v=20261220o" defer></script>
+  <script src="assets/js/botao-flutuante.js?v=20261220o" defer></script>
+  <script src="assets/js/pwa.js?v=20261220o" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -42,6 +44,7 @@
         <a href="#suas-lojas" data-nav="suas-lojas">Suas lojas</a>
         <a href="#mercado-livre" data-nav="mercado-livre">Mercado Livre</a>
         <a href="#seus-produtos" data-nav="produtos">Produtos</a>
+        <a href="extensao.html">Testar cupons</a>
         <button type="button" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
           <span class="theme-toggle-label">Tema escuro</span>
@@ -133,7 +136,7 @@
 
     <section id="seus-produtos" class="produtos-section" aria-labelledby="titulo-produtos" hidden>
       <h2 id="titulo-produtos" tabindex="-1">Seus produtos</h2>
-      <p class="produtos-intro">Produtos que você colou aqui, salvos só neste aparelho. Os cupons de cada card são os que já estão verificados no Radar para aquela loja — não é uma conferência em tempo real dentro da loja, então confira o desconto no carrinho antes de pagar.</p>
+      <p class="produtos-intro">Produtos que você colou aqui, salvos só neste aparelho. Cada card mostra os cupons verificados da loja e o histórico de preço registrado neste aparelho desde que você colou o link (sem monitoramento 24h: o preço só é conferido quando você toca em “Conferir preço agora”). Confira o desconto no carrinho antes de pagar.</p>
       <div id="grade-produtos" class="grid produtos-grid"></div>
     </section>
   </main>
@@ -143,6 +146,7 @@
       <p><strong>Radar de Compras.</strong> Cupons candidatos são achados de fora da loja e <strong>não foram testados</strong> — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
       <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="extensao.html">Testar cupons e histórico de preço</a>
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
         <a href="#buscar">Buscar uma loja</a>

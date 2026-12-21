@@ -297,6 +297,10 @@
     }
     try {
       var u = new URL(destino);
+      /* Link que já traz etiqueta de outra pessoa não é sobrescrito:
+         o afiliado do site só entra onde não há um anterior. */
+      var existente = u.searchParams.get("matt_word");
+      if (existente && existente !== etiqueta) return { url: destino, afiliado: false };
       u.searchParams.set("matt_word", etiqueta);
       u.searchParams.set("matt_tool", ferramenta);
       return { url: u.toString(), afiliado: true };
@@ -1077,6 +1081,15 @@
       copiarFallback(textoCopiar, sucesso, falha);
     }
   }
+  function copiarTextoGenerico(textoCopiar, mensagemSucesso) {
+    function sucesso() { toast(mensagemSucesso); }
+    function falha() { toast("Não consegui copiar automaticamente. Selecione o texto e copie manualmente."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textoCopiar).then(sucesso, function () { copiarFallback(textoCopiar, sucesso, falha); });
+    } else {
+      copiarFallback(textoCopiar, sucesso, falha);
+    }
+  }
   function copiarFallback(textoCopiar, sucesso, falha) {
     try {
       var area = document.createElement("textarea");
@@ -1562,6 +1575,18 @@
       removerProdutoSalvo(removerProduto.getAttribute("data-remover-produto"));
       return;
     }
+    var conferir = e.target.closest("[data-conferir-preco]");
+    if (conferir) {
+      e.stopPropagation();
+      conferirPrecoProduto(conferir.getAttribute("data-conferir-preco"), conferir);
+      return;
+    }
+    var testarPraMim = e.target.closest("[data-testar-pra-mim]");
+    if (testarPraMim) {
+      e.stopPropagation();
+      copiarPedidoAssistido(testarPraMim.getAttribute("data-testar-pra-mim"));
+      return;
+    }
     var salvarLoja = e.target.closest("[data-salvar-loja-produto]");
     if (salvarLoja) {
       e.stopPropagation();
@@ -1670,6 +1695,11 @@
       urlLimpa: urlLimpa,
       fonte: ROTULOS_FONTE_PRODUTO[bruto.fonte] ? bruto.fonte : "slug",
       avisos: lista(bruto.avisos).map(texto).filter(Boolean).slice(0, 3),
+      /* Histórico de preço local: pontos {data, preco} gravados quando a
+         pessoa cola o link ou confere de novo. Começa do primeiro
+         registro dela — sem monitoramento em segundo plano. */
+      historico: window.RadarRecursos
+        ? window.RadarRecursos.normalizarHistorico(bruto.historico) : [],
       salvoEm: texto(bruto.salvoEm) || hojeISO()
     };
   }
@@ -1682,7 +1712,15 @@
   /* Mesmo link limpo não duplica: atualiza o existente e traz para o topo. */
   function salvarProduto(produto) {
     var chave = chaveProduto(produto.urlLimpa);
-    var existia = estado.produtos.some(function (p) { return chaveProduto(p.urlLimpa) === chave; });
+    var anterior = estado.produtos.map(normalizarProduto).filter(Boolean)
+      .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
+    var existia = !!anterior;
+    if (window.RadarRecursos) {
+      var historico = anterior ? anterior.historico : produto.historico;
+      produto.historico = produto.preco
+        ? window.RadarRecursos.registrarPonto(historico, produto.preco, new Date().toISOString())
+        : window.RadarRecursos.normalizarHistorico(historico);
+    }
     estado.produtos = estado.produtos.filter(function (p) { return chaveProduto(p.urlLimpa) !== chave; });
     estado.produtos.unshift(produto);
     estado.produtos = estado.produtos.slice(0, 60);
@@ -1726,6 +1764,147 @@
       cupomMetaHTML(cupom) +
       (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
       "</div>";
+  }
+
+
+  function formatarDataHora(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    function dois(n) { return String(n).padStart(2, "0"); }
+    return dois(d.getDate()) + "/" + dois(d.getMonth() + 1) + "/" + d.getFullYear() +
+      " às " + dois(d.getHours()) + ":" + dois(d.getMinutes());
+  }
+  function formatarValor(valor, moeda) {
+    try {
+      return new Intl.NumberFormat("pt-BR", { style: "currency", currency: moeda || "BRL" }).format(valor);
+    } catch (e) {
+      return "R$ " + valor.toFixed(2).replace(".", ",");
+    }
+  }
+
+  /* Histórico de preço do card: gráfico SVG próprio, menor preço, variação
+     desde o primeiro registro e alerta de queda/alta vs. a conferência
+     anterior. Honesto: começa quando a pessoa cola o link e só atualiza
+     quando ela confere — não é monitoramento 24h. */
+  function historicoHTML(produto) {
+    if (!window.RadarRecursos) return "";
+    var resumo = window.RadarRecursos.resumoHistorico(produto.historico);
+    if (!resumo) {
+      return '<div class="produto-historico"><h4 class="produto-cupons-titulo">Histórico de preço</h4>' +
+        '<p class="produto-nota">Ainda sem preço registrado. Quando a leitura do link trouxer o preço, ' +
+        "ele fica anotado aqui neste aparelho e o histórico começa a contar.</p></div>";
+    }
+    var moeda = produto.moeda;
+    var partes = ['<div class="produto-historico"><h4 class="produto-cupons-titulo">Histórico de preço neste aparelho</h4>'];
+    if (resumo.movimentoUltimo !== null && resumo.movimentoUltimo < -0.005) {
+      partes.push('<p class="historico-alerta historico-queda">Caiu ' +
+        esc(formatarValor(Math.abs(resumo.movimentoUltimo), moeda)) +
+        " desde a última conferência.</p>");
+    } else if (resumo.movimentoUltimo !== null && resumo.movimentoUltimo > 0.005) {
+      partes.push('<p class="historico-alerta historico-alta">Subiu ' +
+        esc(formatarValor(resumo.movimentoUltimo, moeda)) +
+        " desde a última conferência.</p>");
+    }
+    if (resumo.pontos >= 2) {
+      var pontos = window.RadarRecursos.pontosGrafico(produto.historico, 300, 72, 8);
+      partes.push('<svg class="historico-grafico" viewBox="0 0 300 72" role="img" ' +
+        'aria-label="Gráfico do preço: de ' + esc(formatarValor(resumo.primeiro.preco, moeda)) +
+        " para " + esc(formatarValor(resumo.ultimo.preco, moeda)) + ', menor ' +
+        esc(formatarValor(resumo.menor.preco, moeda)) + '">' +
+        '<polyline points="' + esc(pontos) + '" fill="none" stroke="currentColor" ' +
+        'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>');
+      var sinal = resumo.variacaoDesdePrimeiro > 0 ? "+" : "";
+      partes.push('<p class="produto-nota">Primeiro registro: ' +
+        esc(formatarValor(resumo.primeiro.preco, moeda)) + " em " + esc(formatarDataHora(resumo.primeiro.data)) +
+        " · agora: " + esc(formatarValor(resumo.ultimo.preco, moeda)) +
+        " · variação: " + sinal + esc(formatarValor(resumo.variacaoDesdePrimeiro, moeda)) +
+        " (" + sinal + String(resumo.variacaoPercentual).replace(".", ",") + "%)" +
+        " · menor preço visto: " + esc(formatarValor(resumo.menor.preco, moeda)) +
+        " em " + esc(formatarDataHora(resumo.menor.data)) + ".</p>");
+    } else {
+      partes.push('<p class="produto-nota">Primeiro registro: ' +
+        esc(formatarValor(resumo.primeiro.preco, moeda)) + " em " +
+        esc(formatarDataHora(resumo.primeiro.data)) +
+        ". Toque em “Conferir preço agora” outro dia para ver se subiu ou desceu.</p>");
+    }
+    partes.push('<p class="produto-nota">O histórico começa quando você cola o link e só ganha ' +
+      "registro novo quando você confere aqui — sem conta, não há monitoramento 24h.</p></div>");
+    return partes.join("");
+  }
+
+  /* "Conferir preço agora": re-extrai pela mesma função do link colado e
+     anexa o ponto ao histórico local. */
+  var conferindoPreco = {};
+  function conferirPrecoProduto(urlLimpa, botao) {
+    var chave = chaveProduto(urlLimpa);
+    if (conferindoPreco[chave]) return;
+    var atual = estado.produtos.map(normalizarProduto).filter(Boolean)
+      .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
+    if (!atual) return;
+    conferindoPreco[chave] = true;
+    if (botao) { botao.disabled = true; botao.textContent = "Conferindo…"; }
+    fetch(FUNCAO_EXTRAIR, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: atual.urlLimpa })
+    }).then(function (resposta) {
+      return resposta.json().catch(function () { return null; });
+    }).then(function (dados) {
+      if (dados && dados.ok && dados.produto) {
+        var produto = normalizarProduto(dados.produto);
+        if (produto) {
+          /* Mantém os dados antigos se a releitura vier mais pobre
+             (sem preço, nome só deduzido do link, sem foto): conferir
+             de novo nunca apaga o que já estava salvo. */
+          if (!produto.imagem) produto.imagem = atual.imagem;
+          if (!produto.preco && atual.preco) produto.preco = atual.preco;
+          if (produto.fonte === "slug" && atual.fonte !== "slug") produto.nome = atual.nome;
+          if (!produto.lojaNome) produto.lojaNome = atual.lojaNome;
+          if (!produto.categoria) produto.categoria = atual.categoria;
+          var resumoAntes = window.RadarRecursos
+            ? window.RadarRecursos.resumoHistorico(atual.historico) : null;
+          salvarProduto(produto);
+          if (produto.preco && resumoAntes && produto.preco < resumoAntes.ultimo.preco - 0.005) {
+            toast("Preço caiu: de " + formatarValor(resumoAntes.ultimo.preco, produto.moeda) +
+              " para " + formatarValor(produto.preco, produto.moeda) + ".");
+          } else if (produto.preco) {
+            toast("Preço conferido: " + formatarValor(produto.preco, produto.moeda) + ".");
+          } else {
+            toast("Conferi, mas a página não mostrou o preço desta vez.");
+          }
+          return;
+        }
+      }
+      toast("Não consegui reler essa página agora. O histórico continua como estava.");
+      renderizarProdutos();
+    }).catch(function () {
+      toast("Não consegui falar com a função que lê o link. Confira sua conexão e tente de novo.");
+      renderizarProdutos();
+    }).then(function () { delete conferindoPreco[chave]; });
+  }
+
+  /* "Testar cupons pra mim": monta o pedido em texto (produto + cupons da
+     loja) para copiar e enviar a quem testa no navegador com login e
+     aprovação da pessoa, parando antes de pagar. */
+  function copiarPedidoAssistido(urlLimpa) {
+    var chave = chaveProduto(urlLimpa);
+    var produto = estado.produtos.map(normalizarProduto).filter(Boolean)
+      .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
+    if (!produto || !window.RadarRecursos) return;
+    var loja = estado.dadosCarregados ? lojaDoProduto(produto) : null;
+    var cupons = loja ? cuponsValidos(loja).map(function (c) {
+      return {
+        codigo: c.codigo, status: statusEfetivo(c), desconto: c.desconto,
+        condicoes: c.condicoes, validade: c.validade ? formatarData(c.validade) : null
+      };
+    }) : [];
+    var pedido = window.RadarRecursos.montarPedidoAssistido({
+      produtoNome: produto.nome,
+      lojaNome: (loja && loja.nome) || produto.lojaNome || produto.dominio,
+      urlProduto: produto.urlLimpa,
+      cupons: cupons
+    });
+    copiarTextoGenerico(pedido, "Pedido copiado. Cole na conversa com quem vai testar pra você.");
   }
 
   function produtoCardHTML(bruto) {
@@ -1811,6 +1990,7 @@
         return '<p class="produto-nota">' + esc(aviso) + "</p>";
       }).join("") +
       cuponsHTML +
+      historicoHTML(produto) +
       '<div class="produto-acoes">' +
         (destinoProduto.url
           ? '<a class="btn btn-primary" href="' + esc(destinoProduto.url) + '" target="_blank" rel="' + relDe(destinoProduto) + '">' + ICONE_EXTERNO + "Ver produto</a>" : "") +
@@ -1818,6 +1998,8 @@
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
             'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
         (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes da loja</button>' : "") +
+        '<button type="button" class="btn" data-conferir-preco="' + esc(produto.urlLimpa) + '">Conferir preço agora</button>' +
+        '<button type="button" class="btn" data-testar-pra-mim="' + esc(produto.urlLimpa) + '">Testar cupons pra mim</button>' +
         (!loja && !favorita && estado.dadosCarregados
           ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) + '">Salvar loja nas suas lojas</button>' : "") +
         '<button type="button" class="btn btn-danger" data-remover-produto="' + esc(produto.urlLimpa) + '">Remover produto</button>' +

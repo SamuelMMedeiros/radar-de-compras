@@ -168,6 +168,32 @@ ajuste do texto dessa checagem para o novo conceito está em
   (busca, extração, conferência de cupom). A falha é mensagem honesta,
   sem inventar dado e sem contornar bloqueio/captcha.
 
+## Recursos sem extensão (`extensao.html`)
+
+Um site não coloca botão flutuante dentro da aba de outra loja
+(same-origin). O equivalente entregue, sem extensão instalada:
+
+- **Botão flutuante do site** (`assets/js/botao-flutuante.js`): atalhos
+  rápidos só nas páginas do Radar.
+- **Botão na loja / bookmarklet** (`assets/js/bookmarklet.js`, gerado em
+  `assets/js/recursos.js`): favorito `javascript:` que a pessoa toca já
+  na aba da loja; reconhece a loja pelo domínio, lê a base pública
+  `data/*.json` (CORS aberto só em `/data/*`, ver `netlify.toml`),
+  mostra os cupons e — só após clique explícito — testa os códigos um a
+  um no campo de cupom, mantendo o melhor, com botão de parar e sem
+  nunca finalizar compra, mexer em pagamento ou sobrescrever etiqueta
+  de afiliado de outra pessoa. CSP da loja pode bloquear; o plano B é
+  copiar o código ou o teste assistido. Sem link para zip/extensão.
+- **Histórico de preço local** (`assets/js/radar-recursos.js` + card do
+  produto no `app.js`): pontos gravados só neste aparelho ao colar o
+  link ou tocar em “Conferir preço agora”, com gráfico SVG, menor preço
+  e alerta de queda/alta. Sem conta, sem monitoramento 24h.
+- **Teste assistido** (“Testar cupons pra mim”): texto pronto para
+  copiar e enviar na conversa; o teste roda no navegador de quem mantém
+  o site, com login e aprovação da pessoa, parando antes de pagar.
+- Viabilidade e limites: `docs/viabilidade-extensao.md`; pesquisa de
+  skills/referências e checklist de QA: `docs/pesquisa-skills-github.md`.
+
 ## Arquitetura
 
 **Estática + duas funções, sem build, sem banco, sem login:** HTML/CSS/JS
@@ -235,7 +261,12 @@ radar-de-compras/
 2. `node scripts/testar-extrair.mjs` — lógica da extração (SSRF, limpeza
    de rastreamento, caso real); sem rede no ambiente, o caso real sai
    como INCONCLUSIVO com diagnóstico, nunca sucesso fingido.
-3. `node --check` nos JS; sem script/style inline, sem emoji, sem
+3. `node scripts/testar-buscar-loja.mjs` — busca de loja (termo, domínio
+   provável, fontes e bloqueios).
+4. `node scripts/testar-recursos.mjs` — histórico de preço, pedido
+   assistido e bookmarklet (motor, DOM simulado de produto/carrinho,
+   nunca clicar em finalizar/pagar).
+5. `node --check` nos JS; sem script/style inline, sem emoji, sem
    recurso externo (CSP estrita do `netlify.toml`).
 
 ### Publicar (sempre com aprovação)

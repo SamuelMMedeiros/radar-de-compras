@@ -19,24 +19,28 @@
 // network-first e asset versionado é imutável por URL. Um SW novo assumindo
 // na hora não mistura versões; ele só troca a estratégia de cache.
 
-const VERSION = 'v2';
+const VERSION = 'v5';
 const SHELL_CACHE = `radar-shell-${VERSION}`; // páginas HTML (casca)
 const ASSETS_CACHE = `radar-assets-${VERSION}`; // CSS/JS/img/manifest/ícones
 const DATA_CACHE = `radar-data-${VERSION}`; // data/*.json (última cópia vista)
 const CURRENT_CACHES = [SHELL_CACHE, ASSETS_CACHE, DATA_CACHE];
 
 // Versão dos assets precacheados — tem que ser a mesma do ?v= no index.html.
-const ASSET_VERSION = '20261220l';
+const ASSET_VERSION = '20261220o';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/privacidade.html',
   '/termos.html',
+  '/extensao.html',
   `/assets/css/styles.css?v=${ASSET_VERSION}`,
   `/assets/js/tema.js?v=${ASSET_VERSION}`,
   `/assets/js/config.js?v=${ASSET_VERSION}`,
   `/assets/js/app.js?v=${ASSET_VERSION}`,
   `/assets/js/pwa.js?v=${ASSET_VERSION}`,
+  `/assets/js/radar-recursos.js?v=${ASSET_VERSION}`,
+  `/assets/js/recursos.js?v=${ASSET_VERSION}`,
+  `/assets/js/botao-flutuante.js?v=${ASSET_VERSION}`,
   `/assets/img/favicon.svg?v=${ASSET_VERSION}`,
   `/assets/img/placeholder.svg?v=${ASSET_VERSION}`,
   '/manifest.webmanifest',
