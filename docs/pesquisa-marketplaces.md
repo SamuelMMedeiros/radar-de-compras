@@ -3,7 +3,7 @@
 Data da conferência: **2026-12-20** (America/Sao_Paulo). Arquivo de dados: `data/marketplaces.json`.
 Regras seguidas: cupom só com fonte nomeada, URL e data; nada testado em checkout; sem conta/login;
 sem raspagem em massa nem contorno de bloqueio; link de afiliado do Mercado Livre **não** usado
-(ainda não informado por Samuel).
+(ainda não informado por quem mantém o site).
 
 ## Critério: confirmado × candidato × expirado
 
@@ -24,7 +24,7 @@ são **candidatos**, e a Pichau ficou sem cupom (ver abaixo).
 - Página oficial de cupons: **https://www.mercadolivre.com.br/cupons**
   (caminho `mercadolivre.com.br/cupons` citado por guias de 12/12/2026; exige conta conectada).
 - Página oficial de ofertas citada nas mesmas fontes: `mercadolivre.com.br/ofertas`.
-- Enquanto Samuel não enviar o link de afiliado, **todos os botões do Mercado Livre apontam para a
+- Enquantquem mantém o site não enviar o link de afiliado, **todos os botões do Mercado Livre apontam para a
   página oficial pública de cupons**, sem parâmetro de afiliado. Quando o link chegar, trocar só o
   destino dos botões — não alterar códigos nem status por causa disso.
 - Bloqueio: a leitura direta de `mercadolivre.com.br` foi bloqueada pela ferramenta de fetch

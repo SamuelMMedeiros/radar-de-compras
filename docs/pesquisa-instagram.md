@@ -4,7 +4,7 @@ Data da conferência: 2026-12-20.
 
 ## O limite real, sem promessa falsa
 
-O Samuel pediu para o Radar pegar os anunciantes de eletrônicos e roupas que
+O quem mantém o site pediu para o Radar pegar os anunciantes de eletrônicos e roupas que
 aparecem para ele no Instagram ("ele já pega sempre que aparecer anúncio lá").
 Isso **não é possível de forma automática e em tempo real** com o que existe
 hoje:
@@ -15,7 +15,7 @@ hoje:
   `--variant following` (contas seguidas) ou `--variant favorites`
   (close friends) — "The ranked home timeline cannot be read, and any other
   value fails" (`references/read-results.md`).
-- Anúncios patrocinados exibidos pessoalmente para o Samuel **não são
+- Anúncios patrocinados exibidos pessoalmente para quem mantém o site **não são
   expostos pelo conector**: não há comando de anúncios recebidos, nem leitura
   do que o algoritmo mostrou para a conta dele. O que o conector lê é
   conteúdo público/da própria conta: busca de contas (`account-search`),
@@ -27,7 +27,7 @@ hoje:
   **não usou `account-search`/`posts` do conector** (o CONNECTOR.md manda
   resolver a conta antes do comando e nunca escolher arbitrariamente) e
   verificou os perfis por fontes públicas na web. Para a checagem periódica
-  futura, o Samuel/coordenador precisa fixar uma conta de leitura.
+  futura, quem mantém o site/coordenador precisa fixar uma conta de leitura.
 
 Conclusão honesta: o Radar **não captura o anúncio que apareceu para ele**.
 O que dá para construir é o desenho abaixo, em três frentes que se completam.
@@ -53,7 +53,7 @@ Instagram, descoberta por fontes públicas e verificáveis — nunca por chute:
    gasto, impressões ou alcance, e sem arquivo depois que sai do ar
    (guias conferidos em 09–10/12/2026: Nolyn e boraADS). Ela serve para
    confirmar que uma marca está anunciando e ler a oferta do criativo,
-   **não** para saber o que foi exibido para o Samuel.
+   **não** para saber o que foi exibido para quem mantém o site.
    - **Bloqueio nesta frente**: sem navegador ao vivo neste subagente, não
      foi possível abrir e filtrar a Biblioteca por anunciante nesta rodada.
      A confirmação de atividade veio de fontes públicas secundárias
@@ -64,7 +64,7 @@ Instagram, descoberta por fontes públicas e verificáveis — nunca por chute:
 4. **Fontes externas de cupom** (sites de cupons, criadores, vendedores):
    cupom fora da loja entra sempre como `candidato` não testado, com
    `fonte_nome`, `fonte_url` e `conferido_em`. Nunca testar em checkout sem
-   o Samuel pedir; nunca inventar código, desconto ou validade — sem fonte,
+   quem mantém o site pedir; nunca inventar código, desconto ou validade — sem fonte,
    o campo fica `null` e a observação explica a ausência.
 
 Resultado desta rodada em `data/anunciantes-instagram.json`: 9 anunciantes
@@ -74,7 +74,7 @@ publicam cupom no próprio site e candidatos marcados nas demais.
 
 ## (b) Entrada rápida: colar link/print do anúncio que ele viu
 
-Como o anúncio personalizado só o Samuel vê, o fluxo certo é ele mandar o
+Como o anúncio personalizado só quem mantém o site vê, o fluxo certo é ele mandar o
 que viu e o Radar extrair e guardar. Desenho para o front/painel:
 
 - **Botão/campo "Vi um anúncio"** no Radar (e, no chat, ele pode mandar
@@ -86,10 +86,10 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
   cupom, desconto e validade; do texto, regex de código de cupom
   (maiúsculas/números) + valores em R$ e %.
 - **Confirmação antes de salvar**: mostrar o que foi extraído (loja, cupom,
-  desconto, condições, validade) para o Samuel confirmar/corrigir com um
+  desconto, condições, validade) para quem mantém o site confirmar/corrigir com um
   toque. Nada entra no catálogo sem essa confirmação.
 - **Registro com procedência**: item salvo com `status: candidato`,
-  fonte "Anúncio visto pelo Samuel no Instagram em <data>" e a data. Se a
+  fonte "Anúncio visto pelquem mantém o site no Instagram em <data>" e a data. Se a
   loja já existe no Radar, o cupom entra nela; se é nova, cria a loja na
   seção de anunciantes com o @ do anúncio.
 - **Privacidade do print**: o print é dado pessoal dele (pode mostrar
@@ -103,7 +103,7 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
   diária só para as lojas favoritas dele, alinhado ao monitoramento já
   existente dos sites de compras). Cada rodada atualiza
   `atualizado_em`/`conferido_em`, marca cupom vencido como `expirado` em
-  vez de apagar, e só avisa o Samuel se houver cupom/oferta **novo** ou
+  vez de apagar, e só avisa quem mantém o site se houver cupom/oferta **novo** ou
   mudança relevante — sem repetir a mesma oferta.
 - **O que a rodada faz, por loja da lista**:
   1. Relê a página oficial de cupons/ofertas (fonte `confirmado`).
@@ -122,7 +122,7 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
 
 ## Privacidade
 
-- **Nada dos salvos privados do Samuel entra no site público**: nem posts
+- **Nada dos salvos privados de quem mantém o site entra no site público**: nem posts
   salvos, coleções, curtidas, seguidos ou qualquer dado das contas
   das contas pessoais. O Radar público só carrega lojas, perfis
   públicos de marcas, ofertas e cupons com fonte pública — ou o que ele

@@ -243,7 +243,7 @@
   }
 
   /* Destino dos botões: todo link do Mercado Livre sai com o código de
-     afiliado do Samuel junto (matt_word = etiqueta, matt_tool = ferramenta,
+     afiliado de quem mantém o site junto (matt_word = etiqueta, matt_tool = ferramenta,
      tirados do link que ele enviou e guardados em config.js), preservando
      a página de destino (cupons, produto, loja). Sem etiqueta configurada,
      cai para a vitrine de afiliado e, sem ela, para a página pública. */
@@ -285,9 +285,9 @@
   function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener"; }
   function textoDisclosure() {
     return afiliadoAtivo()
-      ? "Link de afiliado: comprar por ele pode gerar comissão para o Samuel, sem custo extra para você. " +
+      ? "Link de afiliado: comprar por ele pode gerar comissão para quem mantém o site, sem custo extra para você. " +
         "A atribuição vale por 24 horas após o clique; depois disso, clique de novo pelo Radar."
-      : "Se o link de afiliado do Mercado Livre estiver ativo, comprar por ele pode gerar comissão para o Samuel, sem custo extra para você.";
+      : "Se o link de afiliado do Mercado Livre estiver ativo, comprar por ele pode gerar comissão para quem mantém o site, sem custo extra para você.";
   }
 
   /* ---------- ícones SVG (sem emoji) ---------- */
@@ -1094,7 +1094,7 @@
           fonte_nome: "Adicionado por você (neste aparelho)", fonte_url: url,
           conferido_em: hojeISO(), validade: null, url_destino: url
         }] : [],
-        observacao: "Item salvo só neste aparelho. Para ele entrar na lista oficial do site, peça ao Samuel para incluir na próxima conferência."
+        observacao: "Item salvo só neste aparelho. Para ele entrar na lista oficial do site, peça para incluir na próxima conferência."
       }, el["feedback-adicionar"], nome + " salvo neste aparelho.");
       el["form-adicionar"].reset();
     });
@@ -1332,7 +1332,7 @@
       avisoPreco = "Preço não confirmado — confira na loja.";
     }
 
-    /* Estilo lista (pedido do Samuel, 2026-12-20): miniatura quadrada
+    /* Estilo lista (pedido de quem mantém o site, 2026-12-20): miniatura quadrada
        arredondada à esquerda; à direita nome em destaque (até 2 linhas),
        loja · categoria em texto secundário e preço em destaque. Cupons,
        avisos e ações ficam abaixo da linha, no mesmo item. */
@@ -1598,7 +1598,7 @@
   /* ---------- disclosure do rodapé ---------- */
   if (el["disclosure-afiliado"] && afiliadoAtivo()) {
     el["disclosure-afiliado"].textContent =
-      "Links de afiliado: os botões do Mercado Livre usam o link de afiliado do Samuel. " +
+      "Links de afiliado: os botões do Mercado Livre usam o link de afiliado do site. " +
       "Comprar por ele pode gerar uma comissão, sem custo extra para você. " +
       "A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, " +
       "sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar.";

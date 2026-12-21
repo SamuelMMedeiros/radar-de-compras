@@ -1,6 +1,6 @@
 // Configuração do Radar de Compras — ponto único de edição.
 //
-// Afiliado do Mercado Livre do Samuel (enviado por ele em 2026-12-20):
+// Afiliado do Mercado Livre (configurado em 2026-12-20):
 // todo link do Mercado Livre no site sai com matt_word (etiqueta) e
 // matt_tool (ferramenta) junto, preservando a página de destino, com
 // rel="sponsored ..." e disclosure de comissão. A vitrine abaixo é a

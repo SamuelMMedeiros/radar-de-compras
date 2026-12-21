@@ -2,7 +2,7 @@
 
 Documento da Frente D (arquitetura, segurança, banco e publicação), 2026-12-20.
 Vale para a v1 do site e para a evolução com conta. Nada aqui foi publicado:
-publicar depende das pendências no fim deste documento e da aprovação do Samuel.
+publicar depende das pendências no fim deste documento e da aprovação de quem mantém o site.
 
 ## 1. Decisão de arquitetura
 
@@ -10,7 +10,7 @@ publicar depende das pendências no fim deste documento e da aprovação do Samu
 login, sem build.**
 
 ```
-GitHub (SamuelMMedeiros/radar-de-compras)   <- fonte da verdade, histórico
+GitHub (quem mantém o siteMMedeiros/radar-de-compras)   <- fonte da verdade, histórico
         |  push na main
         v
 Netlify (deploy automático, publish na raiz, headers do netlify.toml)
@@ -23,9 +23,9 @@ Navegador: index.html + assets/ + fetch de data/*.json
 
 | Peça | Escolha | Por quê |
 |---|---|---|
-| Front | HTML/CSS/JS estático, sem framework e sem build | Mesmo padrão dos sites do Samuel; abre rápido no celular, não quebra com atualização de dependência e qualquer pessoa consegue revisar o que foi ao ar. |
+| Front | HTML/CSS/JS estático, sem framework e sem build | Mesmo padrão dos sites de quem mantém o site; abre rápido no celular, não quebra com atualização de dependência e qualquer pessoa consegue revisar o que foi ao ar. |
 | Dados | `data/meus-sites.json`, `data/marketplaces.json`, `data/anunciantes-instagram.json` | Catálogo é público e igual para todo mundo. No Git, cada mudança de cupom vira diff revisável e reversível — melhor que uma tabela editada sem histórico. |
-| Contrato | `data/schema.json` (JSON Schema 2020-12) + `scripts/validar.py` (só stdlib) | Quem regenera os dados (Muse, cron ou o Samuel na mão) tem uma regra única e um comando que reprova dado torto antes do commit. |
+| Contrato | `data/schema.json` (JSON Schema 2020-12) + `scripts/validar.py` (só stdlib) | Quem regenera os dados (Muse, cron ou quem mantém o site na mão) tem uma regra única e um comando que reprova dado torto antes do commit. |
 | Estado pessoal | `localStorage` (favoritos, adições, tema) | Não exige conta para a primeira visita ser útil e não guarda dado pessoal em servidor nenhum. |
 | Hospedagem | Netlify com deploy automático do GitHub | Padrão já usado no CineRadar; HTTPS e headers de segurança pelo `netlify.toml`, sem servidor para manter. |
 | Banco/login | **Fora da v1**; desenho pronto em `supabase/schema.sql` | Ver seção 2. |
@@ -33,7 +33,7 @@ Navegador: index.html + assets/ + fetch de data/*.json
 ### Por que a v1 estática não perde nada do pedido
 
 O pedido é: acompanhar cupons de marketplaces do Brasil, anunciantes de
-eletrônicos/roupas do Instagram e os sites do Samuel, com o link de afiliado
+eletrônicos/roupas do Instagram e os sites de quem mantém o site, com o link de afiliado
 do Mercado Livre, atualizado com frequência. Nada disso exige servidor:
 
 - **Catálogo e cupons** são leitura pública — JSON estático serve, e o cache
@@ -134,7 +134,7 @@ aplicado em projeto nenhum**. Resumo:
 
 **Um único lugar: `assets/js/config.js`** (frente C), na propriedade
 `mercadoLivreAfiliadoUrl` de `window.RADAR_CONFIG`. O link ainda **não foi
-informado pelo Samuel** — até ele enviar, a propriedade fica vazia (`""`) e
+informado pelquem mantém o site** — até ele enviar, a propriedade fica vazia (`""`) e
 o front usa a página pública de cupons da loja, sem inventar parâmetro de
 afiliado. Conferido em 2026-12-20: o front entregue não usa script/style
 inline nem recurso externo, então a CSP estrita do `netlify.toml` é
@@ -163,25 +163,25 @@ Pré-condição: front e dados das outras frentes prontos e
 `python3 scripts/validar.py` verde.
 
 1. **Criar o repositório `radar-de-compras` no GitHub** (conta
-   `SamuelMMedeiros`, público, sem README/licença automáticos para não
+   `quem mantém o siteMMedeiros`, público, sem README/licença automáticos para não
    conflitar com o primeiro push).
    - Limitação conhecida: o conector do GitHub do Muse já falhou ao criar
      repositório novo com **403 "Resource not accessible by integration"**
      (foi assim no `pra-assistir`, em 20/12/2026), mesmo com o cartão de
      aprovação aceito — o app não cria repo novo. Não adianta repetir a
      tentativa pelo conector esperando resultado diferente.
-   - Rota que funciona: criar pelo **navegador com o login do Samuel**
+   - Rota que funciona: criar pelo **navegador com o login de quem mantém o site**
      (github.com → New repository → `radar-de-compras`), ou ele criar na
      mão e avisar. Depois de criado, o conector consegue trabalhar nos
      arquivos (commit/push) se o app do Muse tiver acesso ao repositório
      — conferir em Settings → Applications/Installations se o repo novo
      entrou no acesso ("All repositories" já cobre).
 2. **Primeiro push** do conteúdo de `~/workspace/radar-de-compras/` para a
-   `main` (com aprovação do Samuel no cartão, como nos outros sites).
+   `main` (com aprovação de quem mantém o site no cartão, como nos outros sites).
    Conferir no GitHub que não subiu nada fora do esperado (sem `.env`, sem
    arquivo local) — o `.gitignore` ajuda, a conferência é obrigatória.
 3. **Conectar no Netlify**: Add new site → Import an existing project →
-   GitHub → `SamuelMMedeiros/radar-de-compras`. Build settings: **sem build
+   GitHub → `quem mantém o siteMMedeiros/radar-de-compras`. Build settings: **sem build
    command**, publish directory **`.`** (raiz) — é o que o `netlify.toml`
    já declara; se a tela sugerir outra coisa, vale o `netlify.toml`.
    Nenhuma variável de ambiente na v1.
@@ -192,7 +192,7 @@ Pré-condição: front e dados das outras frentes prontos e
    `must-revalidate`). Testar também no celular.
 5. **Nome/domínio**: renomear o site no Netlify para algo como
    `radar-de-compras.netlify.app` (se livre). Domínio próprio é opcional e
-   decisão do Samuel (custo anual); se comprar, apontar no Netlify
+   decisão de quem mantém o site (custo anual); se comprar, apontar no Netlify
    (Domain settings) e o HTTPS é automático. Sem domínio próprio, o
    endereço `.netlify.app` já serve para divulgar.
 6. **SEO básico**: título/descrição/Open Graph no `index.html` (frente do
@@ -211,7 +211,7 @@ avisa só novidade. Proposta para o site entrar no mesmo fluxo, sem duplicar
 trabalho nem fonte da verdade:
 
 - **Fonte da verdade do catálogo público: os `data/*.json` do repositório.**
-  O painel do Muse continua sendo a visão pessoal/operacional do Samuel
+  O painel do Muse continua sendo a visão pessoal/operacional de quem mantém o site
   (cards, candidatos, histórico de conferência); o site é a vitrine.
 - Na rodada diária (~10h30), depois de conferir as fontes:
   1. regenerar/atualizar os três JSONs a partir do que foi conferido,
@@ -219,18 +219,18 @@ trabalho nem fonte da verdade:
      ganha slug novo; loja removida some do JSON, e favorito salvo dela no
      navegador simplesmente deixa de aparecer);
   2. rodar `python3 scripts/validar.py` — **erro = não commita**, avisa o
-     Samuel com o erro; aviso (ex.: validade vencida) vira ajuste de status
+     quem mantém o site com o erro; aviso (ex.: validade vencida) vira ajuste de status
      ou entra no aviso do dia;
   3. comparar com a versão anterior (diff dos JSONs): **novidade** é cupom/
      oferta novo, desconto melhorado ou status que mudou para confirmado.
      Sem novidade, sem commit e sem aviso — silêncio é o comportamento
      certo, como já é no painel;
-  4. havendo novidade: commit + push **com aprovação do Samuel no cartão**
+  4. havendo novidade: commit + push **com aprovação de quem mantém o site no cartão**
      (deploy automático publica) e aviso curto só com o que mudou, igual à
      regra atual de não repetir a mesma oferta;
   5. atualizar os cards do painel "Sites para compras" na mesma rodada,
      para painel e site nunca contarem histórias diferentes. Site novo que
-     o Samuel mandar guardar entra primeiro no painel; se for para o site
+     quem mantém o site mandar guardar entra primeiro no painel; se for para o site
      público, entra no JSON da seção certa na rodada seguinte (ou na hora,
      se ele pedir).
 - Cupom de fora da loja continua **candidato** nos dois lugares até ser
@@ -242,7 +242,7 @@ aprovação humana antes de qualquer publicação.
 
 ## 8. Limites honestos do Instagram
 
-- **Não há captura automática dos anúncios que o Samuel vê.** Anúncio de
+- **Não há captura automática dos anúncios que quem mantém o site vê.** Anúncio de
   Instagram é segmentado por pessoa; não existe API pública que liste "os
   anúncios que apareceram para esta conta", e raspar o app/site logado
   viola os termos da Meta e arrisca a conta dele. A Biblioteca de Anúncios
@@ -250,7 +250,7 @@ aprovação humana antes de qualquer publicação.
   regiões, todos os anúncios ativos de uma página) — não é a lista pessoal
   dele nem garante cupom.
 - O que dá para fazer, e é o desenho da seção `anunciantes-instagram`:
-  **curadoria manual assistida** — Samuel manda o link/@ do anunciante que
+  **curadoria manual assistida** — quem mantém o site manda o link/@ do anunciante que
   viu (ou salva o post), Muse confere perfil, site oficial e página de
   cupons fora do Instagram, e a loja entra no JSON com fonte e data.
   Cupom que só existe em story/reel entra como candidato com a fonte
@@ -260,16 +260,16 @@ aprovação humana antes de qualquer publicação.
   mais perecível. Se a loja sumir ou o perfil cair, sai do catálogo na
   regeneração — sem manter link morto no ar.
 - Nada de automatizar login, seguir, curtir ou mandar mensagem em nome do
-  Samuel para "caçar" cupom. Se um dia ele quiser monitoramento de perfis
+  quem mantém o site para "caçar" cupom. Se um dia ele quiser monitoramento de perfis
   específicos, é decisão separada, com os riscos ditos antes.
 
 ## 9. Pendências exatas para publicar
 
-1. **Link de afiliado do Mercado Livre** — Samuel ainda não enviou; colar em
+1. **Link de afiliado do Mercado Livre** — quem mantém o site ainda não enviou; colar em
    `assets/js/config.js` quando enviar (seção 5). Sem ele o site pode ir ao
    ar com link normal da loja, mas sem comissão.
 2. **Criar o repositório `radar-de-compras`** no GitHub pela rota do
-   navegador com login do Samuel (conector não cria repo — 403 conhecido) e
+   navegador com login de quem mantém o site (conector não cria repo — 403 conhecido) e
    confirmar o acesso do app do Muse ao repo novo.
 3. **Front e dados das outras frentes** integrados e
    `python3 scripts/validar.py` verde com os dados reais.
@@ -279,9 +279,9 @@ aprovação humana antes de qualquer publicação.
    persistindo, links externos com `rel="sponsored ..."` e disclosure
    visível, privacidade/termos abrindo.
 6. **Decisão de domínio**: ficar no `*.netlify.app` ou registrar domínio
-   próprio (custo do Samuel).
+   próprio (custo de quem mantém o site).
 7. **Ajustar o cron diário (~10h30)** para regenerar JSON + validar +
    commit/push com aprovação + avisar só novidade (seção 7) — só depois do
    site no ar, para não automatizar publicação de algo que ainda não existe.
 8. Supabase/login: **fora da v1**, desenho pronto; só aplicar quando uma
-   necessidade da seção 2 aparecer e o Samuel aprovar criar o projeto.
+   necessidade da seção 2 aparecer e quem mantém o site aprovar criar o projeto.

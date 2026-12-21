@@ -1,21 +1,21 @@
 # Radar de Compras
 
-Site de cupons e promoções criado a partir do painel **"Sites para compras"** do Samuel, seguindo o padrão dos outros sites dele (CineRadar / Football Radar):
+Site de cupons e promoções criado a partir do painel **"Sites para compras"** de quem mantém o site, seguindo o padrão dos outros sites dele (CineRadar / Football Radar):
 mobile-first, barra superior no desktop e barra inferior no celular
 (Início/Marketplaces/Adicionar/Favoritos/Tema), cards clicáveis com detalhes,
 tema claro/escuro, placeholder desenhado sem emoji, SEO, privacidade/termos e
 disclosure de afiliado.
 
 **Estado em 2026-12-20:** publicado — código em
-`SamuelMMedeiros/radar-de-compras` (GitHub) e site no Netlify com deploy
+`quem mantém o siteMMedeiros/radar-de-compras` (GitHub) e site no Netlify com deploy
 automático da branch `main`. Melhorias posteriores entram pelo mesmo fluxo:
-validar local, commit/push com aprovação do Samuel.
+validar local, commit/push com aprovação de quem mantém o site.
 
 ## O que tem
 
 - **Meus sites** — os 3 sites do painel, preservados: Berzerk Oversized (favorito),
   Alpha Co (assumida a partir de "o site da Alpha, que vende camisetas", ainda sem
-  confirmação do Samuel) e Black Dragon Esporte.
+  confirmação de quem mantém o site) e Black Dragon Esporte.
 - **Marketplaces do Brasil** — Mercado Livre, Shopee, Amazon Brasil, Magalu, Americanas,
   Casas Bahia, AliExpress e eletrônicos KaBuM!, Pichau e Terabyte. KaBuM!, Pichau e
   Terabyte também anunciam no Instagram; ficam numa entrada única nesta seção (com o
@@ -33,6 +33,10 @@ validar local, commit/push com aprovação do Samuel.
   parâmetros de rastreamento do link e mostra os cupons daquela loja já
   cadastrados no Radar. Produto salvo fica no aparelho (`localStorage`).
   Detalhe, limites e teste na seção própria abaixo.
+- **PWA instalável + compartilhar para o Radar** (Android/Chrome): instalado,
+  o Radar aparece na folha de compartilhamento do Android e o link
+  compartilhado (ex.: de um anúncio no Instagram) cai na mesma extração do
+  link colado. Detalhe e limites na seção "PWA e compartilhar para o Radar".
 
 ### Selos de cupom (regra da casa)
 
@@ -111,7 +115,7 @@ partir de chute nem derivada da seção do catálogo.
   der para resolver com segurança, o certo é pedir o link completo do
   produto em vez de chutar a loja.
 - **Afiliado**: produto do Mercado Livre aberto a partir do Radar sai com o
-  código de afiliado do Samuel, com o disclosure de sempre (seção abaixo).
+  código de afiliado do site, com o disclosure de sempre (seção abaixo).
   Nas outras lojas, o link sai limpo dos parâmetros de rastreamento que
   vieram colados.
 
@@ -161,9 +165,133 @@ falhar nele — isso é esperado, não é bug do front.
    chamada à própria origem e cache de asset velho — nessa ordem — antes
    de mexer na lógica de extração.
 
+## PWA e compartilhar para o Radar (share target)
+
+O Radar é um **PWA instalável**: com o manifest e o service worker, ele pode
+ser instalado na tela inicial e — no Android/Chrome — vira destino da folha
+de compartilhamento do sistema (**Web Share Target**). É o atalho para o
+fluxo que quem mantém o site pediu: viu um anúncio no Instagram, compartilha para o
+Radar e o produto entra já extraído, com os cupons da loja, sem copiar e
+colar link na mão.
+
+### Como instalar (Android/Chrome)
+
+1. Abrir o site publicado no **Chrome do Android** (precisa ser o endereço
+   publicado em HTTPS — `localhost`/arquivo local não instala nem aparece
+   no compartilhamento).
+2. Se o Chrome mostrar o convite de instalação, aceitar. Se não mostrar:
+   menu **⋮ → "Instalar app"** (em versões antigas, "Adicionar à tela
+   inicial").
+3. Confirmar que o ícone do Radar apareceu na tela inicial e abre em janela
+   própria, sem a barra do navegador.
+
+**Só depois de instalado** o Radar aparece como destino ao compartilhar.
+Sem instalar, o site funciona igual no navegador, mas não recebe link
+compartilhado — aí o caminho continua sendo colar na barra da tela inicial.
+
+### Como compartilhar um anúncio do Instagram para o Radar
+
+1. No Instagram (anúncio, post ou produto), tocar em **Compartilhar** e
+   escolher **Radar de Compras** na folha de compartilhamento do Android
+   (se não aparecer, o app não está instalado ou o Chrome ainda não
+   registrou o share target — abrir o Radar instalado uma vez e tentar de
+   novo).
+2. O Android abre o Radar com os campos do compartilhamento
+   (`title`/`text`/`url`, via GET). O `assets/js/pwa.js` pega o link —
+   do campo `url` ou, quando o app de origem manda o endereço dentro do
+   texto, do `text` —, preenche a barra da tela inicial e dispara **a
+   mesma extração do link colado**: `POST /.netlify/functions/extrair` lê a
+   página da loja no servidor, limpa o rastreamento e o produto salvo fica
+   só no aparelho (`localStorage`), como sempre. Não há caminho novo de
+   dados: compartilhado e colado são o mesmo fluxo, com os mesmos limites
+   da seção "Colar link de produto" (loja que bloqueia falha com mensagem
+   honesta, preço é foto do momento, cupom exibido é o já cadastrado).
+3. Depois de processar, a barra de endereço é limpa dos parâmetros do
+   compartilhamento, para o link compartilhado não ficar morando no
+   histórico/URL do app.
+
+Limite prático do Instagram: dependendo de onde se compartilha, o que chega
+pode ser o link do **post/anúncio**, não o link do produto na loja. Nesse
+caso a extração pode não achar produto nenhum — e tem que dizer isso, sem
+inventar. O caminho confiável continua sendo compartilhar/colar o link da
+página do produto na loja quando ele estiver acessível.
+
+### Limites honestos
+
+- **iOS não tem share target nem prompt de instalação**: no iPhone o Radar
+  não aparece na folha de compartilhamento e o Safari não oferece instalar
+  como no Chrome. Adicionar atalho manual à tela inicial, quando o iOS
+  permitir, **não** habilita receber link compartilhado. Lá, o fluxo é
+  colar o link na barra.
+- **Share target é Android/Chrome, após instalar.** Outro navegador ou
+  aparelho sem o app instalado não mostra o Radar ao compartilhar.
+- **Offline abre a casca, não promete dado fresco**: sem rede, o service
+  worker abre a estrutura do site (páginas, CSS/JS, ícones) e o que está
+  salvo no aparelho (favoritos, adições, produtos, tema). Cupons e ofertas
+  podem exigir rede; se aparecer a última cópia guardada dos dados, ela
+  pode estar **desatualizada** — vale a data de conferência do card, e
+  conferir na loja antes de pagar continua sendo a regra. Extração de link
+  novo e abrir a loja exigem rede, sem exceção.
+- **Nada muda na privacidade**: link compartilhado é tratado igual ao
+  colado (vai só à função de extração do próprio site; produto salvo só no
+  aparelho). O texto público disso está em `privacidade.html`/`termos.html`
+  — trechos e notas de integração em
+  [`docs/pwa-share-target.md`](docs/pwa-share-target.md).
+
+### Arquivos
+
+- `manifest.webmanifest` — nome, ícones, cores, `display` e o
+  `share_target` (GET, parâmetros `title`/`text`/`url` apontando para a
+  tela inicial).
+- `sw.js` — service worker na raiz (escopo do site inteiro): precache da
+  casca, fallback offline e limpeza dos caches antigos na ativação.
+- Ícones do manifest em `assets/img/` (PNG nos tamanhos que o Chrome pede
+  para instalar, incluindo versão `maskable`), gerados do mesmo desenho do
+  `favicon.svg`.
+- `assets/js/pwa.js` — registra o service worker, lê os parâmetros do
+  compartilhamento, preenche a barra e dispara a extração, e limpa a URL
+  depois. Sem script inline (CSP estrita continua valendo).
+
+### Estratégia de cache do service worker (resumo)
+
+- **Casca versionada em precache**: HTML, CSS, JS, manifest e ícones entram
+  num cache com nome versionado (ex.: `radar-casca-v<N>`); é o que abre
+  offline.
+- **HTML e `data/*.json` network-first**: com rede, sempre busca a versão
+  nova (cupom vencido não pode aparecer como válido por cache velho — mesma
+  regra dos headers do `netlify.toml`); sem rede, cai para a última cópia
+  guardada, que pode estar desatualizada.
+- **Assets versionados (`?v=...`) cache-first**: o endereço muda a cada
+  deploy que mexe neles, então a cópia guardada é segura.
+- **Nunca cachear a função de extração** (`/.netlify/functions/extrair` é
+  POST e lê a loja na hora) nem respostas de outras origens; imagem de
+  produto da loja pode simplesmente não carregar offline.
+- **Ativação limpa o passado**: ao ativar, o SW apaga caches de versões
+  anteriores para o aparelho não acumular casca velha.
+
+### Atualizar versão em deploy futuro (cache + assets)
+
+A lição do `AGENTS.md` continua valendo e agora tem duas metades que andam
+juntas — mexer numa sem a outra deixa o celular com HTML novo e CSS/JS
+velho, ou com a casca antiga servindo para sempre:
+
+1. Subir a versão dos assets (`?v=<nova>` em `index.html`,
+   `privacidade.html` e `termos.html`, em todas as referências).
+2. Subir a versão do cache no `sw.js` (nome do cache da casca) **na mesma
+   rodada**, e ajustar a lista de precache se entrar/sair arquivo da casca
+   (página, CSS/JS, ícone, manifest).
+3. Se o manifest mudar (ícone, nome, share target), conferir que o arquivo
+   publicado é o novo — o Chrome pode demorar a perceber mudança de
+   manifest num app já instalado; desinstalar e reinstalar no aparelho de
+   teste é o jeito de confirmar.
+4. Publicar e conferir no ar, de preferência no celular de quem mantém o site: abrir o
+   app instalado, forçar atualização (fechar e reabrir), confirmar visual e
+   barra na versão nova e testar um compartilhamento real. Só pedir o teste
+   dele depois dessa conferência.
+
 ## Link de afiliado do Mercado Livre
 
-O Samuel enviou o link de afiliado dele em 2026-12-20. A etiqueta
+O quem mantém o site enviou o link de afiliado dele em 2026-12-20. A etiqueta
 (`samuelmmedeiros20`), o código da ferramenta e a vitrine ficam em
 [`assets/js/config.js`](assets/js/config.js) — o único ponto de configuração.
 Todo link do Mercado Livre no site (loja, página de cupons, destino de
@@ -174,7 +302,7 @@ quem compra.
 
 **Janela de atribuição: 24 horas após o clique.** A compra precisa ser
 concluída em até 24 horas corridas depois que a pessoa entra pelo link de
-afiliado para contar para o Samuel. Na prática: clicou pelo Radar, saiu do
+afiliado para contar para quem mantém o site. Na prática: clicou pelo Radar, saiu do
 app/site e voltou dentro dessas 24 horas, sem clicar em outro link de
 afiliado no caminho — a atribuição se mantém, sem precisar copiar o link de
 novo. Passadas as 24 horas, precisa clicar de novo pelo Radar. Exceção:
@@ -195,20 +323,20 @@ Detalhe e limite da confirmação em `docs/verificacao-cupons.md`.
 ## Instagram: o que dá e o que não dá
 
 O conector do Instagram **não lê a timeline ranqueada nem os anúncios patrocinados
-exibidos pessoalmente** para o Samuel — captura automática em tempo real do anúncio
+exibidos pessoalmente** para quem mantém o site — captura automática em tempo real do anúncio
 que aparece para ele não é possível, e o site diz isso sem rodeio. O que está desenhado
 (detalhe em `docs/pesquisa-instagram.md`):
 
 1. **Monitoramento de anunciantes públicos** — site oficial, perfil público verificado
    e Biblioteca de Anúncios da Meta (pública; no Brasil sem gasto/impressões/alcance).
-2. **Entrada rápida** — Samuel cola o link do anúncio que viu (+ loja/cupom) e o item
+2. **Entrada rápida** — quem mantém o site cola o link do anúncio que viu (+ loja/cupom) e o item
    entra como candidato com procedência; print não vai para o site público.
 3. **Checagem periódica** — semanal nos anunciantes, diária só nos favoritos, marcando
    vencido como `expirado` e avisando só novidade.
 
 Nada dos salvos/dados privados das contas dele
 entra no site público. Para a checagem periódica via conector, é preciso fixar qual
-conta faz a leitura — decisão do Samuel.
+conta faz a leitura — decisão de quem mantém o site.
 
 ## Arquitetura
 
@@ -233,10 +361,11 @@ em projeto nenhum.
 ```
 radar-de-compras/
 ├── index.html · privacidade.html · termos.html
+├── manifest.webmanifest · sw.js            ← PWA instalável + share target (seção própria)
 ├── assets/css/styles.css
-├── assets/js/app.js · config.js · tema.js  ← config.js = ponto único do afiliado
+├── assets/js/app.js · config.js · tema.js · pwa.js  ← config.js = ponto único do afiliado
 ├── robots.txt
-├── assets/img/placeholder.svg · favicon.svg
+├── assets/img/placeholder.svg · favicon.svg · ícones PNG do manifest
 ├── data/meus-sites.json · marketplaces.json · anunciantes-instagram.json
 ├── data/schema.json                    ← JSON Schema do contrato de dados
 ├── scripts/validar.py                  ← validador (só stdlib)
@@ -248,7 +377,7 @@ radar-de-compras/
 
 ## Como atualizar os cupons
 
-Processo reforçado em 2026-12-20 a pedido do Samuel (procurar direto dentro
+Processo reforçado em 2026-12-20 a pedido de quem mantém o site (procurar direto dentro
 dos marketplaces e verificar validade e condição de uso antes de publicar,
 com a condição já visível no card do cupom). Detalhe completo
 em [`docs/verificacao-cupons.md`](docs/verificacao-cupons.md); resumo:
@@ -280,9 +409,9 @@ em [`docs/verificacao-cupons.md`](docs/verificacao-cupons.md); resumo:
 5. Rodar `python3 scripts/validar.py` até ficar verde e sem avisos — validador
    verde é obrigatório para publicar (cupom vencido marcado `expirado`, como o
    `LIVE1212` da Samsung, não gera aviso).
-6. Commit/push com aprovação do Samuel; o Netlify republica sozinho.
+6. Commit/push com aprovação de quem mantém o site; o Netlify republica sozinho.
 
-## Como publicar (com o Samuel)
+## Como publicar (com quem mantém o site)
 
 1. Criar o repositório `radar-de-compras` no GitHub. **Limitação conhecida:** o
    conector do GitHub não cria repositório novo (403 no `pra-assistir`); a rota é o
@@ -303,7 +432,7 @@ A checagem diária das ~10h30 (America/Sao_Paulo, cron
 `cupons-sites-para-compras`) alimenta **painel e site na mesma rodada** — confere as
 fontes, regenera os JSONs com ids estáveis sem duplicar, roda `scripts/validar.py`,
 atualiza os cards do painel "Sites para compras" e faz commit/push do site com
-aprovação do Samuel, avisando só novidade ou mudança relevante. Cupom de
+aprovação de quem mantém o site, avisando só novidade ou mudança relevante. Cupom de
 fora da loja continua "Candidato" não testado nos dois lugares. O **texto
 reforçado** desse cron (procurar direto nas páginas oficiais de cupons primeiro,
 verificar validade/condições antes de publicar, regra
@@ -315,7 +444,7 @@ esta frente.
 
 ## Como este site foi construído (estrutura de agentes)
 
-Regra permanente do Samuel (2026-12-20): sites sempre com estrutura de agentes, skills
+Regra permanente de quem mantém o site (2026-12-20): sites sempre com estrutura de agentes, skills
 e hierarquia. Um coordenador distribuiu frentes especializadas, integrou e fez a
 supervisão de qualidade:
 

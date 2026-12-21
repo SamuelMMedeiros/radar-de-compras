@@ -1,6 +1,6 @@
 # Verificação de cupons — processo reforçado
 
-Documento criado em 2026-12-20 a partir do pedido do Samuel: procurar cupons
+Documento criado em 2026-12-20 a partir do pedido de quem mantém o site: procurar cupons
 diretamente dentro dos marketplaces e verificar a validade antes de publicar
 no Radar de Compras. Sim, fica melhor — com os limites honestos abaixo.
 Reforço do mesmo dia, também a pedido dele: verificar a condição de uso de
@@ -79,7 +79,7 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
 - **Ids estáveis, sem duplicar**: manter a chave da loja e a chave do cupom
   (código, ou título quando não há código); atualizar o existente em vez de
   criar outro igual. O mesmo vale para o painel "Sites para compras".
-- **Push só com aprovação do Samuel**; avisar só novidade ou mudança
+- **Push só com aprovação de quem mantém o site**; avisar só novidade ou mudança
   relevante, sem repetir a mesma oferta.
 
 ## Limites honestos (o que não dá para confirmar)
@@ -94,7 +94,7 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
   segmento pode não existir para outro visitante; se entrar, entra como
   candidato com essa condição escrita, nunca como confirmado geral.
 - **Nunca testar em checkout/carrinho com conta de ninguém** — nem a do
-  Samuel, nem de terceiro. "Confirmado" aqui significa "publicado pela loja
+  quem mantém o site, nem de terceiro. "Confirmado" aqui significa "publicado pela loja
   oficial na data da conferência", não "testado numa compra".
 - **Respeitar bloqueios e ToS**: se a loja bloquear a leitura pública,
   registrar (loja, data, tipo de bloqueio) e seguir para a próxima fonte/loja.
@@ -104,7 +104,7 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
 
 **Regra prática: 24 horas corridas após o clique.** A compra precisa ser
 concluída em até 24 horas depois que a pessoa entra pelo link de afiliado
-para contar para o Samuel. Em linguagem simples: se a pessoa clicar pelo
+para contar para quem mantém o site. Em linguagem simples: se a pessoa clicar pelo
 Radar, sair do app/site e voltar depois **dentro dessas 24 horas**, sem
 clicar em outro link de afiliado no caminho, a atribuição se mantém e ela
 não precisa copiar o link de novo. **Passadas as 24 horas, precisa clicar de
@@ -142,7 +142,7 @@ a URL oficial.
 > processo/documentação. O bloco-base já está no corpo do job
 > `cupons-sites-para-compras` (conferido em 2026-12-20); o reforço da
 > condição de uso obrigatória no texto abaixo **ainda não foi aplicado** —
-> quem aplica no cron é o agente principal, com o Samuel ciente.
+> quem aplica no cron é o agente principal, com quem mantém o site ciente.
 > Bloco pronto para colar:
 
 ```text
@@ -163,11 +163,11 @@ Regra de publicação:
 - Cupom com validade vencida vira "expirado" na mesma rodada, ANTES de qualquer push (mantido como histórico, não some sem registro).
 - Rode python3 scripts/validar.py e só publique com o validador verde e sem avisos.
 - Mantenha ids estáveis (chave da loja e chave do cupom = código ou título): atualize o existente, nunca duplique. Painel e site atualizados na mesma rodada, com o mesmo status nos dois lugares.
-- Push no GitHub só com aprovação do Samuel. Avise só novidade ou mudança relevante, sem repetir a mesma oferta.
+- Push no GitHub só com aprovação de quem mantém o site. Avise só novidade ou mudança relevante, sem repetir a mesma oferta.
 
 Limites (não prometer o que não dá):
 - Página oficial que exige conta ou captcha não dá para confirmar publicamente: registre o bloqueio e o cupom entra como candidato (com a fonte de onde veio) ou fica fora — nunca confirmado por presunção.
 - Cupom personalizado por conta/app/segmento não é confirmável para todo mundo: se entrar, entra como candidato com essa condição escrita.
-- Nunca teste cupom em checkout/carrinho com conta de ninguém (nem a do Samuel). "Confirmado" = publicado pela loja oficial na data da conferência, não testado numa compra.
+- Nunca teste cupom em checkout/carrinho com conta de ninguém (nem a de quem mantém o site). "Confirmado" = publicado pela loja oficial na data da conferência, não testado numa compra.
 - Respeite bloqueios e os Termos de Uso das lojas: sem contornar captcha, sem robô de clique, sem raspar em volume. Bloqueou, registra (loja, data, tipo de bloqueio) e segue para a próxima fonte/loja.
 ```

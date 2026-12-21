@@ -6,16 +6,20 @@
   <title>Radar de Compras — cupons e promoções conferidos</title>
   <meta name="description" content="Radar de Compras: cole o link de um produto e veja os cupons daquela loja, com condição de uso, validade, fonte e data de conferência. Cupom candidato é marcado como não testado.">
   <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Radar de Compras — cupons e promoções conferidos">
   <meta property="og:description" content="Cupons e promoções com fonte nomeada e data de conferência. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/img/placeholder.svg">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220h" type="image/svg+xml">
-  <script src="assets/js/tema.js?v=20261220h"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220h">
-  <script src="assets/js/config.js?v=20261220h" defer></script>
-  <script src="assets/js/app.js?v=20261220h" defer></script>
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220j" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+  <script src="assets/js/tema.js?v=20261220j"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220j">
+  <script src="assets/js/config.js?v=20261220j" defer></script>
+  <script src="assets/js/app.js?v=20261220j" defer></script>
+  <script src="assets/js/pwa.js?v=20261220j" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -71,7 +75,6 @@
     <section class="hero" aria-labelledby="titulo-pagina">
       <div class="hero-text">
         <h1 id="titulo-pagina">Achou um produto? Cole o link e veja os cupons da loja</h1>
-        <p class="hero-lead">O Radar de Compras reúne, num lugar só, os cupons e promoções dos seus sites, dos principais marketplaces do Brasil e de anunciantes de eletrônicos e roupas do Instagram — para você pagar menos sem caçar cupom em dez abas, e sem cair em código vencido disfarçado de oferta.</p>
 
         <form class="link-bar" id="form-link" aria-describedby="link-ajuda">
           <label class="link-bar-label" for="link-produto">Cole o link do produto</label>
@@ -80,7 +83,7 @@
             <button type="button" class="btn" id="colar-link">Colar</button>
             <button type="submit" class="btn btn-primary" id="achar-cupons">Achar cupons</button>
           </div>
-          <p class="link-bar-hint" id="link-ajuda">A gente tenta ler a página para identificar a loja, o produto e o preço, salva o produto neste aparelho e já mostra os cupons daquela loja que estão no Radar. Se a loja bloquear a leitura, o nome pode vir deduzido do próprio link, sem preço confirmado — o card avisa.</p>
+          <p class="link-bar-hint" id="link-ajuda">A gente identifica a loja pelo link e já mostra os cupons dela.</p>
           <p class="form-feedback link-feedback" id="feedback-link" role="status" aria-live="polite"></p>
           <div class="reserva-manual" id="reserva-manual" hidden>
             <p class="reserva-manual-texto">Não consegui ler essa página, mas dá para salvar só o link aqui neste aparelho e abrir o produto depois:</p>
@@ -94,28 +97,15 @@
             </div>
           </div>
         </form>
-
-        <ul class="hero-features">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="m9 15 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="9.2" cy="9.2" r="0.6" fill="currentColor"></circle><circle cx="14.8" cy="14.8" r="0.6" fill="currentColor"></circle></svg>
-            <span><strong>Cupom com selo honesto:</strong> confirmado, candidato não testado ou expirado — com condição de uso e validade já no card.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-            <span><strong>Cole o link, ache o cupom:</strong> o produto fica salvo aqui e os cupons da loja aparecem junto dele.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            <span><strong>Página de cupons de cada loja:</strong> botão direto para a página oficial, quando a loja tem uma.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
-            <span><strong>Favoritos e produtos neste aparelho:</strong> ficam salvos no seu navegador, sem conta e sem cadastro.</span>
-          </li>
-        </ul>
         <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
+        <div class="install-row" id="install-row" hidden>
+          <button type="button" class="btn btn-install" id="install-app">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            Instalar o Radar neste aparelho
+          </button>
+          <button type="button" class="btn btn-ghost btn-install-dismiss" id="install-dismiss">Agora não</button>
+        </div>
       </div>
-      <img class="hero-img" src="assets/img/placeholder.svg?v=20261220h" alt="Ilustração de um radar localizando uma sacola de compras" width="320" height="200">
     </section>
 
     <section id="seus-produtos" class="produtos-section" aria-labelledby="titulo-produtos" hidden>
@@ -256,7 +246,7 @@
   <footer class="footer">
     <div class="footer-inner">
       <p><strong>Radar de Compras.</strong> Cupons candidatos são achados de fora da loja e <strong>não foram testados</strong> — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
-      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para o Samuel, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
+      <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
