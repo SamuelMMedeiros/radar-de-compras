@@ -1183,7 +1183,10 @@
       url: url,
       titulo: texto(bruto.titulo).slice(0, 140),
       descricao: texto(bruto.descricao).slice(0, 220),
-      fonte: "busca",
+      /* "dominio-provavel": a função derivou o domínio do nome e confirmou
+         que a página inicial casa com ele. Continua sugestão a confirmar —
+         nunca selo de oficial/verificado. Qualquer outro valor vira busca. */
+      fonte: bruto.fonte === "dominio-provavel" ? "dominio-provavel" : "busca",
       diretorioId: null,
       pontos: 0,
       cuponsValidos: 0
@@ -1206,7 +1209,9 @@
         (candidato.cuponsValidos > 0
           ? '<span class="tag">' + candidato.cuponsValidos + " cupom(ns) aqui</span>"
           : '<span class="tag">Sem cupom confiável na última conferência</span>')
-      : '<span class="tag tag-local">Sugestão da busca</span>';
+      : candidato.fonte === "dominio-provavel"
+        ? '<span class="tag tag-local">Domínio provável</span>'
+        : '<span class="tag tag-local">Sugestão da busca</span>';
     var acao;
     if (salvo === "mercado-livre") {
       acao = '<button type="button" class="btn btn-primary" data-ir-mercado-livre="1">Ver no card do Mercado Livre</button>';
@@ -1238,7 +1243,7 @@
     var html = '<h2 class="resultados-titulo">É alguma destas?</h2>';
     if (estadoBusca.candidatos.length) {
       html += '<p class="resultados-nota">Confira o endereço (domínio) de cada uma antes de salvar. ' +
-        "Candidato de busca é só uma sugestão — o Radar não garante que é a loja oficial.</p>" +
+        "Candidato externo é só uma sugestão — o Radar não garante que é a loja oficial.</p>" +
         estadoBusca.candidatos.map(candidatoHTML).join("");
     }
     if (estadoBusca.fase === "buscando") {

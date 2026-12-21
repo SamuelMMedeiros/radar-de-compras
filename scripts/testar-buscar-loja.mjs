@@ -8,10 +8,14 @@
  *                                                            real não achar a Growth)
  *
  * Os testes determinísticos rodam sem rede: parsers/filtros com HTML
- * simulado e handler com fetch substituído (fontes simuladas). O último
- * bloco é a tentativa REAL separada e rotulada: se a fonte bloquear este
- * ambiente (403/429/captcha/sem rede), o resultado é INCONCLUSIVO — nunca
- * sucesso fingido nem falha do código.
+ * simulado e handler com fetch + lookup de DNS substituídos (buscadores e
+ * páginas iniciais simulados). A injeção de DNS é necessária porque o
+ * sandbox de desenvolvimento resolve qualquer nome para IP falso da faixa
+ * 198.18.0.0/15, que a guarda SSRF recusa (corretamente) — sem mock, a
+ * camada de domínios prováveis não pode ser provada localmente.
+ * O último bloco é a tentativa REAL separada e rotulada: se a fonte
+ * bloquear este ambiente (403/429/captcha/sem rede/DNS falso), o resultado
+ * é INCONCLUSIVO — nunca sucesso fingido nem falha do código.
  */
 import { createRequire } from 'node:module';
 
@@ -20,7 +24,8 @@ const buscarLoja = require('../netlify/functions/buscar-loja.js');
 const {
   handler, sanitizarTermo, candidatoDeDominioDigitado, dominioRegistravel,
   montarCandidatos, parseBrave, parseBing, parseDuckDuckGo, resolverRedirect,
-  consulta, limparCache,
+  consulta, limparCache, gerarDominiosProvaveis, avaliarPaginaInicial,
+  ipEhPublico, definirLookupParaTeste,
 } = buscarLoja;
 
 let passaram = 0;
@@ -82,12 +87,53 @@ const HTML_BING_GROWTH = `<html><body><ol>
 <li class="b_algo"><h2><a href="${hrefBing('https://www.instagram.com/growthsupplements/')}">Growth Supplements - Instagram</a></h2><p>Perfil.</p></li>
 </ol></body></html>`;
 
+// SERP-isca do Bing (diagnóstico 2026-12-20): resultados parseáveis sem
+// nenhuma relação com o termo.
+const HTML_BING_ISCA = `<html><body><ol>
+<li class="b_algo"><h2><a href="${hrefBing('https://www.exemplo-noticias.com.br/futebol')}">Futebol ao vivo: resultados da rodada</a></h2><p>Placar e tabela do campeonato.</p></li>
+<li class="b_algo"><h2><a href="${hrefBing('https://www.exemplo-clima.com.br/hoje')}">Previsão do tempo para hoje</a></h2><p>Temperatura e chuva na sua cidade.</p></li>
+</ol></body></html>`;
+
 const HTML_DDG_GROWTH = `<html><body><table>
 <tr><td><a rel="nofollow" href="//duckduckgo.com/l/?uddg=${encodeURIComponent('https://www.gsuplementos.com.br/')}&amp;rut=abc" class='result-link'>Growth Supplements | Loja Oficial</a></td></tr>
 <tr><td class='result-snippet'>Suplementos direto do fabricante.</td></tr>
 <tr><td><a rel="nofollow" href="//duckduckgo.com/l/?uddg=${encodeURIComponent('https://pt.wikipedia.org/wiki/Growth_Suplementos')}&amp;rut=def" class='result-link'>Growth Suplementos – Wikipédia</a></td></tr>
 <tr><td class='result-snippet'>Enciclopédia.</td></tr>
 </table></body></html>`;
+
+// Páginas iniciais simuladas (título/og no padrão real das lojas).
+function paginaInicial(titulo, nomeSite, descricao, corpo = '') {
+  return `<html><head><title>${titulo}</title>` +
+    (nomeSite ? `<meta property="og:site_name" content="${nomeSite}">` : '') +
+    (descricao ? `<meta name="description" content="${descricao}">` : '') +
+    `</head><body>${corpo}</body></html>`;
+}
+const HOME_GSUPLEMENTOS = paginaInicial(
+  'Suplementos: comprar suplementos alimentares é na Growth!',
+  'G Suplementos',
+  'Compre suplementos direto do fabricante na Growth.',
+  '<h1>Growth Supplements</h1><p>Whey, creatina e vitaminas.</p>',
+);
+const HOME_KABUM = paginaInicial(
+  'KaBuM! | Maior E-commerce de Tecnologia e Games da América Latina',
+  'KaBuM!',
+  'Hardware, games e tecnologia.',
+  '<p>Ofertas de hardware</p>',
+);
+// Loja real fora do diretório (conferida em 2026-12-20): Soldiers Nutrition,
+// soldiersnutrition.com.br — concat direto dos dois tokens.
+const HOME_SOLDIERS = paginaInicial(
+  'Soldiers Nutrition | Suplementos direto da fábrica',
+  'Soldiers Nutrition',
+  'Whey, creatina e pré-treino direto da fábrica.',
+  '<p>Suplementos Soldiers</p>',
+);
+const HOME_PARKED = paginaInicial(
+  'growthsuplementos.com.br está à venda',
+  null,
+  null,
+  '<p>Este domínio está à venda. Faça uma oferta.</p>',
+);
 
 // ---------------------------------------------------------------------------
 console.log('\n[0] Termo, domínio e consulta (sem rede)');
@@ -198,24 +244,119 @@ console.log('\n[2] Filtros e ranking (sem rede)');
 }
 
 // ---------------------------------------------------------------------------
-console.log('\n[3] Handler com fontes simuladas (fetch substituído, sem rede)');
+console.log('\n[2b] Domínios prováveis derivados do nome (sem rede)');
+// ---------------------------------------------------------------------------
+{
+  const growth = gerarDominiosProvaveis('growth suplementos');
+  ok(growth.includes('gsuplementos.com.br'),
+    'growth suplementos alcança gsuplementos.com.br (inicial do 1º token + 2º)', growth.join(', '));
+  ok(growth[0] === 'growthsuplementos.com.br' && growth.length <= 12,
+    'concat .com.br primeiro, teto de 12 domínios', growth.join(', '));
+  ok(gerarDominiosProvaveis('kabum')[0] === 'kabum.com.br',
+    'kabum -> kabum.com.br direto');
+  ok(gerarDominiosProvaveis('alpha co').includes('usealphaco.com.br'),
+    'alpha co alcança usealphaco.com.br (padrão use<nome>)',
+    gerarDominiosProvaveis('alpha co').join(', '));
+  const black = gerarDominiosProvaveis('black dragon esporte');
+  ok(black.includes('blackdragonesporte.com.br') && black.includes('blackdragon.com.br'),
+    'black dragon esporte: concat e dois primeiros tokens', black.join(', '));
+  ok(gerarDominiosProvaveis('soldiers nutrition')[0] === 'soldiersnutrition.com.br',
+    'soldiers nutrition -> soldiersnutrition.com.br');
+  ok(gerarDominiosProvaveis('insider').includes('insiderstore.com.br') &&
+    gerarDominiosProvaveis('terabyte').includes('terabyteshop.com.br'),
+    'padrões <nome>store e <nome>shop presentes');
+  ok(gerarDominiosProvaveis('farmácia são joão')[0] === 'farmaciasaojoao.com.br',
+    'acento removido na derivação');
+  ok(!gerarDominiosProvaveis('growth suplementos').some((d) => d.includes('instagram')),
+    'nenhum domínio de rede social/agregador é gerado');
+  const todos = gerarDominiosProvaveis('growth suplementos');
+  ok(new Set(todos).size === todos.length, 'sem domínio repetido');
+}
+
+// ---------------------------------------------------------------------------
+console.log('\n[2c] Casamento página inicial x termo + guarda SSRF (sem rede)');
+// ---------------------------------------------------------------------------
+{
+  const g = avaliarPaginaInicial('growth suplementos', 'gsuplementos.com.br', HOME_GSUPLEMENTOS);
+  ok(g.casa && g.pontos >= 10, 'gsuplementos casa forte com growth suplementos', JSON.stringify(g));
+  ok(avaliarPaginaInicial('kabum', 'kabum.com.br', HOME_KABUM).casa,
+    'kabum.com.br casa com kabum');
+  ok(avaliarPaginaInicial('soldiers nutrition', 'soldiersnutrition.com.br', HOME_SOLDIERS).casa,
+    'soldiersnutrition.com.br casa com soldiers nutrition');
+  ok(!avaliarPaginaInicial('growth suplementos', 'growthsuplementos.com.br', HOME_PARKED).casa,
+    'domínio parked/à venda é descartado');
+  ok(!avaliarPaginaInicial('growth suplementos', 'growthsuplementos.com.br',
+    paginaInicial('growthsuplementos.com.br', null, null, '<p>Bem-vindo</p>')).casa,
+    'título que é só o domínio (placeholder) é descartado');
+  ok(!avaliarPaginaInicial('growth suplementos', 'suplementos.com.br',
+    paginaInicial('Suplementos naturais e vitaminas', 'Suplementos', null, '<p>Vitaminas</p>')).casa,
+    'página sem a marca (só o segmento) não casa');
+  ok(!avaliarPaginaInicial('kabum', 'kabum.com.br',
+    paginaInicial('Just a moment...', null, null, '<p>Checking your browser</p>')).casa,
+    'parede anti-robô (Cloudflare) é descartada');
+  ok(!avaliarPaginaInicial('loja inexistente xyzqw', 'inexistentexyzqw.com.br',
+    paginaInicial('Página inicial', 'Empresa X', null, '<p>Conteúdo qualquer</p>')).casa,
+    'nome inexistente: página genérica não vira candidato inventado');
+  const fraco = avaliarPaginaInicial('growth suplementos', 'growth.com.br',
+    paginaInicial('Growth Marketing Digital', 'Growth', null, '<p>Agência</p>'));
+  ok(fraco.casa && fraco.pontos < g.pontos,
+    'homônima parcial casa fraco (sugestão abaixo da forte, pessoa confirma)',
+    JSON.stringify(fraco));
+
+  for (const privado of ['127.0.0.1', '10.0.0.5', '172.16.1.1', '192.168.0.1',
+    '169.254.169.254', '198.18.0.1', '100.64.0.1', '0.0.0.0', '::1', 'fe80::1',
+    'fd00::1', '::ffff:127.0.0.1']) {
+    ok(!ipEhPublico(privado), `SSRF: IP não público recusado: ${privado}`);
+  }
+  for (const publico of ['8.8.8.8', '93.184.216.34', '2606:4700:4700::1111']) {
+    ok(ipEhPublico(publico), `SSRF: IP público aceito: ${publico}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+console.log('\n[3] Handler com fontes simuladas (fetch + DNS substituídos, sem rede)');
 // ---------------------------------------------------------------------------
 const fetchReal = globalThis.fetch;
-function simularFontes(mapa) {
+const HOSTS_BUSCADORES = ['search.brave.com', 'www.bing.com', 'lite.duckduckgo.com'];
+/**
+ * mapa: host de buscador -> resposta simulada.
+ * opcoes.dominios: host de loja -> resposta (ou função host->resposta|null);
+ * domínio sem resposta simulada = conexão recusada (loja não responde).
+ */
+function simularFontes(mapa, opcoes = {}) {
   const chamadas = [];
-  globalThis.fetch = async (url, opcoes = {}) => {
+  globalThis.fetch = async (url, opcoesFetch = {}) => {
     const host = new URL(url).hostname;
-    chamadas.push({ host, url: String(url), headers: opcoes.headers || {} });
-    const resposta = mapa[host];
+    chamadas.push({ host, url: String(url), headers: opcoesFetch.headers || {} });
+    let resposta = mapa[host];
+    if (Array.isArray(resposta)) resposta = resposta.shift(); // fila (retry)
+    if (!resposta && !HOSTS_BUSCADORES.includes(host)) {
+      resposta = typeof opcoes.dominios === 'function'
+        ? opcoes.dominios(host)
+        : (opcoes.dominios || {})[host];
+      if (!resposta) {
+        const erro = new Error('conexão recusada (simulado)');
+        erro.cause = { code: 'ECONNREFUSED' };
+        throw erro;
+      }
+    }
     if (!resposta) throw new Error(`host inesperado no teste: ${host}`);
     if (resposta.erro) throw new Error('rede simulada fora do ar');
     return new Response(resposta.corpo ?? '', {
       status: resposta.status ?? 200,
-      headers: { 'content-type': resposta.tipo ?? 'text/html; charset=utf-8' },
+      headers: {
+        'content-type': resposta.tipo ?? 'text/html; charset=utf-8',
+        ...(resposta.headers || {}),
+      },
     });
   };
   return chamadas;
 }
+const chamadasBuscadores = (chamadas) =>
+  chamadas.filter((c) => HOSTS_BUSCADORES.includes(c.host));
+// DNS simulado público (o sandbox resolve p/ 198.18.0.0/15 e a guarda
+// recusa; aqui provamos a camada, e o bloco real documenta o ambiente).
+definirLookupParaTeste(async () => [{ address: '93.184.216.34', family: 4 }]);
 
 try {
   // 3a. Brave responde: growth suplementos no contrato completo.
@@ -232,18 +373,22 @@ try {
     'só a loja própria vira candidato (marketplace e social fora)', JSON.stringify(r.corpo.candidatos));
   ok(Array.isArray(r.corpo.avisos) && /confira o domínio/i.test(r.corpo.avisos.join(' ')),
     'aviso deixa claro que é sugestão a confirmar, não "oficial"');
-  ok(chamadas.length === 1 && chamadas[0].host === 'search.brave.com' &&
-    /RadarDeCompras/.test(chamadas[0].headers['User-Agent'] || '') &&
-    !('Cookie' in chamadas[0].headers) && !('Authorization' in chamadas[0].headers),
-    'só host fixo da fonte, UA identificado, sem cookie/credencial');
-  ok(decodeURIComponent(chamadas[0].url.replace(/\+/g, ' ')).includes('"growth suplementos" loja oficial'),
-    'consulta enviada orientada a loja oficial', chamadas[0].url);
+  const chamadasBusca = chamadasBuscadores(chamadas);
+  ok(chamadasBusca.length === 1 && chamadasBusca[0].host === 'search.brave.com' &&
+    /RadarDeCompras/.test(chamadasBusca[0].headers['User-Agent'] || '') &&
+    !('Cookie' in chamadasBusca[0].headers) && !('Authorization' in chamadasBusca[0].headers),
+    'buscador: só host fixo da fonte, UA identificado, sem cookie/credencial');
+  ok(decodeURIComponent(chamadasBusca[0].url.replace(/\+/g, ' ')).includes('"growth suplementos" loja oficial'),
+    'consulta enviada orientada a loja oficial', chamadasBusca[0].url);
+  ok(chamadas.some((c) => c.host === 'gsuplementos.com.br'),
+    'camada de domínios rodou em paralelo (tentou gsuplementos.com.br)');
 
-  // 3b. Cache: segunda chamada igual não bate na fonte de novo.
+  // 3b. Cache: segunda chamada igual não bate na rede de novo.
+  const totalChamadas = chamadas.length;
   r = await chamar({ termo: 'Growth Suplementos' });
   ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'gsuplementos.com.br' &&
-    chamadas.length === 1,
-    'cache por termo normalizado evita nova chamada à fonte');
+    chamadas.length === totalChamadas,
+    'cache por termo normalizado evita nova chamada à rede');
 
   // 3c. Brave 429 -> Bing responde.
   limparCache();
@@ -253,7 +398,7 @@ try {
   });
   r = await chamar({ termo: 'growth suplementos' });
   ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'gsuplementos.com.br' &&
-    chamadas.map((c) => c.host).join(',') === 'search.brave.com,www.bing.com',
+    chamadasBuscadores(chamadas).map((c) => c.host).join(',') === 'search.brave.com,www.bing.com',
     'fonte bloqueada (429) cai para a próxima', JSON.stringify(r.corpo));
 
   // 3d. Brave+Bing fora -> DuckDuckGo Lite (uddg) responde.
@@ -268,7 +413,8 @@ try {
     r.corpo.candidatos[0].dominio === 'gsuplementos.com.br',
     'reserva DuckDuckGo Lite funciona (wikipédia filtrada)', JSON.stringify(r.corpo.candidatos));
 
-  // 3e. Todas bloqueadas (incl. 202 anti-robô) -> busca-indisponivel honesto.
+  // 3e. Todas bloqueadas (incl. 202 anti-robô) e nenhum domínio provável
+  // responde -> busca-indisponivel honesto.
   limparCache();
   simularFontes({
     'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
@@ -279,8 +425,229 @@ try {
   ok(r.status === 502 && r.corpo.ok === false &&
     r.corpo.erro.codigo === 'busca-indisponivel' &&
     /cole o link/i.test(r.corpo.erro.mensagem),
-    'todas as fontes bloqueadas: 502 busca-indisponivel c/ reserva de colar o link',
+    'buscadores bloqueados + domínios sem resposta: 502 busca-indisponivel c/ reserva',
     JSON.stringify(r.corpo));
+
+  // 3e2. O CASO DE PRODUÇÃO: buscadores bloqueiam o IP da hospedagem, mas a
+  // camada de domínios prováveis entrega a loja (growth -> gsuplementos).
+  limparCache();
+  simularFontes(
+    {
+      'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+      'www.bing.com': { status: 403, corpo: 'Forbidden' },
+      'lite.duckduckgo.com': { status: 202, corpo: '<html><form id="challenge-form"></form></html>' },
+    },
+    { dominios: { 'gsuplementos.com.br': { corpo: HOME_GSUPLEMENTOS } } },
+  );
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.status === 200 && r.corpo.ok && r.corpo.candidatos.length === 1 &&
+    r.corpo.candidatos[0].dominio === 'gsuplementos.com.br' &&
+    r.corpo.candidatos[0].fonte === 'dominio-provavel' &&
+    r.corpo.candidatos[0].url === 'https://gsuplementos.com.br/',
+    'buscadores bloqueados: domínio provável verificado na página inicial entrega a Growth',
+    JSON.stringify(r.corpo));
+
+  // 3e3. Kabum e loja pequena real fora do diretório, só pela camada de domínios.
+  limparCache();
+  simularFontes(
+    {
+      'search.brave.com': { erro: true },
+      'www.bing.com': { erro: true },
+      'lite.duckduckgo.com': { erro: true },
+    },
+    {
+      dominios: {
+        'kabum.com.br': { corpo: HOME_KABUM },
+        'soldiersnutrition.com.br': { corpo: HOME_SOLDIERS },
+      },
+    },
+  );
+  r = await chamar({ termo: 'kabum' });
+  ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'kabum.com.br' &&
+    r.corpo.candidatos[0]?.fonte === 'dominio-provavel',
+    'kabum só pela camada de domínios', JSON.stringify(r.corpo.candidatos));
+  limparCache();
+  r = await chamar({ termo: 'soldiers nutrition' });
+  ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'soldiersnutrition.com.br' &&
+    r.corpo.candidatos[0]?.fonte === 'dominio-provavel',
+    'soldiers nutrition (fora do diretório) só pela camada de domínios',
+    JSON.stringify(r.corpo.candidatos));
+
+  // 3e4. Mescla: buscador e domínio provável acham a mesma loja -> um
+  // candidato só, no topo, sem duplicar.
+  limparCache();
+  simularFontes(
+    { 'search.brave.com': { corpo: HTML_BRAVE_GROWTH } },
+    { dominios: { 'gsuplementos.com.br': { corpo: HOME_GSUPLEMENTOS } } },
+  );
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.corpo.ok && r.corpo.candidatos.length === 1 &&
+    r.corpo.candidatos[0].dominio === 'gsuplementos.com.br' &&
+    Boolean(r.corpo.candidatos[0].descricao),
+    'mescla deduplica por domínio e preserva descrição', JSON.stringify(r.corpo.candidatos));
+
+  // 3e5. Parked não vira candidato nem com buscador bloqueado.
+  limparCache();
+  simularFontes(
+    {
+      'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+      'www.bing.com': { status: 403, corpo: 'Forbidden' },
+      'lite.duckduckgo.com': { status: 202, corpo: '<html></html>' },
+    },
+    { dominios: { 'growthsuplementos.com.br': { corpo: HOME_PARKED } } },
+  );
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.status === 502 && r.corpo.erro.codigo === 'busca-indisponivel',
+    'domínio parked descartado: sem candidato inventado', JSON.stringify(r.corpo));
+
+  // 3e6. SSRF: DNS apontando para IP privado -> guarda recusa antes do fetch.
+  limparCache();
+  definirLookupParaTeste(async () => [{ address: '198.18.0.5', family: 4 }]);
+  chamadas = simularFontes(
+    { 'search.brave.com': { corpo: HTML_BRAVE_GROWTH } },
+    { dominios: { 'gsuplementos.com.br': { corpo: HOME_GSUPLEMENTOS } } },
+  );
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'gsuplementos.com.br' &&
+    !chamadas.some((c) => c.host === 'gsuplementos.com.br'),
+    'DNS privado (198.18.0.0/15): domínio provável nem é buscado; buscador segue',
+    chamadas.map((c) => c.host).join(','));
+  definirLookupParaTeste(async () => [{ address: '93.184.216.34', family: 4 }]);
+
+  // 3e7. SSRF: redirect da página inicial para IP privado é recusado.
+  limparCache();
+  chamadas = simularFontes(
+    {
+      'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+      'www.bing.com': { status: 403, corpo: 'Forbidden' },
+      'lite.duckduckgo.com': { status: 202, corpo: '<html></html>' },
+    },
+    {
+      dominios: {
+        'gsuplementos.com.br': {
+          status: 302,
+          headers: { location: 'https://127.0.0.1/admin' },
+        },
+      },
+    },
+  );
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.status === 502 && !chamadas.some((c) => c.host === '127.0.0.1'),
+    'redirect para 127.0.0.1 recusado antes de buscar', chamadas.map((c) => c.host).join(','));
+
+  // 3e8. Diagnóstico estruturado no log, sem o termo digitado.
+  limparCache();
+  simularFontes(
+    { 'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+      'www.bing.com': { corpo: HTML_BING_GROWTH } },
+    { dominios: { 'gsuplementos.com.br': { corpo: HOME_GSUPLEMENTOS } } },
+  );
+  const linhasLog = [];
+  const logOriginal = console.log;
+  console.log = (...args) => linhasLog.push(args.join(' '));
+  try {
+    r = await chamar({ termo: 'growth suplementos' });
+  } finally {
+    console.log = logOriginal;
+  }
+  const diagnosticos = linhasLog
+    .filter((l) => l.startsWith('{'))
+    .map((l) => JSON.parse(l))
+    .filter((d) => d.evento === 'buscar-loja');
+  ok(diagnosticos.some((d) => d.fonte === 'brave' && d.status === 'bloqueada' && d.motivo === 'http-429'),
+    'log: brave bloqueada http-429 com resultados/candidatos', JSON.stringify(diagnosticos));
+  ok(diagnosticos.some((d) => d.fonte === 'bing' && d.status === 'respondeu' && d.resultadosCrus >= 1),
+    'log: bing respondeu com nº de resultados crus');
+  ok(diagnosticos.some((d) => d.fonte === 'dominio-provavel' && d.dominio === 'gsuplementos.com.br' && d.status === 'candidato'),
+    'log: domínio provável candidato registrado');
+  ok(diagnosticos.some((d) => d.fonte === 'resumo' && d.candidatosFinais >= 1),
+    'log: resumo da busca registrado');
+  ok(diagnosticos.every((d) => !('termo' in d)),
+    'log: termo digitado não é registrado');
+
+  // 3e9. Bing SERP-isca: resultados sem token do termo = bloqueada
+  // (serp-isca), não "respondeu vazio"; retry sem aspas também isca e as
+  // outras fontes bloqueadas -> busca-indisponivel (não "não encontrei").
+  limparCache();
+  chamadas = simularFontes({
+    'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+    'www.bing.com': [{ corpo: HTML_BING_ISCA }, { corpo: HTML_BING_ISCA }],
+    'lite.duckduckgo.com': { status: 202, corpo: '<html></html>' },
+  });
+  const linhasIsca = [];
+  console.log = (...args) => linhasIsca.push(args.join(' '));
+  try {
+    r = await chamar({ termo: 'growth suplementos' });
+  } finally {
+    console.log = logOriginal;
+  }
+  ok(r.status === 502 && r.corpo.erro.codigo === 'busca-indisponivel',
+    'Bing isca + demais bloqueadas: indisponível, não "não encontrei"', JSON.stringify(r.corpo));
+  const chamadasBing = chamadas.filter((c) => c.host === 'www.bing.com');
+  ok(chamadasBing.length === 2 &&
+    decodeURIComponent(chamadasBing[0].url.replace(/\+/g, ' ')).includes('mkt=pt-BR') &&
+    decodeURIComponent(chamadasBing[0].url.replace(/\+/g, ' ')).includes('"growth suplementos"') &&
+    !decodeURIComponent(chamadasBing[1].url.replace(/\+/g, ' ')).includes('"growth suplementos"') &&
+    decodeURIComponent(chamadasBing[1].url.replace(/\+/g, ' ')).includes('growth suplementos loja oficial'),
+    'Bing: mkt=pt-BR e retry único sem aspas', chamadasBing.map((c) => c.url).join(' | '));
+  ok(linhasIsca.some((l) => l.includes('"fonte":"bing"') && l.includes('"motivo":"serp-isca"')),
+    'log: serp-isca registrada como bloqueada');
+
+  // 3e10. Bing isca na 1ª, retry sem aspas acha a loja.
+  limparCache();
+  simularFontes({
+    'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+    'www.bing.com': [{ corpo: HTML_BING_ISCA }, { corpo: HTML_BING_GROWTH }],
+  });
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'gsuplementos.com.br',
+    'retry sem aspas do Bing recupera a busca', JSON.stringify(r.corpo.candidatos));
+
+  // 3e11. Bing responde vazio legítimo (0 resultados): conta como respondeu
+  // -> ok:true [] (sem retry, sem gastar orçamento).
+  limparCache();
+  chamadas = simularFontes({
+    'search.brave.com': { status: 429, corpo: 'Too Many Requests' },
+    'www.bing.com': { corpo: '<html><body>nenhum resultado</body></html>' },
+    'lite.duckduckgo.com': { status: 202, corpo: '<html></html>' },
+  });
+  r = await chamar({ termo: 'growth suplementos' });
+  ok(r.status === 200 && r.corpo.ok && r.corpo.candidatos.length === 0 &&
+    chamadas.filter((c) => c.host === 'www.bing.com').length === 1,
+    'vazio legítimo do Bing: ok:true [] e sem retry', JSON.stringify(r.corpo));
+
+  // 3e12. Buscador pendurado + domínio provável forte: responde com o
+  // domínio após a graça curta, sem esperar o sub-orçamento da busca (7 s).
+  limparCache();
+  globalThis.fetch = async (url, opcoesFetch = {}) => {
+    const host = new URL(url).hostname;
+    if (host === 'gsuplementos.com.br') {
+      return new Response(HOME_GSUPLEMENTOS, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' },
+      });
+    }
+    if (HOSTS_BUSCADORES.includes(host)) {
+      // Pendura até o abort do timeout da fonte.
+      return new Promise((_, rejeitar) => {
+        opcoesFetch.signal?.addEventListener('abort', () => {
+          const erro = new Error('abortado');
+          erro.name = 'AbortError';
+          rejeitar(erro);
+        });
+      });
+    }
+    const erro = new Error('conexão recusada (simulado)');
+    erro.cause = { code: 'ECONNREFUSED' };
+    throw erro;
+  };
+  const inicioPendurado = Date.now();
+  r = await chamar({ termo: 'growth suplementos' });
+  const duracaoPendurado = Date.now() - inicioPendurado;
+  ok(r.corpo.ok && r.corpo.candidatos[0]?.dominio === 'gsuplementos.com.br' &&
+    r.corpo.candidatos[0]?.fonte === 'dominio-provavel' && duracaoPendurado < 4000,
+    `buscador pendurado não segura domínio forte (${duracaoPendurado} ms)`,
+    JSON.stringify(r.corpo.candidatos));
 
   // 3f. Fontes respondem mas nada é loja provável -> ok:true, [] + aviso.
   limparCache();
@@ -319,8 +686,51 @@ try {
   ok(r.corpo.ok && r.corpo.candidatos[0].dominio === 'gsuplementos.com.br' &&
     chamadas.length === 0,
     'domínio digitado responde sem buscar', JSON.stringify(r.corpo));
+
+  // 3i. Termo só genérico não vira candidato inventado nem gasta rede.
+  for (const termo of ['loja', 'brasil', 'shop', 'loja oficial']) {
+    r = await chamar({ termo });
+    ok(r.status === 400 && r.corpo.erro.codigo === 'termo-invalido' &&
+      /genérico demais/.test(r.corpo.erro.mensagem),
+      `termo só genérico recusado com orientação: ${termo}`, JSON.stringify(r.corpo));
+  }
+  ok(chamadas.length === 0, 'termo genérico não toca na rede');
+  ok(gerarDominiosProvaveis('loja').length === 0 &&
+    !avaliarPaginaInicial('loja', 'loja.com.br',
+      paginaInicial('Loja de Variedades', 'Loja', null, '<p>Produtos</p>')).casa,
+    'genérico: nenhum domínio derivado e página genérica não casa');
+
+  // 3j. URL/e-mail digitado com credencial: candidato é o domínio limpo,
+  // sem buscar e sem ecoar a credencial na resposta.
+  r = await chamar({ termo: 'https://usuario:senha@gsuplementos.com.br/ofertas' });
+  ok(r.corpo.ok && r.corpo.candidatos[0].dominio === 'gsuplementos.com.br' &&
+    r.corpo.termo === 'gsuplementos.com.br' &&
+    !JSON.stringify(r.corpo).includes('senha') && chamadas.length === 0,
+    'credencial embutida é descartada (sem busca, sem eco)', JSON.stringify(r.corpo));
+  r = await chamar({ termo: 'contato@gsuplementos.com.br' });
+  ok(r.corpo.ok && r.corpo.candidatos[0].dominio === 'gsuplementos.com.br',
+    'e-mail digitado vira candidato do domínio', JSON.stringify(r.corpo));
+
+  // 3k. "Em breve" no título de loja real não é placeholder; página que é
+  // só o aviso, sim.
+  ok(avaliarPaginaInicial('kabum', 'kabum.com.br',
+    paginaInicial('KaBuM! - Em breve: nova linha gamer', 'KaBuM!',
+      'Hardware e games', '<p>Ofertas de hardware e games.</p>')).casa,
+    '"em breve" em anúncio de loja real não descarta a página');
+  ok(!avaliarPaginaInicial('kabum', 'kabum.com.br',
+    paginaInicial('KaBuM! | Em breve', null, null, '<p>Aguarde.</p>')).casa,
+    'página que é só "em breve" continua descartada');
+
+  // 3l. Token curto só casa como prefixo do domínio.
+  const curto = montarCandidatos([
+    { url: 'https://www.zabumba.com.br/', titulo: 'Instrumentos musicais', descricao: null, nomeSite: null, posicao: 0 },
+    { url: 'https://www.abcasa.com.br/', titulo: 'Casa e construção', descricao: null, nomeSite: null, posicao: 1 },
+  ], 'ab');
+  ok(curto.length === 1 && curto[0].dominio === 'abcasa.com.br',
+    'token "ab": prefixo casa, meio do domínio não', JSON.stringify(curto));
 } finally {
   globalThis.fetch = fetchReal;
+  definirLookupParaTeste(null); // volta ao DNS real para o bloco seguinte
 }
 
 // ---------------------------------------------------------------------------
@@ -329,6 +739,11 @@ console.log('\n[4] Tentativa REAL (rede) — separada; bloqueio = inconclusivo')
 if (process.env.SEM_REDE === '1') {
   inconclusivo('teste real pulado', 'SEM_REDE=1');
 } else {
+  // Nota: neste sandbox o DNS resolve para 198.18.0.0/15 (IP falso), então a
+  // camada de domínios é recusada pela guarda SSRF (motivo dns-privado nos
+  // logs de diagnóstico acima) e só o buscador pode responder. Em produção
+  // (DNS real) as duas camadas rodam. Por isso o bloco real é inconclusivo
+  // quando não acha, salvo EXIGIR_REAL=1 num ambiente com DNS de verdade.
   limparCache();
   const r = await chamar({ termo: 'growth suplementos' });
   console.log(`  HTTP ${r.status}  ${JSON.stringify(r.corpo, null, 2).replace(/\n/g, '\n  ')}`);

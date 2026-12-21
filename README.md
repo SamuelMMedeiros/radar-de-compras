@@ -28,9 +28,15 @@ a integração de front/funções é do coordenador.
      cupons conferidos) são a base de conhecimento do site. Se o nome ou
      o domínio digitado casar com uma loja conhecida, ela aparece como
      candidata **com os cupons já conferidos** dela.
-   - **Fora do diretório**: a função `buscar-loja` (Netlify) consulta uma
-     fonte pública de busca e devolve **candidatos** (nome, domínio, URL,
-     título, descrição) para a pessoa escolher. Candidato externo é
+   - **Fora do diretório**: a função `buscar-loja` (Netlify) procura em
+     duas camadas em paralelo — uma fonte pública de busca (Brave → Bing →
+     DuckDuckGo Lite) e **domínios prováveis derivados do nome** (ex.:
+     "growth suplementos" → `gsuplementos.com.br`), verificados na página
+     inicial com proteção SSRF e casamento título/og × termo — e devolve
+     **candidatos** (nome, domínio, URL, título, descrição, fonte) para a
+     pessoa escolher. A camada de domínios não depende de buscador: é a
+     garantia de fluxo quando as fontes bloqueiam o IP da hospedagem
+     (aconteceu em produção em 2026-12-20). Candidato externo é
      **sugestão, não garantia de loja oficial** — o site não afirma
      oficialidade sem prova.
    - **Reserva manual**: se nada servir, a pessoa cola o link da loja
@@ -131,10 +137,13 @@ ajuste do texto dessa checagem para o novo conceito está em
 ## Limites honestos (não prometer além disso)
 
 - **Candidato externo não é garantia de loja oficial.** A busca fora do
-  diretório devolve sugestões de uma fonte pública de busca; pode vir
-  homônima, revendedor, página de cupons de terceiro ou até site falso
-  parecido. Por isso o domínio aparece na confirmação e quem decide é a
-  pessoa. O site não carimba "oficial" sem prova.
+  diretório devolve sugestões de uma fonte pública de busca e/ou de
+  domínios prováveis derivados do nome cuja página inicial casou com ele;
+  pode vir homônima, revendedor, página de cupons de terceiro ou até site
+  falso parecido (domínio estacionado/à venda e parede anti-robô são
+  descartados, mas isso não é prova de oficialidade). Por isso o domínio
+  aparece na confirmação e quem decide é a pessoa. O site não carimba
+  "oficial" nem "verificado" sem prova.
 - **Cupom candidato não foi testado** em checkout (regra acima); cupom
   confirmado significa "publicado pela loja oficial na data da
   conferência", não "testado numa compra". Nunca testar com conta de
@@ -148,8 +157,9 @@ ajuste do texto dessa checagem para o novo conceito está em
   da pesquisa, não vitrine atual.
 - **Favoritas e produtos salvos só no aparelho.** Limpar os dados do
   navegador apaga; trocar de aparelho não leva junto (sem conta na v1).
-  O termo de busca de loja vai à função do próprio site e à fonte
-  pública de busca — o texto público e honesto disso é o de
+  O termo de busca de loja vai à função do próprio site, à fonte
+  pública de busca e aos domínios prováveis derivados do nome (visita à
+  página inicial de cada um) — o texto público e honesto disso é o de
   `privacidade.html`, que precisa acompanhar a função nova antes de ela
   ir ao ar (ver `docs/busca-de-loja.md`).
 - **Preço extraído é foto do momento** e cupom exibido junto a produto

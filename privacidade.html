@@ -11,12 +11,12 @@
   <meta property="og:title" content="Privacidade — Radar de Compras">
   <meta property="og:description" content="Favoritos e produtos salvos ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
   <meta property="og:locale" content="pt_BR">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220k" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220l" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220k"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220k">
-  <script src="assets/js/pwa.js?v=20261220k" defer></script>
+  <script src="assets/js/tema.js?v=20261220l"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220l">
+  <script src="assets/js/pwa.js?v=20261220l" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -54,7 +54,7 @@
     <p>Esses dados salvos <strong>ficam só no seu aparelho</strong>: o Radar não tem conta nem banco de dados para onde eles sejam enviados. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
 
     <h2>Buscar uma loja pelo nome</h2>
-    <p>Quando você digita o nome de uma loja, primeiro o site procura na <strong>base interna de lojas já conferidas</strong> (isso acontece no seu navegador). Se a loja não estiver lá, o <strong>nome digitado</strong> é enviado para uma <strong>função do próprio site</strong> (no servidor da hospedagem, o Netlify), que consulta uma <strong>fonte pública de busca</strong> (Brave Search, Bing ou DuckDuckGo, nessa ordem de tentativa) e devolve sugestões de lojas para você conferir e confirmar. Vai só o nome da loja que você digitou — sem nome seu, e-mail ou conta. A fonte de busca recebe esse termo conforme as regras dela. Para não repetir a mesma consulta em seguida, a função pode guardar por alguns minutos, só na memória dela, o termo buscado e as sugestões encontradas — sem identificar quem buscou. As sugestões <strong>não são garantia de loja oficial</strong>: confira o domínio antes de salvar. A loja que você confirmar fica salva <strong>só neste aparelho</strong>.</p>
+    <p>Quando você digita o nome de uma loja, primeiro o site procura na <strong>base interna de lojas já conferidas</strong> (isso acontece no seu navegador). Se a loja não estiver lá, o <strong>nome digitado</strong> é enviado para uma <strong>função do próprio site</strong> (no servidor da hospedagem, o Netlify), que procura de dois jeitos ao mesmo tempo: consulta uma <strong>fonte pública de busca</strong> (Brave Search, Bing ou DuckDuckGo, nessa ordem de tentativa) e testa <strong>domínios prováveis derivados do nome digitado</strong> (por exemplo, de “growth suplementos” ela tenta endereços como <em>gsuplementos.com.br</em>), abrindo a página inicial de cada um só para conferir se ela combina com o nome procurado. Ela devolve sugestões de lojas para você conferir e confirmar. Vai só o nome da loja que você digitou — sem nome seu, e-mail ou conta. A fonte de busca recebe esse termo conforme as regras dela, e os sites dos domínios testados recebem uma visita comum à página inicial, sem identificar você. Para não repetir a mesma consulta em seguida, a função pode guardar por alguns minutos, só na memória dela, o termo buscado e as sugestões encontradas — sem identificar quem buscou; ela também registra um diagnóstico técnico da busca (qual fonte respondeu ou bloqueou e quais domínios foram testados — como esses domínios são derivados do nome digitado, dá para inferir o nome da loja a partir deles), sem identificar quem buscou. As sugestões <strong>não são garantia de loja oficial</strong>: confira o domínio antes de salvar. A loja que você confirmar fica salva <strong>só neste aparelho</strong>.</p>
 
     <h2>Colar o link de um produto</h2>
     <p>Na tela inicial dá para colar o link de um produto de uma loja. Nesse caso, o link colado é enviado para uma <strong>função do próprio site</strong> (um programinha que roda no servidor da hospedagem, o Netlify) <strong>apenas para buscar a página da loja e extrair nome, preço, imagem e categoria</strong>, e assim mostrar os cupons daquela loja que já estão cadastrados aqui. Junto com a busca pelo nome da loja, é uma das únicas partes do site que recebem algo que você digitou.</p>
