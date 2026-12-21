@@ -8,9 +8,9 @@
       "cupons": [
         {
           "codigo": "LIVESHOP",
-          "condicoes": "Produtos participantes e condições na página oficial de cupons; um cupom por compra. Desconto e validade não indicados no trecho conferido.",
+          "condicoes": "Ofertas relâmpago de quinta a domingo em produtos selecionados, com até 60% OFF segundo a página oficial; 1 cupom por compra, inserir no checkout.",
           "conferido_em": "2026-12-20",
-          "desconto": null,
+          "desconto": "até 60% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
           "status": "confirmado",
@@ -94,7 +94,7 @@
       "cupons": [
         {
           "codigo": null,
-          "condicoes": "Cadastrar e-mail no pop-up ao entrar no site oficial; o código chega por e-mail, a loja não publica o código.",
+          "condicoes": "Primeira compra online: cadastre o e-mail no pop-up do site oficial e o código chega por e-mail (a loja não publica o código). Valor mínimo não informado pela fonte.",
           "conferido_em": "2026-12-20",
           "desconto": "15% OFF",
           "fonte_nome": "Insider Store (central de ajuda oficial)",
@@ -106,7 +106,7 @@
         },
         {
           "codigo": "THIAGOCANOVA",
-          "condicoes": "Cupom de criador divulgado fora da loja; candidato não testado em checkout.",
+          "condicoes": "Todo o site, sem pedido mínimo, cumulativo com promoções (inclusive kits e ofertas) e reutilizável, segundo o criador (dez/2026). Candidato não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "15% OFF",
           "fonte_nome": "Thiago Cânova (cupom Insider, dezembro de 2026)",
@@ -147,13 +147,13 @@
         },
         {
           "codigo": "GANHE10",
-          "condicoes": "Seleção da campanha, de 01/12/2026 a 03/01/2027; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
+          "condicoes": "Seleção Alameda, acima de R$ 199, de 01/12/2026 a 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
           "conferido_em": "2026-12-20",
           "desconto": "10% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
-          "titulo": "10% OFF extra em toda a seleção",
+          "titulo": "10% OFF extra acima de R$ 199 na seleção Alameda",
           "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-03"
         }
@@ -214,7 +214,7 @@
       "cupons": [
         {
           "codigo": "PRIMEIRACOMPRA",
-          "condicoes": "Somente primeira compra feita pelo Nike App, uso único por conta, conforme condições da campanha.",
+          "condicoes": "Somente na primeira compra pelo Nike App, uso único por conta; aplicar no carrinho do app. Valor mínimo e validade não informados na página — confira no regulamento da campanha.",
           "conferido_em": "2026-12-20",
           "desconto": "5% OFF",
           "fonte_nome": "Nike Brasil (página oficial de cupons)",

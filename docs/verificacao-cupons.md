@@ -3,6 +3,9 @@
 Documento criado em 2026-12-20 a partir do pedido do Samuel: procurar cupons
 diretamente dentro dos marketplaces e verificar a validade antes de publicar
 no Radar de Compras. Sim, fica melhor — com os limites honestos abaixo.
+Reforço do mesmo dia, também a pedido dele: verificar a condição de uso de
+cada cupom e já adicioná-la ao site, visível no card do cupom (não só no
+modal), para deixar o uso o mais fácil e intuitivo possível.
 Este processo vale para a checagem diária (~10h30 America/Sao_Paulo, cron
 `cupons-sites-para-compras`), que atualiza o painel "Sites para compras" e os
 JSONs do Radar na mesma rodada.
@@ -36,8 +39,18 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
 
 - **Código** exato (ou, sem código, o título/mecânica da oferta);
 - **Desconto** (percentual ou valor, e teto se houver);
-- **Condições** (valor mínimo, categoria/produtos elegíveis, primeira compra,
-  app/site, forma de pagamento, limite por conta — o que a fonte disser);
+- **Condições de uso (`condicoes`) — item OBRIGATÓRIO antes de publicar
+  qualquer cupom**: verificar na fonte e registrar o que ela informar —
+  valor mínimo, categoria/produtos elegíveis, primeira compra, app/site,
+  forma de pagamento, limite por conta/CPF, cumulativo ou não e teto de
+  desconto. Texto curto e direto em pt-BR, porque aparece já no card do
+  cupom (não só no modal): só entra o que a fonte informar, sem completar
+  com suposição. Se a fonte não informar a condição, ou ela não for
+  verificável, `condicoes` diz isso explicitamente — ex.: "Condição de uso
+  não informada/verificada na fonte." — em vez de ficar vazio. Em especial
+  no candidato: nunca condição inventada, nem frase vaga ("consulte as
+  condições", "válido em produtos selecionados") sem base na fonte
+  disfarçada de condição verificada;
 - **Validade/prazo** (`validade`), quando a fonte informar; se não informar,
   deixar sem validade em vez de chutar data;
 - **Fonte e data da conferência**: `fonte_nome`, `fonte_url` e `conferido_em`
@@ -51,6 +64,12 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
   confirmado — por mais confiável que o agregador pareça.
 - **Candidato sempre rotulado "não testado"**: cupom de agregador, notícia ou
   criador aparece como candidato, nunca como garantido.
+- **Sem `condicoes` preenchido, não publica**: nenhum cupom (confirmado ou
+  candidato) entra no painel nem no site com a condição de uso vazia ou
+  omitida. Ou a condição verificada na fonte, em texto curto e direto em
+  pt-BR para o card, ou a declaração explícita de que ela não foi
+  informada/verificada na fonte — nunca condição inventada ou vaga
+  disfarçada de verificada.
 - **Vencido vira `expirado` ANTES do push**: na mesma rodada, todo cupom com
   `validade` anterior à data da conferência muda para `expirado` (histórico,
   não some sem registro) antes de qualquer commit/push.
@@ -120,8 +139,10 @@ a URL oficial.
 ## Proposta de texto para o cron diário (aguardando aplicação)
 
 > **Status:** proposta escrita em 2026-12-20 pela frente de
-> processo/documentação. **Não foi aplicada** — quem aplica no corpo do job
-> `cupons-sites-para-compras` é o agente principal, com o Samuel ciente.
+> processo/documentação. O bloco-base já está no corpo do job
+> `cupons-sites-para-compras` (conferido em 2026-12-20); o reforço da
+> condição de uso obrigatória no texto abaixo **ainda não foi aplicado** —
+> quem aplica no cron é o agente principal, com o Samuel ciente.
 > Bloco pronto para colar:
 
 ```text
@@ -133,11 +154,12 @@ Na checagem diária, para cada loja/marketplace, procure cupons DIRETAMENTE nas 
 3) perfil oficial da loja (Instagram/Facebook verificado);
 4) só então agregador, notícia ou criador — e cupom vindo daí entra SOMENTE como candidato não testado, mesmo que o agregador diga "verificado".
 
-Antes de publicar qualquer cupom (painel ou JSONs do Radar), confira na fonte: código exato (ou título/mecânica quando não houver código), desconto e teto, condições (valor mínimo, categoria/produtos, primeira compra, app/site, pagamento, limite por conta), validade/prazo quando a fonte informar (sem chutar data quando não informar), e registre fonte_nome, fonte_url, conferido_em (data da conferência) e url_destino quando houver.
+Antes de publicar qualquer cupom (painel ou JSONs do Radar), confira na fonte: código exato (ou título/mecânica quando não houver código), desconto e teto, condições de uso, validade/prazo quando a fonte informar (sem chutar data quando não informar), e registre fonte_nome, fonte_url, conferido_em (data da conferência) e url_destino quando houver. A condição de uso (campo "condicoes" no Radar, "conditions" no painel) é item OBRIGATÓRIO: verifique na fonte e registre o que ela informar — valor mínimo, categoria/produtos elegíveis, primeira compra, app/site, forma de pagamento, limite por conta/CPF, cumulativo ou não e teto de desconto — em texto curto e direto em pt-BR, porque ela aparece já no card do cupom (não só no modal). Só entra o que a fonte informar, sem completar com suposição.
 
 Regra de publicação:
 - "confirmado" SÓ com fonte oficial da loja (itens 1 a 3 acima) + data da conferência. Sem fonte oficial legível, não é confirmado.
 - "candidato" sempre rotulado como não testado, nunca como garantido.
+- Sem condição de uso preenchida, não publica: nenhum cupom entra com "condicoes"/"conditions" vazio ou omitido. Se a fonte não informar a condição, ou ela não for verificável (em especial no candidato), escreva explicitamente "Condição de uso não informada/verificada na fonte." — nunca condição inventada, nem frase vaga ("consulte as condições", "válido em produtos selecionados") sem base na fonte disfarçada de condição verificada.
 - Cupom com validade vencida vira "expirado" na mesma rodada, ANTES de qualquer push (mantido como histórico, não some sem registro).
 - Rode python3 scripts/validar.py e só publique com o validador verde e sem avisos.
 - Mantenha ids estáveis (chave da loja e chave do cupom = código ou título): atualize o existente, nunca duplique. Painel e site atualizados na mesma rodada, com o mesmo status nos dois lugares.

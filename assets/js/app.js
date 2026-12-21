@@ -317,6 +317,161 @@
         : "<span><strong>Conferido em:</strong> data não informada</span>") +
       validade + "</span>";
   }
+  /* ---------- condição de uso do cupom (card e modal) ----------
+     Resumo e chips saem SÓ do texto de `condicoes` gravado nos JSONs:
+     nada é inferido do título, do desconto ou da loja. O texto completo
+     continua no modal; no card vai um resumo honesto (frase inicial ou
+     truncamento com reticências) para decidir sem abrir os detalhes. */
+  var ICONES_CHIP = {
+    minimo: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M16.5 6.2c-.8-1-2.4-1.5-4.5-1.5-2.8 0-4.5 1.3-4.5 3.2 0 4.4 9.3 2.3 9.3 6.4 0 2-2 3.2-4.8 3.2-2.2 0-4-.8-4.8-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>',
+    primeira: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M18.5 15.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg>',
+    app: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M11 18h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>',
+    pix: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 20.5 12 12 20.5 3.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg>',
+    frete: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><circle cx="7" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17" cy="18" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"></circle></svg>',
+    uso: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>',
+    cumulativo: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>',
+    maximo: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17l5-6 4 3 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 6h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+    selecionados: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg>',
+    especial: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>'
+  };
+
+  /* Chips: só restrições escritas nas condições, no máximo 3 por cupom,
+     nesta ordem de importância para decidir a compra. */
+  function chipsCondicao(condicoes) {
+    var t = normalizar(condicoes);
+    var chips = [];
+    function adicionar(tipo, rotulo) {
+      if (chips.length < 3 && !chips.some(function (c) { return c.rotulo === rotulo; })) {
+        chips.push({ tipo: tipo, rotulo: rotulo });
+      }
+    }
+    var m;
+    /* Valor mínimo — nunca quando o texto diz que não há mínimo ou que
+       ele não foi informado ("valor mínimo não informado" não é chip). */
+    if (/sem (?:pedido|compra) minim[oa]/.test(t)) {
+      adicionar("minimo", "Sem pedido mínimo");
+    } else if (!/sem compra minima|valor minimo nao informado/.test(t)) {
+      if ((m = /compra minima de r\$\s*([\d.]+(?:,\d{2})?)/.exec(t))) {
+        adicionar("minimo", "Compra mínima R$ " + m[1]);
+      } else if ((m = /(acima|a partir) de r\$\s*([\d.]+(?:,\d{2})?)/.exec(t))) {
+        adicionar("minimo", (m[1] === "acima" ? "Acima de R$ " : "A partir de R$ ") + m[2]);
+      } else if ((m = /r\$\s*([\d.]+(?:,\d{2})?) ou mais/.exec(t))) {
+        adicionar("minimo", "A partir de R$ " + m[1]);
+      }
+    }
+    if ((m = /primeir[oa] (compra|pedido)/.exec(t))) {
+      adicionar("primeira", m[1] === "pedido" ? "Primeiro pedido" : "Primeira compra");
+    }
+    /* App: "site ou app" não é restrição de app, então fica sem chip. */
+    if (!/site ou app|site e app/.test(t)) {
+      if (/(somente|exclusiv[oa])[^.;]*(aplicativo|\bapp\b)/.test(t) || /\bso (?:no|pelo|para o) (?:aplicativo|app)\b/.test(t)) adicionar("app", "Só no app");
+      else if (/(no|pelo|para o) (aplicativo|app)\b/.test(t)) adicionar("app", "No app");
+    }
+    if (/\bpix\b/.test(t)) {
+      adicionar("pix", /(somente|exclusiv[oa])[^.;]*\bpix\b/.test(t) || /\bso (?:no|pelo) pix\b/.test(t) ? "Só no Pix" : "No Pix");
+    }
+    if (/frete gratis/.test(t)) adicionar("frete", "Frete grátis");
+    if ((m = /(?:1|um) uso por (cpf|conta)/.exec(t))) {
+      adicionar("uso", "1 uso por " + (m[1] === "cpf" ? "CPF" : "conta"));
+    } else if ((m = /uso unico por (cpf|conta)/.exec(t))) {
+      adicionar("uso", "Uso único por " + (m[1] === "cpf" ? "CPF" : "conta"));
+    } else if (/(?:1|um) cupom por compra/.test(t)) {
+      adicionar("uso", "1 cupom por compra");
+    }
+    if (/nao cumulativ|nao acumulativ|sem somar com outras/.test(t)) {
+      adicionar("cumulativo", "Não cumulativo");
+    } else if (/cumulativ/.test(t)) {
+      adicionar("cumulativo", "Cumulativo");
+    }
+    if ((m = /maximo de r\$\s*([\d.]+(?:,\d{2})?)/.exec(t))) {
+      adicionar("maximo", "Desconto máx. R$ " + m[1]);
+    }
+    if (/exclusivo prime/.test(t)) adicionar("especial", "Exclusivo Prime");
+    if (/codigo do vendedor/.test(t)) adicionar("especial", "Código do vendedor");
+    if (/cadastr\w* (?:o )?e-?mail/.test(t)) adicionar("especial", "Cadastrar e-mail");
+    if (/itens nao promocionais/.test(t)) adicionar("selecionados", "Itens não promocionais");
+    if (/somente produtos proprios/.test(t)) adicionar("selecionados", "Só produtos próprios");
+    /* "categoria e valor mínimo não informados" não é categoria: sem chip. */
+    if ((m = /categoria (?!e\b|nao\b)([a-z][a-z0-9]+)/.exec(t))) {
+      adicionar("selecionados", "Categoria: " +
+        (m[1] === "iphones" ? "iPhones" : m[1].charAt(0).toUpperCase() + m[1].slice(1)));
+    } else if (/produtos participantes/.test(t)) {
+      adicionar("selecionados", "Produtos participantes");
+    } else if (/elegive/.test(t)) {
+      adicionar("selecionados", "Itens elegíveis");
+    } else if (/selecionad/.test(t)) {
+      adicionar("selecionados", "Itens selecionados");
+    } else if (/produtos listados/.test(t)) {
+      adicionar("selecionados", "Produtos listados");
+    } else if (/lista oficial/.test(t)) {
+      adicionar("selecionados", "Produtos da lista oficial");
+    } else if (/produtos da pagina oficial/.test(t)) {
+      adicionar("selecionados", "Produtos da página oficial");
+    } else if (/toda a selecao|selecao da campanha|produtos da selecao/.test(t)) {
+      adicionar("selecionados", "Itens da seleção");
+    }
+    return chips;
+  }
+
+  /* Resumo honesto: tira só o ruído de fonte/teste ("segundo a fonte em…",
+     "não testado em checkout" — o selo já diz isso) e, se ainda for longo,
+     fica com a primeira frase ou trunca com reticências. Condição só
+     genérica (cupom de criador/fora da loja, sem regra de uso escrita)
+     vira "não informada", sem inventar regra. */
+  function resumoCondicoes(condicoes) {
+    var original = texto(condicoes);
+    if (!original) return { texto: "Condição não informada pela fonte", vazia: true, generica: false, truncado: false };
+    var limpo = original.replace(/\s+/g, " ")
+      .replace(/,?\s*segundo (?:a fonte|o tecnoblog|fonte)[^.;]*/gi, "")
+      .replace(/,?\s*conforme (?:condições|exceções) da campanha/gi, "")
+      .replace(/;?\s*a própria fonte declara código ainda não testado\.?/gi, "")
+      .replace(/candidato (?:divulgado fora da loja, )?não testado(?: em checkout)?[.;]?/gi, "")
+      .replace(/\s*não testado em checkout\.?/gi, "")
+      .replace(/divulgado fora da loja[.,;]?/gi, "")
+      .replace(/\s+([,.;])/g, "$1")
+      .replace(/([,;])\s*([.;])/g, "$2")
+      .replace(/^[\s,;.]+|[\s,;]+$/g, "")
+      .trim();
+    /* Curto mas com regra escrita (ex.: "Primeira compra.") não é genérico.
+       Texto que declara "condição não informada" sem nenhuma regra escrita
+       (Berzerk, Alpha 3IRMAOS) vira o genérico honesto, sem repetir desconto. */
+    if (!chipsCondicao(original).length &&
+        (limpo.length < 25 || /^(conferir no carrinho|cupom de criador)/i.test(limpo) ||
+         /condição não informada/i.test(original))) {
+      return {
+        texto: "Condição não informada pela fonte (cupom divulgado fora da loja, não testado)",
+        vazia: false, generica: true, truncado: false
+      };
+    }
+    limpo = limpo.charAt(0).toUpperCase() + limpo.slice(1);
+    if (limpo.length <= 150) return { texto: limpo, vazia: false, generica: false, truncado: false };
+    var primeiraFrase = limpo.split(/\.\s+/)[0];
+    if (primeiraFrase.length <= 150) {
+      return { texto: primeiraFrase.replace(/\.+$/, "") + "…", vazia: false, generica: false, truncado: true };
+    }
+    var corte = limpo.slice(0, 147);
+    corte = corte.slice(0, corte.lastIndexOf(" ")).replace(/[\s,;]+$/, "");
+    return { texto: corte + "…", vazia: false, generica: false, truncado: true };
+  }
+
+  function condicaoHTML(cupom, noCard) {
+    var resumo = resumoCondicoes(cupom.condicoes);
+    var chips = resumo.vazia || resumo.generica ? [] : chipsCondicao(cupom.condicoes);
+    var chipsHTML = chips.length
+      ? '<span class="condicao-chips">' + chips.map(function (chip) {
+          return '<span class="chip">' + (ICONES_CHIP[chip.tipo] || "") + esc(chip.rotulo) + "</span>";
+        }).join("") + "</span>"
+      : "";
+    return '<div class="condicao">' +
+      '<span class="condicao-label">Condição de uso</span>' +
+      '<span class="condicao-texto' + (resumo.vazia || resumo.generica ? " is-discreta" : "") + '">' +
+        esc(resumo.texto) + "</span>" +
+      chipsHTML +
+      (noCard && resumo.truncado
+        ? '<span class="condicao-hint">Texto completo em “Ver detalhes”.</span>' : "") +
+      "</div>";
+  }
+
   function fonteHTML(item) {
     if (!item.fonte_nome && !item.fonte_url) return "";
     var nome = esc(item.fonte_nome || "Fonte");
@@ -358,6 +513,7 @@
                 ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
                 : "") + "</span>"
             : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
+          condicaoHTML(cupom, true) +
           cupomMetaHTML(cupom) +
           (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
           (statusCupom === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
@@ -407,7 +563,10 @@
       if (busca) {
         var alvo = normalizar([loja.nome, loja.descricao, loja.instagram || "", loja.categorias.join(" "),
           TIPOS[loja.tipo],
-          loja.cupons.map(function (c) { return (c.codigo || "") + " " + c.titulo; }).join(" "),
+          loja.cupons.map(function (c) {
+            return (c.codigo || "") + " " + c.titulo + " " + c.condicoes + " " +
+              chipsCondicao(c.condicoes).map(function (chip) { return chip.rotulo; }).join(" ");
+          }).join(" "),
           loja.ofertas.map(function (o) { return o.titulo; }).join(" ")
         ].join(" "));
         if (alvo.indexOf(busca) < 0) return false;
@@ -502,7 +661,16 @@
     } else {
       partes.push('<p class="detail-meta">Sem código: o desconto é aplicado na página da loja.</p>');
     }
-    if (cupom.condicoes) partes.push('<p class="detail-meta"><strong>Condições:</strong> ' + esc(cupom.condicoes) + "</p>");
+    partes.push(condicaoHTML(cupom, false));
+    /* Texto completo da fonte, quando o resumo encurtou ou generalizou;
+       se o resumo já é o texto inteiro, não repete a mesma frase. */
+    var resumoModal = resumoCondicoes(cupom.condicoes);
+    if (cupom.condicoes &&
+        normalizar(resumoModal.texto.replace(/[.…\s]+$/, "")) !==
+          normalizar(cupom.condicoes.replace(/[.\s]+$/, ""))) {
+      partes.push('<p class="detail-meta"><strong>Condições (texto completo da fonte):</strong> ' +
+        esc(cupom.condicoes) + "</p>");
+    }
     partes.push(cupomMetaHTML(cupom));
     var fonte = fonteHTML(cupom);
     if (fonte) partes.push('<p class="detail-meta">' + fonte + "</p>");

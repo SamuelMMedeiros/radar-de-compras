@@ -153,7 +153,7 @@
       "cupons": [
         {
           "codigo": null,
-          "condicoes": "Cupom sem código, exclusivo para o app, segundo o Tecnoblog atualizado em 17/12/2026; resgate na página do produto elegível. Não testado em checkout.",
+          "condicoes": "Só no app, sem código: resgate na página do produto de Cama e Banho elegível. Valor mínimo e teto não informados pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "20% OFF",
           "fonte_nome": "Tecnoblog",
@@ -177,7 +177,7 @@
         },
         {
           "codigo": "COMBO30",
-          "condicoes": "Desconto progressivo na compra de 6 itens selecionados, listado entre os cupons do 12.12; pode ter limite de ativações. Não testado em checkout.",
+          "condicoes": "Na compra de 6 itens selecionados; cupons da campanha têm limite de ativações e podem esgotar. Categoria e valor mínimo não informados pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "30% OFF",
           "fonte_nome": "Melhores Cartões",
@@ -240,7 +240,7 @@
         },
         {
           "codigo": "IPHONE200",
-          "condicoes": "Categoria iPhones, sem compra mínima informada na tabela do Tecnoblog atualizada em 18/12/2026; confira os modelos elegíveis na loja. Não testado em checkout.",
+          "condicoes": "Só iPhones elegíveis; aplicar em 'Ver cupons' na etapa de pagamento. Valor mínimo e modelos não informados pela fonte — confira na loja. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "R$ 200 OFF",
           "fonte_nome": "Tecnoblog",
@@ -291,7 +291,7 @@
         },
         {
           "codigo": "CEL100",
-          "condicoes": "Coleção de celulares Samsung Galaxy e Motorola selecionados, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "condicoes": "Só na coleção de celulares Samsung Galaxy e Motorola selecionados. Valor mínimo não informado pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "R$ 100 OFF",
           "fonte_nome": "Thiago Rodrigo",
@@ -303,7 +303,7 @@
         },
         {
           "codigo": "XBOX25",
-          "condicoes": "Gift card Xbox Game Pass Ultimate selecionado, segundo a fonte em 20/12/2026. Não testado em checkout.",
+          "condicoes": "Só no gift card Xbox Game Pass Ultimate selecionado. Valor mínimo não informado pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "25% OFF",
           "fonte_nome": "Thiago Rodrigo",
@@ -353,7 +353,7 @@
         },
         {
           "codigo": "APP10",
-          "condicoes": "Somente no aplicativo, segundo a fonte em 20/12/2026; confira os produtos elegíveis na loja. Não testado em checkout.",
+          "condicoes": "Somente no aplicativo, em produtos selecionados. Valor mínimo não informado pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "10% OFF",
           "fonte_nome": "Thiago Rodrigo",
@@ -365,7 +365,7 @@
         },
         {
           "codigo": "PRIMEIRACOMPRA",
-          "condicoes": "Primeira compra pelo aplicativo, com frete grátis segundo a fonte em 20/12/2026; confira elegibilidade e exceções na loja. Não testado em checkout.",
+          "condicoes": "Primeira compra pelo aplicativo, com frete grátis, segundo a fonte. Valor mínimo e exceções não informados — confira na loja. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "10% OFF",
           "fonte_nome": "Thiago Rodrigo",
@@ -477,7 +477,7 @@
         },
         {
           "codigo": "JBL25OFF",
-          "condicoes": "Produtos JBL selecionados, segundo fonte atualizada em 20/12/2026; validade divergente entre fontes, por isso não informada. Não testado em checkout.",
+          "condicoes": "Só em produtos JBL selecionados, aplicando no carrinho; válido até 01/01/2027 segundo a fonte (outras fontes divergem). Valor mínimo não informado. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "25% OFF",
           "fonte_nome": "CupomZeiros",
@@ -485,11 +485,11 @@
           "status": "candidato",
           "titulo": "25% OFF em produtos JBL selecionados",
           "url_destino": "https://kabum.com.br",
-          "validade": null
+          "validade": "2027-01-01"
         },
         {
           "codigo": "FRIOZINHO",
-          "condicoes": "Produtos selecionados, válido até 21/12/2026 segundo a fonte. Não testado em checkout.",
+          "condicoes": "Só em produtos selecionados da campanha, até 21/12/2026 segundo a fonte. Valor mínimo não informado. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "15% OFF",
           "fonte_nome": "Cupons360",
@@ -501,7 +501,7 @@
         },
         {
           "codigo": "CONEC10",
-          "condicoes": "Produtos selecionados da campanha; divulgado fora da loja, candidato não testado em checkout.",
+          "condicoes": "Só nos produtos da lista oficial da campanha, até 31/12/2026 às 23h59 ou até esgotarem as cotas de uso. Valor mínimo não informado pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
           "desconto": "10% OFF",
           "fonte_nome": "Seletronic (cupons KaBuM! de 14/12/2026)",
@@ -545,7 +545,7 @@
       "cupons": [
         {
           "codigo": "PROJETOVERAO",
-          "condicoes": "Válido nos produtos da página oficial do cupom, enquanto o cupom estiver disponível; aplicar no carrinho antes de finalizar.",
+          "condicoes": "Só nos produtos listados na página oficial do cupom (ventoinhas, water coolers e coolers); aplicar no carrinho antes de finalizar. Valor mínimo não informado na página.",
           "conferido_em": "2026-12-20",
           "desconto": "10% OFF",
           "fonte_nome": "Pichau (página oficial do cupom)",
@@ -557,7 +557,7 @@
         },
         {
           "codigo": "DINGOBELLS",
-          "condicoes": "Válido nos produtos da página oficial do cupom, enquanto o cupom estiver disponível; aplicar no carrinho antes de finalizar.",
+          "condicoes": "Só nos produtos listados na página oficial do cupom (periféricos, headsets, teclados, mouses e afins); aplicar no carrinho antes de finalizar. Valor mínimo não informado na página.",
           "conferido_em": "2026-12-20",
           "desconto": "20% OFF",
           "fonte_nome": "Pichau (página oficial do cupom)",
@@ -601,7 +601,7 @@
       "cupons": [
         {
           "codigo": "MONIPROMO",
-          "condicoes": "Modelos selecionados, válido até 21/12/2026; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "condicoes": "Só nos modelos selecionados da campanha, até 21/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
           "conferido_em": "2026-12-20",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "CupomDescontos",
@@ -613,7 +613,7 @@
         },
         {
           "codigo": "30OFFDDR4",
-          "condicoes": "Memórias selecionadas, válido até 28/12/2026; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "condicoes": "Só em memórias selecionadas, até 28/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
           "conferido_em": "2026-12-20",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "CupomDescontos",
@@ -625,7 +625,7 @@
         },
         {
           "codigo": "AIR1-DEZ-3",
-          "condicoes": "Produtos selecionados, válido até 01/01/2027; a própria fonte declara código ainda não testado. Não testado em checkout.",
+          "condicoes": "Só em produtos selecionados, até 01/01/2027 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado.",
           "conferido_em": "2026-12-20",
           "desconto": "3% OFF",
           "fonte_nome": "CupomDescontos",
@@ -637,7 +637,7 @@
         },
         {
           "codigo": "PLMPROMAXINSTA",
-          "condicoes": "Modelos selecionados da página oficial do cupom; sujeito à quantidade disponível.",
+          "condicoes": "Só nas placas-mãe selecionadas da página oficial do cupom (13 modelos na conferência); quantidade de cupons limitada.",
           "conferido_em": "2026-12-20",
           "desconto": "5% OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
@@ -649,7 +649,7 @@
         },
         {
           "codigo": "30OFFDDR5",
-          "condicoes": "Memórias selecionadas da página oficial do cupom; sujeito à quantidade disponível.",
+          "condicoes": "Só nas memórias DDR5 selecionadas da página oficial do cupom (4 modelos na conferência); quantidade de cupons limitada.",
           "conferido_em": "2026-12-20",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",

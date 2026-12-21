@@ -24,7 +24,8 @@ validar local, commit/push com aprovação do Samuel.
   Samsung Brasil, SHEIN Brasil, Insider Store, Lojas Renner, Reserva e Nike Brasil
   (@ brasileiro não confirmado em fonte oficial, por isso `instagram: null`).
 - Busca, filtros por categoria e por status do cupom, favoritos, copiar cupom,
-  condições, fonte nomeada, data da conferência e validade quando houver.
+  condição de uso já no card do cupom (não só no modal), fonte nomeada, data
+  da conferência e validade quando houver.
 - **Adicionar site/cupom** e entrada rápida **"Vi um anúncio no Instagram"**
   (colar link/loja/cupom), salvos no aparelho (`localStorage`).
 
@@ -35,7 +36,9 @@ validar local, commit/push com aprovação do Samuel.
   conferência. Só fonte oficial sustenta este selo.
 - **Candidato não testado** — divulgado fora da loja (criador, agregador, notícia)
   ou personalizado por conta/app; nunca é apresentado como garantido e não foi
-  testado em checkout.
+  testado em checkout. Se a condição de uso não for verificável na fonte, o
+  card diz isso explicitamente ("Condição de uso não informada/verificada na
+  fonte.") — nunca condição inventada ou vaga disfarçada de verificada.
 - **Expirado** — validade vencida, vira expirado antes do push e fica só como
   histórico.
 - **Sem cupom confiável** — nenhum código verificável na conferência.
@@ -128,7 +131,8 @@ radar-de-compras/
 ## Como atualizar os cupons
 
 Processo reforçado em 2026-12-20 a pedido do Samuel (procurar direto dentro
-dos marketplaces e verificar a validade antes de publicar). Detalhe completo
+dos marketplaces e verificar validade e condição de uso antes de publicar,
+com a condição já visível no card do cupom). Detalhe completo
 em [`docs/verificacao-cupons.md`](docs/verificacao-cupons.md); resumo:
 
 1. **Ordem de fontes**, parando na melhor fonte pública acessível:
@@ -138,7 +142,14 @@ em [`docs/verificacao-cupons.md`](docs/verificacao-cupons.md); resumo:
    fonte bloquear (conta/captcha/bot), registrar e descer para a próxima —
    sem contornar bloqueio e sem testar cupom em checkout com conta de ninguém.
 2. **Conferir antes de publicar**: código exato (ou título/mecânica), desconto
-   e teto, condições (mínimo, categoria, primeira compra, app/site, pagamento),
+   e teto, **condição de uso (`condicoes`) — item obrigatório**: verificar na
+   fonte e registrar o que ela informar (valor mínimo, categoria/produtos
+   elegíveis, primeira compra, app/site, forma de pagamento, limite por
+   conta/CPF, cumulativo ou não e teto de desconto), em texto curto e direto
+   em pt-BR para aparecer já no card, sem completar com suposição; se a fonte
+   não informar ou não der para verificar, `condicoes` diz explicitamente
+   "Condição de uso não informada/verificada na fonte." — nenhum cupom publica
+   com a condição vazia, inventada ou vaga disfarçada de verificada. Mais
    `validade` quando a fonte informar (sem chutar data) e fonte + data da
    conferência (`fonte_nome`, `fonte_url`, `conferido_em`, `url_destino`).
 3. **Regra de publicação**: `confirmado` **só** com fonte oficial da loja +
@@ -173,12 +184,14 @@ A checagem diária das ~10h30 (America/Sao_Paulo, cron
 fontes, regenera os JSONs com ids estáveis sem duplicar, roda `scripts/validar.py`,
 atualiza os cards do painel "Sites para compras" e faz commit/push do site com
 aprovação do Samuel, avisando só novidade ou mudança relevante. Cupom de
-fora da loja continua "Candidato" não testado nos dois lugares. Em 2026-12-20 foi
-escrita uma **proposta de texto reforçado** para o corpo desse cron (procurar direto
-nas páginas oficiais de cupons primeiro, verificar validade/condições antes de
-publicar, regra confirmado/candidato/expirado, validador verde, limites) — texto
-pronto para colar em `docs/verificacao-cupons.md`, aguardando aplicação pelo agente
-principal; o cron em si não foi alterado por esta frente.
+fora da loja continua "Candidato" não testado nos dois lugares. O **texto
+reforçado** desse cron (procurar direto nas páginas oficiais de cupons primeiro,
+verificar validade/condições antes de publicar, regra
+confirmado/candidato/expirado, validador verde, limites) já está no corpo do job;
+em 2026-12-20 a frente de processo/documentação reforçou nele a condição de uso
+obrigatória no card — texto pronto para colar em `docs/verificacao-cupons.md`,
+aguardando aplicação pelo agente principal; o cron em si não foi alterado por
+esta frente.
 
 ## Como este site foi construído (estrutura de agentes)
 
