@@ -1,45 +1,8 @@
-/* Radar de Compras — página de recursos (extensao.html):
-   1) gera o código do bookmarklet "Botão na loja" (arrastar no desktop,
-      copiar e colar no Android);
-   2) monta o pedido "Testar cupons pra mim" em texto pronto para copiar,
-      com os cupons da loja escolhida vindos da base pública do Radar. */
+/* Radar de Compras — página "Testar cupons pra você" (extensao.html):
+   monta o pedido em texto pronto para copiar, com os cupons da loja
+   escolhida vindos da base pública do Radar. Nada para instalar. */
 (function () {
   "use strict";
-
-  var VERSAO = "20261220o";
-  var CODIGO_BOOKMARKLET =
-    "javascript:(function(){var s=document.createElement('script');" +
-    "s.src='https://radar-de-compras.netlify.app/assets/js/bookmarklet.js?v=" + VERSAO + "';" +
-    "document.body.appendChild(s);})()";
-
-  var link = document.getElementById("bookmarklet-link");
-  var areaCodigo = document.getElementById("bookmarklet-codigo");
-  var btnCopiarCodigo = document.getElementById("bookmarklet-copiar");
-  if (link) link.setAttribute("href", CODIGO_BOOKMARKLET);
-  if (areaCodigo) areaCodigo.value = CODIGO_BOOKMARKLET;
-
-  function copiar(texto, botao, rotuloOk, area) {
-    function feito() {
-      if (!botao) return;
-      var antes = botao.textContent;
-      botao.textContent = rotuloOk;
-      window.setTimeout(function () { botao.textContent = antes; }, 2500);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(feito, function () {
-        if (area) { area.focus(); area.select(); }
-      });
-    } else if (area) {
-      area.focus();
-      area.select();
-      try { document.execCommand("copy"); feito(); } catch (e) { /* seleção fica para copiar manual */ }
-    }
-  }
-  if (btnCopiarCodigo) {
-    btnCopiarCodigo.addEventListener("click", function () {
-      copiar(CODIGO_BOOKMARKLET, btnCopiarCodigo, "Código copiado", areaCodigo);
-    });
-  }
 
   /* ---------- pedido assistido ---------- */
   var seletorLoja = document.getElementById("pedido-loja");

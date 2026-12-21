@@ -245,7 +245,7 @@ await teste("pedido assistido leva cupons e o combinado de parar antes de pagar"
       { codigo: null, status: "confirmado" }
     ]
   });
-  assert.ok(texto.includes("ABC10") && texto.includes("candidato não testado"));
+  assert.ok(texto.includes("ABC10") && texto.includes("não testado ainda"));
   assert.ok(texto.includes("PARAR antes de pagar"));
   assert.ok(texto.includes("https://loja.example/p"));
 });

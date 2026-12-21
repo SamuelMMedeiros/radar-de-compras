@@ -11,12 +11,12 @@
   <meta property="og:title" content="Privacidade — Radar de Compras">
   <meta property="og:description" content="Favoritos e produtos salvos ficam só no seu navegador. Sem conta, sem rastreamento próprio.">
   <meta property="og:locale" content="pt_BR">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220o" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220r" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220o"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220o">
-  <script src="assets/js/pwa.js?v=20261220o" defer></script>
+  <script src="assets/js/tema.js?v=20261220r"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220r">
+  <script src="assets/js/pwa.js?v=20261220r" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -34,7 +34,8 @@
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="index.html">Buscar loja</a>
+        <a href="index.html">Início</a>
+        <a href="index.html#feed">Ofertas e cupons</a>
       </nav>
     </div>
   </header>
@@ -48,7 +49,7 @@
     <p>Para o site funcionar do seu jeito, estas coisas são guardadas <strong>localmente, no seu próprio navegador</strong> (tecnologia chamada localStorage):</p>
     <ul>
       <li>as lojas que você confirmou e salvou como <strong>favoritas</strong> (“Suas lojas”);</li>
-      <li>os <strong>produtos que você salvou</strong> a partir de um link colado na barra da tela inicial (nome, preço, imagem e link do produto), incluindo o <strong>histórico de preço</strong> registrado neste aparelho quando você cola o link ou toca em “Conferir preço agora” (sem monitoramento em segundo plano);</li>
+      <li>os <strong>produtos cujo preço você pediu para acompanhar</strong> (nome, preço, imagem e link do produto), incluindo o <strong>histórico de preço</strong> anotado neste aparelho quando você cola o link ou toca em “Conferir preço agora” (sem acompanhamento o dia todo);</li>
       <li>a sua preferência de <strong>tema claro ou escuro</strong>.</li>
     </ul>
     <p>Esses dados salvos <strong>ficam só no seu aparelho</strong>: o Radar não tem conta nem banco de dados para onde eles sejam enviados. Se você limpar os dados do navegador, eles somem — e você pode remover itens adicionados a qualquer momento pelo botão “Remover” no card.</p>
@@ -56,17 +57,17 @@
     <h2>Buscar uma loja pelo nome</h2>
     <p>Quando você digita o nome de uma loja, primeiro o site procura na <strong>base interna de lojas já conferidas</strong> (isso acontece no seu navegador). Se a loja não estiver lá, o <strong>nome digitado</strong> é enviado para uma <strong>função do próprio site</strong> (no servidor da hospedagem, o Netlify), que procura de dois jeitos ao mesmo tempo: consulta uma <strong>fonte pública de busca</strong> (Brave Search, Bing ou DuckDuckGo, nessa ordem de tentativa) e testa <strong>domínios prováveis derivados do nome digitado</strong> (por exemplo, de “growth suplementos” ela tenta endereços como <em>gsuplementos.com.br</em>), abrindo a página inicial de cada um só para conferir se ela combina com o nome procurado. Ela devolve sugestões de lojas para você conferir e confirmar. Vai só o nome da loja que você digitou — sem nome seu, e-mail ou conta. A fonte de busca recebe esse termo conforme as regras dela, e os sites dos domínios testados recebem uma visita comum à página inicial, sem identificar você. Para não repetir a mesma consulta em seguida, a função pode guardar por alguns minutos, só na memória dela, o termo buscado e as sugestões encontradas — sem identificar quem buscou; ela também registra um diagnóstico técnico da busca (qual fonte respondeu ou bloqueou e quais domínios foram testados — como esses domínios são derivados do nome digitado, dá para inferir o nome da loja a partir deles), sem identificar quem buscou. As sugestões <strong>não são garantia de loja oficial</strong>: confira o domínio antes de salvar. A loja que você confirmar fica salva <strong>só neste aparelho</strong>.</p>
 
-    <h2>Colar o link de um produto</h2>
-    <p>Na tela inicial dá para colar o link de um produto de uma loja. Nesse caso, o link colado é enviado para uma <strong>função do próprio site</strong> (um programinha que roda no servidor da hospedagem, o Netlify) <strong>apenas para buscar a página da loja e extrair nome, preço, imagem e categoria</strong>, e assim mostrar os cupons daquela loja que já estão cadastrados aqui. Junto com a busca pelo nome da loja, é uma das únicas partes do site que recebem algo que você digitou.</p>
+    <h2>Monitorar preço (opcional)</h2>
+    <p>Usar o Radar não exige colar link de nada. Só se você quiser acompanhar o preço de um produto é que, na parte “Monitorar preço” da página inicial, dá para colar o link dele. Nesse caso, o link é enviado para uma <strong>função do próprio site</strong> (um programinha que roda no servidor da hospedagem, o Netlify) <strong>apenas para abrir a página da loja e ler nome, preço, imagem e categoria</strong>, e assim mostrar os cupons daquela loja que já estão cadastrados aqui. Junto com a busca pelo nome da loja, é uma das únicas partes do site que recebem algo que você digitou.</p>
     <ul>
       <li>O link vai para a função <strong>do jeito que você colou</strong>; é a função que <strong>remove os parâmetros de rastreamento</strong> (aqueles códigos que algumas lojas e anúncios grudam no endereço) antes de buscar a página da loja e de o produto ser guardado aqui.</li>
       <li>A função <strong>não coleta nem armazena dado pessoal seu</strong>: ela não pede nome, e-mail ou conta, não guarda o link num banco de dados e não monta perfil de visitante. Quando a leitura dá certo, o produto encontrado é <strong>salvo automaticamente neste aparelho</strong> (dá para remover a qualquer momento no botão “Remover produto”); ele não é enviado para nenhum banco de dados do site.</li>
       <li>Sendo bem direto: como qualquer site, a hospedagem (Netlify) pode registrar <strong>logs técnicos padrão</strong> de acesso (por exemplo, horário e endereço acessado), conforme as regras dela. O Radar não cria um registro próprio dos links colados, mas também não promete que a hospedagem não registre nada.</li>
-      <li>Cole só <strong>link público de produto</strong>. Não cole link de pedido, de conta, de recuperação de senha ou qualquer endereço que carregue dado seu — a extração não precisa disso e esse tipo de link não deve ser compartilhado com site nenhum.</li>
+      <li>Cole só <strong>link público de produto</strong>. Não cole link de pedido, de conta, de recuperação de senha ou qualquer endereço que carregue dado seu — a leitura não precisa disso e esse tipo de link não deve ser compartilhado com site nenhum.</li>
     </ul>
 
-    <h2>Botão na loja e teste assistido</h2>
-    <p>O <strong>botão da loja</strong> (bookmarklet da página <a href="extensao.html">Testar cupons</a>) só roda quando você toca no favorito já estando na aba da loja. Ele lê aquela página (loja, produto, preço e campo de cupom) para mostrar os cupons e, só depois do seu clique, testar os códigos no seu carrinho, parando antes de pagar. Ele <strong>não envia nada seu</strong>: a única leitura de rede é a base pública de cupons deste site, e a hospedagem pode registrar os logs técnicos padrão dessa leitura, como em qualquer visita. No Mercado Livre, o painel pode mostrar um botão de link de afiliado, que só abre se você clicar, com o aviso junto. O <strong>teste assistido</strong> (“Testar cupons pra mim”) é um texto que você copia e envia na conversa: nada é enviado pelo site.</p>
+    <h2>Testar cupons pra você</h2>
+    <p>Se você pedir para a gente testar os cupons (página <a href="extensao.html">Testar cupons pra você</a>), o que o site faz é só montar um <strong>texto pronto para você copiar e enviar na conversa</strong>: nada é enviado pelo site, e o teste só acontece com a sua aprovação, parando antes de pagar.</p>
 
     <h2>O que o site não faz</h2>
     <ul>
@@ -76,7 +77,7 @@
     </ul>
 
     <h2>Links para lojas e afiliado</h2>
-    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Quando o link de afiliado do Mercado Livre estiver ativo, a compra feita por ele pode gerar uma comissão para quem mantém o site, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela. Isso vale também para o produto do Mercado Livre que você colar na barra de link: ao abrir esse produto a partir daqui, o link sai com o código de afiliado do site.</p>
+    <p>Ao clicar em “Ir para a loja” ou “Usar na loja”, você sai daqui e entra no site da loja, que tem as próprias regras de privacidade. Quando o link de afiliado do Mercado Livre estiver ativo, a compra feita por ele pode gerar uma comissão para quem mantém o site, <strong>sem custo extra para você</strong>; a loja pode registrar essa origem da visita conforme a política dela. Isso vale também para o produto do Mercado Livre cujo preço você acompanhar: ao abrir esse produto a partir daqui, o link sai com o código de afiliado do site.</p>
 
     <h2>Dúvidas</h2>
     <p>Se algo aqui não ficou claro, fale com quem mantém o site. Se esta página mudar, a data no topo muda junto.</p>
@@ -84,10 +85,10 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><strong>Radar de Compras.</strong> Cupons candidatos não foram testados — confira sempre na loja antes de pagar.</p>
+      <p><strong>Radar de Compras.</strong> Cupom “não testado ainda” pode não funcionar — confira sempre na loja antes de pagar.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="index.html">Início</a>
-        <a href="extensao.html">Testar cupons</a>
+        <a href="extensao.html">Testar cupons pra você</a>
         <a href="privacidade.html" aria-current="page">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
       </nav>

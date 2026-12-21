@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Radar de Compras — rastreie os cupons das suas lojas</title>
-  <meta name="description" content="Radar de Compras: digite o nome da loja, confirme se é a loja certa e salve nas suas lojas para acompanhar os cupons dela, com condição de uso, validade e fonte.">
+  <title>Radar de Compras — cupons e ofertas das suas lojas</title>
+  <meta name="description" content="Radar de Compras: veja ofertas e cupons de lojas conhecidas, copie o cupom com um toque e salve suas lojas favoritas. Cupom confirmado na loja ou não testado ainda — sempre avisado.">
   <meta name="theme-color" content="#2563eb">
   <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Radar de Compras — rastreie os cupons das suas lojas">
-  <meta property="og:description" content="Busque a loja pelo nome, confirme e acompanhe os cupons dela. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
+  <meta property="og:title" content="Radar de Compras — cupons e ofertas das suas lojas">
+  <meta property="og:description" content="Ofertas e cupons com condição de uso e validade. Copie com um toque e confira o desconto na loja antes de pagar.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/img/placeholder.svg">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220o" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220r" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220o"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220o">
-  <script src="assets/js/config.js?v=20261220o" defer></script>
-  <script src="assets/js/radar-recursos.js?v=20261220o" defer></script>
-  <script src="assets/js/app.js?v=20261220o" defer></script>
-  <script src="assets/js/botao-flutuante.js?v=20261220o" defer></script>
-  <script src="assets/js/pwa.js?v=20261220o" defer></script>
+  <script src="assets/js/tema.js?v=20261220r"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220r">
+  <script src="assets/js/config.js?v=20261220r" defer></script>
+  <script src="assets/js/radar-recursos.js?v=20261220r" defer></script>
+  <script src="assets/js/app.js?v=20261220r" defer></script>
+  <script src="assets/js/botao-flutuante.js?v=20261220r" defer></script>
+  <script src="assets/js/pwa.js?v=20261220r" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -40,11 +40,12 @@
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="#buscar" data-nav="buscar" aria-current="page">Buscar loja</a>
+        <a href="#buscar" data-nav="buscar" aria-current="page">Início</a>
+        <a href="#feed" data-nav="feed">Ofertas e cupons</a>
+        <a href="#lojas" data-nav="lojas">Lojas</a>
         <a href="#suas-lojas" data-nav="suas-lojas">Suas lojas</a>
         <a href="#mercado-livre" data-nav="mercado-livre">Mercado Livre</a>
-        <a href="#seus-produtos" data-nav="produtos">Produtos</a>
-        <a href="extensao.html">Testar cupons</a>
+        <a href="#seus-produtos" data-nav="produtos">Preços que acompanho</a>
         <button type="button" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
           <span class="theme-toggle-label">Tema escuro</span>
@@ -55,44 +56,119 @@
 
   <main id="conteudo">
     <section class="hero" id="buscar" aria-labelledby="titulo-pagina">
-      <h1 id="titulo-pagina">Rastreie os cupons das suas lojas</h1>
+      <h1 id="titulo-pagina">Cupons e ofertas das lojas que você gosta</h1>
+      <p class="hero-sub">Veja as ofertas aqui embaixo, copie o cupom com um toque e use na loja. Sem cadastro e sem precisar colar link de nada.</p>
 
       <form class="busca-loja" id="form-busca-loja" aria-describedby="busca-ajuda">
-        <label class="busca-loja-label" for="termo-loja">Qual loja você quer rastrear?</label>
+        <label class="busca-loja-label" for="termo-loja">Buscar loja, produto ou cupom</label>
         <div class="busca-loja-row">
-          <input type="search" id="termo-loja" name="termo-loja" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Ex.: Renner, Nike, Berzerk…" aria-describedby="busca-ajuda">
+          <input type="search" id="termo-loja" name="termo-loja" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Ex.: Renner, Nike, tênis, 20%…" aria-describedby="busca-ajuda">
           <button type="submit" class="btn btn-primary" id="buscar-loja-btn">Buscar</button>
         </div>
-        <p class="busca-ajuda" id="busca-ajuda">A gente procura a loja, você confirma se é a certa e ela fica salva em “Suas lojas”, só neste aparelho.</p>
+        <p class="busca-ajuda" id="busca-ajuda">Ao digitar, as ofertas aqui embaixo já filtram. Tocando em “Buscar”, a gente procura a loja pelo nome para você salvar nas suas lojas com um toque.</p>
         <p class="form-feedback busca-feedback" id="feedback-busca" role="status" aria-live="polite"></p>
       </form>
 
       <div id="resultados-busca" class="resultados-busca" hidden></div>
 
-      <div class="manual-reserva">
-        <button type="button" class="manual-toggle" id="manual-toggle" aria-expanded="false" aria-controls="form-manual">Não achou? Cole o link da loja</button>
-        <form class="form-manual" id="form-manual" hidden>
-          <div class="field">
-            <label for="manual-url">Link da loja</label>
-            <input type="url" id="manual-url" name="manual-url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://www.loja.com.br">
-          </div>
-          <div class="field">
-            <label for="manual-nome">Nome da loja (opcional)</label>
-            <input type="text" id="manual-nome" name="manual-nome" maxlength="80" autocomplete="off" placeholder="Se deixar vazio, usamos o endereço do link">
-          </div>
-          <button type="submit" class="btn btn-primary">Salvar nas minhas lojas</button>
-          <p class="form-feedback" id="feedback-manual" role="status" aria-live="polite"></p>
-        </form>
-      </div>
 
+      <ul class="passos" aria-label="Como funciona">
+        <li><strong>1.</strong> Escolha uma oferta ou cupom</li>
+        <li><strong>2.</strong> Toque em “Copiar cupom”</li>
+        <li><strong>3.</strong> Cole na loja e confira o desconto antes de pagar</li>
+      </ul>
+
+      <div class="hero-stats" id="hero-stats" aria-label="Resumo do Radar">
+        <span class="hero-stat"><strong id="stat-lojas">–</strong> lojas</span>
+        <span class="hero-stat"><strong id="stat-cupons">–</strong> cupons valendo</span>
+        <span class="hero-stat"><strong id="stat-ofertas">–</strong> ofertas</span>
+      </div>
+      <p class="hero-meta" id="atualizado-em" role="status">Carregando ofertas e cupons…</p>
+      <div class="install-row" id="install-row" hidden>
+        <button type="button" class="btn btn-install" id="install-app">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Instalar o Radar neste aparelho
+        </button>
+        <button type="button" class="btn btn-ghost btn-install-dismiss" id="install-dismiss">Agora não</button>
+      </div>
+    </section>
+
+    <nav class="filtros" aria-label="Filtrar ofertas e cupons">
+      <div class="filtros-linha" id="filtros-linha" role="group" aria-label="Categorias">
+        <button type="button" class="filtro-chip" data-filtro="tudo" aria-pressed="true">Tudo</button>
+        <button type="button" class="filtro-chip" data-filtro="roupas" aria-pressed="false">Roupas</button>
+        <button type="button" class="filtro-chip" data-filtro="eletronicos" aria-pressed="false">Eletrônicos</button>
+        <button type="button" class="filtro-chip" data-filtro="esporte" aria-pressed="false">Esporte</button>
+        <button type="button" class="filtro-chip" data-filtro="marketplace" aria-pressed="false">Marketplaces</button>
+        <button type="button" class="filtro-chip" data-filtro="confirmados" aria-pressed="false">Confirmados na loja</button>
+        <button type="button" class="filtro-chip" data-filtro="vencendo" aria-pressed="false">Vencendo em breve</button>
+        <button type="button" class="filtro-chip" data-filtro="suas-lojas" aria-pressed="false">Suas lojas</button>
+      </div>
+    </nav>
+
+    <section id="destaques" class="secao" aria-labelledby="titulo-destaques">
+      <div class="secao-cabeca">
+        <h2 id="titulo-destaques" tabindex="-1">Destaques do dia</h2>
+        <p class="secao-intro">Cupons que a gente viu na página oficial da loja. Os que vencem primeiro vêm antes.</p>
+      </div>
+      <div id="trilho-destaques" class="trilho" aria-label="Cupons em destaque, deslize para o lado">
+        <p class="carregando" role="status">Carregando destaques…</p>
+      </div>
+    </section>
+
+    <section id="feed" class="secao" aria-labelledby="titulo-feed">
+      <div class="secao-cabeca">
+        <h2 id="titulo-feed" tabindex="-1">Ofertas e cupons</h2>
+        <p class="secao-intro" id="feed-resumo" role="status">Carregando…</p>
+      </div>
+      <div id="grade-feed" class="feed-grid"></div>
+      <div id="feed-vazio" class="estado" hidden>
+        <h3>Nada por aqui com esse filtro</h3>
+        <p id="feed-vazio-texto">Tente outra categoria ou limpe a busca para ver tudo de novo.</p>
+        <p><button type="button" class="btn btn-primary" id="feed-limpar">Ver tudo</button></p>
+      </div>
+      <p class="feed-mais-wrap"><button type="button" class="btn" id="feed-mais" hidden>Mostrar mais ofertas</button></p>
+      <div id="feed-expirados"></div>
+    </section>
+
+    <section id="lojas" class="secao" aria-labelledby="titulo-lojas">
+      <div class="secao-cabeca">
+        <h2 id="titulo-lojas" tabindex="-1">Lojas em destaque</h2>
+        <p class="secao-intro">Toque em “Salvar” para a loja ficar em “Suas lojas”. Não achou a sua? Busque pelo nome lá em cima.</p>
+      </div>
+      <div id="trilho-lojas" class="trilho trilho-lojas" aria-label="Lojas em destaque, deslize para o lado">
+        <p class="carregando" role="status">Carregando lojas…</p>
+      </div>
+    </section>
+
+    <section id="suas-lojas" class="secao" aria-labelledby="titulo-suas-lojas">
+      <h2 id="titulo-suas-lojas" tabindex="-1">Suas lojas</h2>
+      <p class="secao-intro">As lojas que você salvou neste aparelho, com os cupons que o Radar já achou para cada uma.</p>
+      <div id="grade-favoritas" class="grid"></div>
+      <div id="suas-lojas-vazio" class="estado" hidden>
+        <h3>Nenhuma loja salva ainda</h3>
+        <p>Busque uma loja pelo nome ou toque em “Salvar” numa loja em destaque. É um toque só.</p>
+        <p><button type="button" class="btn btn-primary" id="vazio-buscar">Buscar minha primeira loja</button></p>
+      </div>
+    </section>
+
+    <section id="mercado-livre" class="secao" aria-labelledby="titulo-mercado-livre">
+      <h2 id="titulo-mercado-livre" tabindex="-1">Mercado Livre</h2>
+      <p class="secao-intro">Sempre no Radar, com os cupons conferidos e a página oficial de cupons.</p>
+      <div id="card-mercado-livre" class="ml-wrap"></div>
+    </section>
+
+    <section id="monitorar-preco" class="secao monitorar" aria-labelledby="titulo-monitorar">
+      <h2 id="titulo-monitorar" tabindex="-1">Monitorar preço <span class="tag">opcional</span></h2>
+      <p class="secao-intro">Quer acompanhar o preço de um produto? Cole o link dele aqui. Só isso — o resto do site funciona sem colar link nenhum.</p>
       <form class="link-bar" id="form-link" aria-describedby="link-ajuda">
-        <label class="link-bar-label" for="link-produto">Tem o link de um produto?</label>
+        <label class="link-bar-label" for="link-produto">Link do produto</label>
         <div class="link-bar-row">
           <input type="url" id="link-produto" name="link-produto" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://www.loja.com.br/produto…" aria-describedby="link-ajuda">
           <button type="button" class="btn" id="colar-link">Colar</button>
-          <button type="submit" class="btn btn-primary" id="achar-cupons">Achar cupons</button>
+          <button type="submit" class="btn btn-primary" id="achar-cupons">Acompanhar preço</button>
         </div>
-        <p class="link-bar-hint" id="link-ajuda">Cole o link que a gente identifica a loja e mostra os cupons dela.</p>
+        <p class="link-bar-hint" id="link-ajuda">A gente anota o preço neste aparelho e mostra os cupons daquela loja junto do produto.</p>
         <p class="form-feedback link-feedback" id="feedback-link" role="status" aria-live="polite"></p>
         <div class="reserva-manual" id="reserva-manual" hidden>
           <p class="reserva-manual-texto">Não consegui ler essa página, mas dá para salvar só o link aqui neste aparelho e abrir o produto depois:</p>
@@ -106,72 +182,46 @@
           </div>
         </div>
       </form>
-
-      <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
-      <div class="install-row" id="install-row" hidden>
-        <button type="button" class="btn btn-install" id="install-app">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          Instalar o Radar neste aparelho
-        </button>
-        <button type="button" class="btn btn-ghost btn-install-dismiss" id="install-dismiss">Agora não</button>
-      </div>
-    </section>
-
-    <section id="suas-lojas" class="secao" aria-labelledby="titulo-suas-lojas">
-      <h2 id="titulo-suas-lojas" tabindex="-1">Suas lojas</h2>
-      <p class="secao-intro">As lojas que você salvou neste aparelho, com os cupons que o Radar já verificou para cada uma.</p>
-      <div id="grade-favoritas" class="grid"></div>
-      <div id="suas-lojas-vazio" class="estado" hidden>
-        <h3>Nenhuma loja salva ainda</h3>
-        <p>Busque a primeira loja pelo nome aqui em cima e toque em “É essa loja” para ela aparecer aqui.</p>
-        <p><button type="button" class="btn btn-primary" id="vazio-buscar">Buscar minha primeira loja</button></p>
-      </div>
-    </section>
-
-    <section id="mercado-livre" class="secao" aria-labelledby="titulo-mercado-livre">
-      <h2 id="titulo-mercado-livre" tabindex="-1">Mercado Livre</h2>
-      <p class="secao-intro">Sempre no Radar, com os cupons conferidos e a página oficial de cupons.</p>
-      <div id="card-mercado-livre" class="ml-wrap"></div>
+      <p class="monitorar-nota">Quer que a gente teste os cupons pra você antes de comprar? <a href="extensao.html">Veja como pedir</a> — é simples e para antes de pagar.</p>
     </section>
 
     <section id="seus-produtos" class="produtos-section" aria-labelledby="titulo-produtos" hidden>
-      <h2 id="titulo-produtos" tabindex="-1">Seus produtos</h2>
-      <p class="produtos-intro">Produtos que você colou aqui, salvos só neste aparelho. Cada card mostra os cupons verificados da loja e o histórico de preço registrado neste aparelho desde que você colou o link (sem monitoramento 24h: o preço só é conferido quando você toca em “Conferir preço agora”). Confira o desconto no carrinho antes de pagar.</p>
+      <h2 id="titulo-produtos" tabindex="-1">Preços que acompanho</h2>
+      <p class="produtos-intro">Produtos que você pediu para acompanhar, salvos só neste aparelho. O preço só é conferido de novo quando você toca em “Conferir preço agora” — não é acompanhamento o dia todo. Confira o desconto na loja antes de pagar.</p>
       <div id="grade-produtos" class="grid produtos-grid"></div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><strong>Radar de Compras.</strong> Cupons candidatos são achados de fora da loja e <strong>não foram testados</strong> — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
+      <p><strong>Radar de Compras.</strong> Cupom “não testado ainda” foi achado fora da loja e pode não funcionar — confira sempre o preço final e as condições na loja antes de pagar. Preços e condições mudam sem aviso.</p>
       <p id="disclosure-afiliado">Links de afiliado: quando o link de afiliado do Mercado Livre estiver ativo neste site, comprar por ele pode gerar uma comissão para quem mantém o site, sem custo extra para você. A atribuição vale por 24 horas após o clique: sair e voltar dentro desse prazo, sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar. Enquanto o link não estiver ativo, os botões apontam para as páginas públicas das lojas.</p>
       <nav class="footer-nav" aria-label="Links do rodapé">
-        <a href="extensao.html">Testar cupons e histórico de preço</a>
+        <a href="#feed">Ofertas e cupons</a>
+        <a href="#buscar">Buscar uma loja</a>
+        <a href="extensao.html">Testar cupons pra você</a>
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
-        <a href="#buscar">Buscar uma loja</a>
       </nav>
     </div>
   </footer>
 
   <nav class="bottom-nav" aria-label="Navegação principal do celular">
-    <a class="bottom-nav-item" href="#buscar" data-nav="buscar" aria-current="page" aria-label="Buscar loja">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-      <span>Buscar</span>
+    <a class="bottom-nav-item" href="#buscar" data-nav="buscar" aria-current="page" aria-label="Início">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5M6 10v9.5h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span>Início</span>
+    </a>
+    <a class="bottom-nav-item" href="#feed" data-nav="feed" aria-label="Ofertas e cupons">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h9l5 5-9 9-5-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="8.5" cy="10.5" r="1.6" fill="currentColor"></circle></svg>
+      <span>Ofertas</span>
     </a>
     <a class="bottom-nav-item" href="#suas-lojas" data-nav="suas-lojas" aria-label="Suas lojas">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
       <span>Suas lojas</span>
     </a>
-    <button type="button" class="bottom-nav-item bottom-nav-add" id="bottom-colar-btn" aria-label="Colar link de um produto">
-      <span class="bottom-nav-add-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-      </span>
-      <span>Colar link</span>
-    </button>
-    <a class="bottom-nav-item" href="#seus-produtos" data-nav="produtos" aria-label="Seus produtos">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
-      <span>Produtos</span>
+    <a class="bottom-nav-item" href="#lojas" data-nav="lojas" aria-label="Lojas em destaque">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5 5.6 4.5h12.8l1.1 5a3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-2.2-1.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M5.5 13v6.5h13V13M9.5 19.5v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      <span>Lojas</span>
     </a>
     <button type="button" class="bottom-nav-item theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>

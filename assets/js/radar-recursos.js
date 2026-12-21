@@ -103,7 +103,7 @@
       linhas.push("");
       linhas.push("Cupons para testar no carrinho (um de cada vez):");
       comCodigo.forEach(function (c) {
-        var selo = c.status === "confirmado" ? "confirmado" : "candidato não testado";
+        var selo = c.status === "confirmado" ? "confirmado na loja" : "não testado ainda";
         var linha = "- " + c.codigo + " (" + selo + (c.desconto ? ", " + c.desconto : "") + ")";
         if (c.validade) linha += " — validade: " + c.validade;
         linhas.push(linha);

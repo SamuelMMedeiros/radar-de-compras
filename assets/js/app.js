@@ -1,10 +1,11 @@
 /* Radar de Compras — app.js
-   Conceito: a pessoa busca a loja pelo nome, confirma se é a loja certa e
-   salva em "Suas lojas" (localStorage deste aparelho). As lojas de
-   data/*.json são o diretório interno de conhecimento do Radar (cupons já
-   verificados), não uma vitrine: elas só aparecem quando a pessoa busca
-   por elas, quando estão salvas nas favoritas, ou no card fixo do
-   Mercado Livre. Sem framework. */
+   Home rica estilo Pelando/Méliuz: destaques do dia, feed de ofertas e
+   cupons e lojas em destaque, tudo dos dados reais de data/*.json.
+   Buscar loja pelo nome e salvar com um toque continua; o Mercado
+   Livre é fixo com link de afiliado; colar link só aparece na seção
+   discreta e opcional "Monitorar preço", no fim da página.
+   Linguagem simples na tela: confirmado na loja / não testado ainda /
+   já venceu. Sem framework. */
 (function () {
   "use strict";
 
@@ -32,23 +33,23 @@
   var ID_MERCADO_LIVRE = "mercado-livre";
 
   var SELOS = {
-    "confirmado": "Confirmado",
-    "candidato": "Candidato não testado",
-    "expirado": "Expirado",
-    "sem-cupom": "Sem cupom confiável"
+    "confirmado": "Confirmado na loja",
+    "candidato": "Não testado ainda",
+    "expirado": "Já venceu",
+    "sem-cupom": "Sem cupom valendo"
   };
   /* Significado curto de cada selo, mostrado junto ao cupom (card e modal).
      Nada aqui promete teste em checkout. */
   var SIGNIFICADO_SELO = {
-    "confirmado": "visto na página oficial da loja na data da conferência",
-    "candidato": "fonte externa, não testado em checkout",
-    "expirado": "validade vencida; mantido só como histórico",
-    "sem-cupom": "nenhum cupom confiável na última conferência"
+    "confirmado": "visto na página oficial da loja",
+    "candidato": "achado fora da loja; pode não funcionar",
+    "expirado": "não tente usar",
+    "sem-cupom": "nenhum cupom valendo na última conferência"
   };
   var TIPOS = {
-    "meu-site": "Meu site",
+    "meu-site": "Loja",
     "marketplace": "Marketplace",
-    "anunciante-instagram": "Anunciante do Instagram"
+    "anunciante-instagram": "Loja"
   };
 
   var estado = {
@@ -62,6 +63,9 @@
        gravar a chave nova, para tentar de novo na próxima visita. */
     migracaoAdiada: false,
     candidatos: [],
+    filtroFeed: "tudo",
+    buscaFeed: "",
+    feedLimite: 18,
     ultimoFoco: null
   };
   if (!Array.isArray(estado.produtos)) estado.produtos = [];
@@ -76,7 +80,10 @@
    "form-link", "link-produto", "colar-link", "achar-cupons", "feedback-link",
    "reserva-manual", "reserva-nome", "reserva-salvar", "reserva-cancelar",
    "seus-produtos", "grade-produtos", "titulo-produtos",
-   "bottom-colar-btn"].forEach(function (id) {
+   "destaques", "trilho-destaques", "grade-feed", "feed-resumo",
+   "feed-vazio", "feed-vazio-texto", "feed-limpar", "feed-mais",
+   "feed-expirados", "trilho-lojas", "filtros-linha",
+   "stat-lojas", "stat-cupons", "stat-ofertas"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -461,7 +468,7 @@
      vira "não informada", sem inventar regra. */
   function resumoCondicoes(condicoes) {
     var original = texto(condicoes);
-    if (!original) return { texto: "Condição não informada pela fonte", vazia: true, generica: false, truncado: false };
+    if (!original) return { texto: "Condição não informada — confira na loja antes de pagar", vazia: true, generica: false, truncado: false };
     var limpo = original.replace(/\s+/g, " ")
       .replace(/,?\s*segundo (?:a fonte|o tecnoblog|fonte)[^.;]*/gi, "")
       .replace(/,?\s*conforme (?:condições|exceções) da campanha/gi, "")
@@ -480,7 +487,7 @@
         (limpo.length < 25 || /^(conferir no carrinho|cupom de criador)/i.test(limpo) ||
          /condição não informada/i.test(original))) {
       return {
-        texto: "Condição não informada pela fonte (cupom divulgado fora da loja, não testado)",
+        texto: "Condição não informada — confira na loja antes de pagar",
         vazia: false, generica: true, truncado: false
       };
     }
@@ -511,6 +518,15 @@
       (noCard && resumo.truncado
         ? '<span class="condicao-hint">Texto completo em “Ver detalhes”.</span>' : "") +
       "</div>";
+  }
+
+  /* Texto da fonte em linguagem simples na tela (o dado guardado não
+     muda): "candidato" vira "não testado ainda". */
+  function textoSimples(valor) {
+    return texto(valor)
+      .replace(/\bcandidatos? não testados?( em checkout)?/gi, "não testado ainda")
+      .replace(/\bcandidato divulgado fora da loja/gi, "divulgado fora da loja")
+      .replace(/\bcandidatos?\b/gi, "não testado ainda");
   }
 
   function fonteHTML(item) {
@@ -786,7 +802,7 @@
       var statusCupom = statusEfetivo(cupom);
       var validos = cuponsValidos(loja).length;
       return '<div class="best">' +
-        '<span class="best-label">' + (statusCupom === "expirado" ? "Último cupom visto" : "Melhor cupom") + "</span>" +
+        '<span class="best-label">' + (statusCupom === "expirado" ? "Cupom que já venceu" : "Melhor cupom") + "</span>" +
         '<span class="best-title">' + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</span>" +
         seloComSignificadoHTML(statusCupom) +
         (cupom.codigo
@@ -799,13 +815,13 @@
         condicaoHTML(cupom, true) +
         cupomMetaHTML(cupom) +
         (validos > 1
-          ? '<span class="best-meta">E mais ' + (validos - 1) + " cupom(ns) em “Ver detalhes”.</span>" : "") +
+          ? '<span class="best-meta">Tem mais cupons em “Ver detalhes”.</span>' : "") +
         (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
-        (statusCupom === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
+        (statusCupom === "expirado" ? '<span class="best-meta">Esse cupom já venceu; fica aqui só para você ver.</span>' : "") +
         "</div>";
     }
     if (oferta) {
-      return '<div class="best"><span class="best-label">Promoção em destaque</span>' +
+      return '<div class="best"><span class="best-label">Promoção</span>' +
         '<span class="best-title">' + esc(oferta.titulo) + "</span>" +
         (oferta.detalhe ? '<span class="best-meta">' + esc(oferta.detalhe) + "</span>" : "") +
         (formatarData(oferta.conferido_em)
@@ -827,9 +843,9 @@
     var tags = "";
     if (opcoes.fixo) tags += '<span class="tag tag-fixo">Sempre no Radar</span>';
     if (loja.diretorio || (opcoes.fixo && !estado.dadosFalharam)) {
-      tags += '<span class="tag">Cupons verificados no Radar</span>';
+      tags += '<span class="tag">Cupons no Radar</span>';
     } else if (estado.dadosCarregados) {
-      tags += '<span class="tag tag-local">Sem cupons verificados ainda</span>';
+      tags += '<span class="tag tag-local">Ainda sem cupons aqui</span>';
     }
     loja.categorias.slice(0, 2).forEach(function (c) {
       tags += '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>";
@@ -838,9 +854,9 @@
     var corpo = destaqueCupomHTML(loja);
     if (!corpo && !opcoes.fixo && estado.dadosCarregados && !loja.diretorio) {
       corpo = '<div class="best"><span class="best-label">Cupons</span>' +
-        '<span class="best-meta">Ainda não há cupons verificados desta loja no Radar. ' +
-        "Se você tiver o link de um produto dela, cole na barra de link que a gente confere.</span>" +
-        '<button type="button" class="btn btn-small" data-colar-link-loja="' + esc(loja.nome) + '">Colar link de um produto dela</button></div>';
+        '<span class="best-meta">Ainda não achamos cupons desta loja. ' +
+        "Quando aparecer um, ele entra aqui sozinho.</span>" +
+        '<button type="button" class="btn btn-small" data-colar-link-loja="' + esc(loja.nome) + '">Monitorar preço de um produto dela</button></div>';
     } else if (!corpo && estado.dadosFalharam && !loja.diretorio) {
       /* Dados não carregaram: nada de "carregando" eterno nem de fingir
          conferência — os links da loja seguem funcionando. */
@@ -850,7 +866,7 @@
     } else if (!corpo && estado.dadosCarregados) {
       var conferido = formatarData(ultimaConferencia(loja));
       corpo = '<div class="best"><span class="best-label">Cupons</span>' +
-        '<span class="best-meta">Nenhum cupom confiável encontrado na última conferência' +
+        '<span class="best-meta">Nenhum cupom valendo na última conferência' +
         (conferido ? " (" + esc(conferido) + ")" : "") + ".</span></div>";
     } else if (!corpo) {
       corpo = '<div class="best"><span class="best-meta">Carregando os cupons do Radar…</span></div>';
@@ -885,6 +901,9 @@
       return cardLojaHTML(loja, {});
     }).join("");
     if (el["suas-lojas-vazio"]) el["suas-lojas-vazio"].hidden = lojas.length > 0;
+    /* Salvar/remover loja muda o filtro "Suas lojas" e os botões
+       "Salvar" do feed: a home acompanha na hora. */
+    renderizarHome();
   }
 
   /* Card fixo do Mercado Livre: sempre visível, mesmo se os dados do
@@ -959,7 +978,9 @@
       (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
       (loja.favorita
         ? '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) + '">Remover das suas lojas</button>'
-        : "") +
+        : loja.diretorio && !ehML && !lojaEstaSalva(loja)
+          ? '<button type="button" class="btn btn-primary" data-favoritar-loja="' + esc(loja.id) + '">' + ICONE_ESTRELA + "Salvar nas suas lojas</button>"
+          : "") +
       "</div>" +
       (ehML ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "");
 
@@ -971,12 +992,12 @@
     } else if (!estado.dadosCarregados) {
       html += '<p class="modal-note">Carregando os cupons do Radar…</p>';
     } else if (loja.diretorio || ehML) {
-      html += '<p class="modal-note">Nenhum cupom confiável encontrado na última conferência. Se aparecer um, ele entra aqui com fonte e data.</p>';
+      html += '<p class="modal-note">Nenhum cupom valendo na última conferência. Se aparecer um, ele entra aqui com a data em que foi conferido.</p>';
     } else {
-      html += '<p class="modal-note">Ainda não há cupons verificados desta loja no Radar. ' +
-        "Quando houver, eles aparecem aqui automaticamente.</p>" +
+      html += '<p class="modal-note">Ainda não achamos cupons desta loja. ' +
+        "Quando aparecer um, ele entra aqui sozinho.</p>" +
         '<div class="detail-actions"><button type="button" class="btn" data-colar-link-loja="' +
-        esc(loja.nome) + '">Colar link de um produto dela</button></div>';
+        esc(loja.nome) + '">Monitorar preço de um produto dela</button></div>';
     }
 
     if (loja.ofertas.length) {
@@ -990,7 +1011,7 @@
       }).join("");
     }
     if (loja.observacao) {
-      html += '<h3>Observação</h3><p class="modal-note">' + esc(loja.observacao) + "</p>";
+      html += '<h3>Observação</h3><p class="modal-note">' + esc(textoSimples(loja.observacao)) + "</p>";
     }
     el["modal-conteudo"].innerHTML = html;
     /* Nome acessível do diálogo vem do h2#modal-titulo (aria-labelledby). */
@@ -1049,16 +1070,16 @@
         normalizar(resumoModal.texto.replace(/[.…\s]+$/, "")) !==
           normalizar(cupom.condicoes.replace(/[.\s]+$/, ""))) {
       partes.push('<p class="detail-meta"><strong>Condições (texto completo da fonte):</strong> ' +
-        esc(cupom.condicoes) + "</p>");
+        esc(textoSimples(cupom.condicoes)) + "</p>");
     }
     partes.push(cupomMetaHTML(cupom));
     var fonte = fonteHTML(cupom);
     if (fonte) partes.push('<p class="detail-meta">' + fonte + "</p>");
     if (status === "candidato") {
-      partes.push('<p class="detail-meta">Cupom candidato: encontrado fora da loja e <strong>não testado</strong>. Pode não funcionar — confira o desconto antes de pagar.</p>');
+      partes.push('<p class="detail-meta">Esse cupom foi achado fora da loja e <strong>ainda não foi testado</strong>. Pode não funcionar — confira o desconto antes de pagar.</p>');
     }
     if (status === "expirado") {
-      partes.push('<p class="detail-meta">Cupom encerrado, mantido só como histórico — não tente usar.</p>');
+      partes.push('<p class="detail-meta">Esse cupom já venceu — não tente usar.</p>');
     }
     if (destino.url && status !== "expirado") {
       partes.push('<div class="detail-actions"><a class="btn btn-small btn-primary" href="' + esc(destino.url) +
@@ -1218,20 +1239,20 @@
     var destino = comCodigoAfiliado(candidato.url);
     var salvo = candidatoJaSalvo(candidato);
     var seloFonte = candidato.fonte === "diretorio"
-      ? '<span class="tag tag-conhecida">Já conhecida no Radar</span>' +
+      ? '<span class="tag tag-conhecida">Já está no Radar</span>' +
         (candidato.cuponsValidos > 0
-          ? '<span class="tag">' + candidato.cuponsValidos + " cupom(ns) aqui</span>"
-          : '<span class="tag">Sem cupom confiável na última conferência</span>')
+          ? '<span class="tag">' + candidato.cuponsValidos + (candidato.cuponsValidos === 1 ? " cupom aqui" : " cupons aqui") + "</span>"
+          : '<span class="tag">Sem cupom valendo agora</span>')
       : candidato.fonte === "dominio-provavel"
-        ? '<span class="tag tag-local">Domínio provável</span>'
-        : '<span class="tag tag-local">Sugestão da busca</span>';
+        ? '<span class="tag tag-local">Endereço provável — confira</span>'
+        : '<span class="tag tag-local">Sugestão da busca — confira</span>';
     var acao;
     if (salvo === "mercado-livre") {
       acao = '<button type="button" class="btn btn-primary" data-ir-mercado-livre="1">Ver no card do Mercado Livre</button>';
     } else if (salvo === "suas-lojas") {
       acao = '<span class="candidato-salvo">' + ICONE_CHECK + "Já está nas suas lojas</span>";
     } else {
-      acao = '<button type="button" class="btn btn-primary" data-confirmar-candidato="' + indice + '">É essa loja</button>';
+      acao = '<button type="button" class="btn btn-primary" data-confirmar-candidato="' + indice + '">Salvar esta loja</button>';
     }
     return '<article class="candidato">' +
       '<div class="candidato-head"><h3>' + esc(candidato.nome) + "</h3>" + seloFonte + "</div>" +
@@ -1255,8 +1276,8 @@
     caixa.hidden = false;
     var html = '<h2 class="resultados-titulo">É alguma destas?</h2>';
     if (estadoBusca.candidatos.length) {
-      html += '<p class="resultados-nota">Confira o endereço (domínio) de cada uma antes de salvar. ' +
-        "Candidato externo é só uma sugestão — o Radar não garante que é a loja oficial.</p>" +
+      html += '<p class="resultados-nota">Confira o endereço de cada uma antes de salvar. ' +
+        "Sugestão da busca pode não ser a loja oficial.</p>" +
         estadoBusca.candidatos.map(candidatoHTML).join("");
     }
     if (estadoBusca.fase === "buscando") {
@@ -1318,9 +1339,9 @@
       if (!dados || !dados.ok) {
         var erro = (dados && dados.erro) || {};
         var mensagem = texto(erro.mensagem) ||
-          "Não consegui buscar agora. Tente de novo ou cole o link da loja aqui embaixo.";
+          "Não consegui buscar agora. Confira o nome da loja e tente de novo.";
         if (candidatosDiretorio.length) {
-          feedbackBusca("Achei no Radar, mas não consegui buscar outras opções agora.", false);
+          feedbackBusca("Achei a loja aqui, mas não consegui procurar outras opções agora.", false);
           renderizarResultados({
             termo: termo, candidatos: candidatosDiretorio, fase: "erro",
             mensagemExtra: mensagem
@@ -1349,15 +1370,15 @@
       var todos = candidatosDiretorio.concat(externos);
       var avisos = lista(dados.avisos).map(texto).filter(Boolean);
       if (!todos.length) {
-        feedbackBusca("Não achei nenhuma loja com esse nome. Confira a escrita ou cole o link da loja aqui embaixo.", true);
+        feedbackBusca("Não achei nenhuma loja com esse nome. Confira a escrita ou salve pelo endereço da loja aqui embaixo.", true);
         esconderResultados();
         abrirManual(true);
         return;
       }
       feedbackBusca(
         todos.length === 1
-          ? "Achei 1 opção. Confira se é a loja certa e toque em “É essa loja”."
-          : "Achei " + todos.length + " opções. Confira o domínio e toque em “É essa loja”.",
+          ? "Achei 1 opção. Confira se é a loja certa e toque em “Salvar esta loja”."
+          : "Achei " + todos.length + " opções. Confira o endereço e toque em “Salvar esta loja”.",
         false);
       renderizarResultados({
         termo: termo, candidatos: todos, fase: "pronto",
@@ -1369,10 +1390,10 @@
         feedbackBusca("Achei no Radar, mas a busca na web falhou agora.", false);
         renderizarResultados({
           termo: termo, candidatos: candidatosDiretorio, fase: "erro",
-          mensagemExtra: "Não consegui falar com a busca. Se não for nenhuma destas, cole o link da loja aqui embaixo."
+          mensagemExtra: "Não consegui falar com a busca. Se não for nenhuma destas, tente de novo daqui a pouco."
         });
       } else {
-        feedbackBusca("Não consegui falar com a busca. Confira sua conexão e tente de novo — ou cole o link da loja aqui embaixo.", true);
+        feedbackBusca("Não consegui falar com a busca. Confira sua conexão e tente de novo.", true);
         esconderResultados();
         abrirManual(true);
       }
@@ -1400,7 +1421,7 @@
     if (exato) {
       /* Casamento exato no diretório: mostra já, sem gastar a busca
          externa. Outras opções ficam sob demanda. */
-      feedbackBusca("Achei no Radar. Confira se é a loja certa e toque em “É essa loja”.", false);
+      feedbackBusca("Achei a loja aqui. Confira se é a certa e toque em “Salvar esta loja”.", false);
       renderizarResultados({
         termo: termo, candidatos: doDiretorio, fase: "pronto", mostrarOutras: true
       });
@@ -1514,8 +1535,8 @@
         return;
       }
       var mensagem = doDiretorio
-        ? doDiretorio.nome + " salva em “Suas lojas” — essa loja já é conhecida no Radar, cupons incluídos."
-        : nome + " salva em “Suas lojas”. Ainda não há cupons verificados dela no Radar.";
+        ? doDiretorio.nome + " salva em “Suas lojas”, já com os cupons dela."
+        : nome + " salva em “Suas lojas”. Ainda não achamos cupons dela.";
       feedbackManual(mensagem, false);
       toast(nome + " salva em “Suas lojas”.");
       el["form-manual"].reset();
@@ -1529,8 +1550,10 @@
     rolarPara(document.getElementById("mercado-livre"));
     focarDepois(document.getElementById("titulo-mercado-livre"));
   }
+  /* Monitorar preço é a única parte que usa link, e fica discreta no
+     fim da página: só rola até lá quando a pessoa pede. */
   function focarBarraLink() {
-    rolarPara(document.getElementById("buscar"));
+    rolarPara(document.getElementById("monitorar-preco"));
     focarDepois(el["link-produto"]);
   }
 
@@ -1538,6 +1561,14 @@
   function tratarClique(e) {
     var copiar = e.target.closest("[data-copiar]");
     if (copiar) { e.stopPropagation(); copiarTexto(copiar.getAttribute("data-copiar")); return; }
+    var favoritar = e.target.closest("[data-favoritar-loja]");
+    if (favoritar) {
+      e.stopPropagation();
+      favoritarLojaDiretorio(favoritar.getAttribute("data-favoritar-loja"));
+      if (!el["modal-backdrop"].hidden) fecharModal();
+      return;
+    }
+    if (e.target.closest("[data-recarregar]")) { window.location.reload(); return; }
     var confirmar = e.target.closest("[data-confirmar-candidato]");
     if (confirmar) {
       confirmarCandidato(Number(confirmar.getAttribute("data-confirmar-candidato")));
@@ -1547,8 +1578,8 @@
     var colarLoja = e.target.closest("[data-colar-link-loja]");
     if (colarLoja) {
       if (!el["modal-backdrop"].hidden) fecharModal();
-      feedbackLink("Cole o link de um produto da " +
-        colarLoja.getAttribute("data-colar-link-loja") + " aqui.", false);
+      feedbackLink("Cole o link do produto da " +
+        colarLoja.getAttribute("data-colar-link-loja") + " para acompanhar o preço.", false);
       focarBarraLink();
       return;
     }
@@ -1601,7 +1632,8 @@
     }
   }
   ["grade-favoritas", "card-mercado-livre", "resultados-busca",
-   "modal-conteudo", "grade-produtos"].forEach(function (id) {
+   "modal-conteudo", "grade-produtos", "grade-feed", "trilho-destaques",
+   "trilho-lojas", "feed-expirados"].forEach(function (id) {
     if (el[id]) el[id].addEventListener("click", tratarClique);
   });
 
@@ -1617,7 +1649,7 @@
       var nome = item.getAttribute("data-nav");
       if (nome === "produtos" && (!el["seus-produtos"] || el["seus-produtos"].hidden)) {
         e.preventDefault();
-        toast("Nenhum produto salvo ainda. Cole o link de um produto para começar.");
+        toast("Você ainda não acompanha nenhum preço. Se quiser, cole o link de um produto em “Monitorar preço”.");
         focarBarraLink();
         return;
       }
@@ -1630,9 +1662,6 @@
       catch (err) { /* file:// sem histórico */ }
     });
   });
-  if (el["bottom-colar-btn"]) {
-    el["bottom-colar-btn"].addEventListener("click", focarBarraLink);
-  }
   if ("IntersectionObserver" in window) {
     var observador = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
@@ -1640,14 +1669,505 @@
         marcarNavAtual(entrada.target.id === "seus-produtos" ? "produtos" : entrada.target.id);
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
-    ["buscar", "suas-lojas", "mercado-livre", "seus-produtos"].forEach(function (id) {
+    ["buscar", "feed", "lojas", "suas-lojas", "mercado-livre", "seus-produtos"].forEach(function (id) {
       var secao = document.getElementById(id);
       if (secao) observador.observe(secao);
     });
   }
 
 
-  /* ---------- barra de link e "Seus produtos" ----------
+  /* ---------- home: destaques, feed de ofertas/cupons e lojas ----------
+     A vitrine volta a pedido do dono: feed estilo Pelando/Méliuz com os
+     dados reais de data/*.json (nada inventado), mantendo buscar loja
+     pelo nome + salvar com um toque, Mercado Livre fixo e, bem discreto
+     no fim da página, monitorar preço pelo link (opcional).
+     Ordenação do feed: confirmado na loja primeiro; dentro do mesmo
+     selo, quem vence logo; depois maior desconto informado pela fonte.
+     Cupom que já venceu sai do feed e fica num bloco de histórico. */
+  var FEED_PAGINA = 18;
+
+  /* Desconto comparável só para ordenar: % vale o número; valor em R$
+     entra numa escala menor (R$ 100 ≈ 20) para não passar na frente de
+     qualquer percentual. Sem desconto informado, zero — nunca inventa. */
+  function valorDesconto(textoDesconto, soPercentual) {
+    var t = normalizar(textoDesconto);
+    if (!t) return 0;
+    var pct = t.match(/(\d+(?:[.,]\d+)?)\s*%/g);
+    if (pct && pct.length) {
+      return Math.max.apply(null, pct.map(function (p) {
+        return parseFloat(p.replace("%", "").replace(",", "."));
+      }));
+    }
+    if (soPercentual) return 0;
+    var reais = /r\$\s*([\d.]+(?:,\d{2})?)/.exec(t);
+    if (reais) {
+      var valor = parseFloat(reais[1].replace(/\./g, "").replace(",", "."));
+      return isFinite(valor) ? Math.min(valor / 5, 60) : 0;
+    }
+    return 0;
+  }
+
+  function itensDoFeed() {
+    var itens = [];
+    estado.diretorio.forEach(function (loja) {
+      loja.cupons.forEach(function (cupom) {
+        itens.push({ tipo: "cupom", loja: loja, cupom: cupom, oferta: null });
+      });
+      loja.ofertas.forEach(function (oferta) {
+        itens.push({ tipo: "oferta", loja: loja, cupom: null, oferta: oferta });
+      });
+    });
+    function selo(item) {
+      return item.tipo === "cupom" ? statusEfetivo(item.cupom) : "oferta";
+    }
+    function ordem(item) {
+      var s = selo(item);
+      return s === "confirmado" ? 0 : s === "expirado" ? 3 : 1;
+    }
+    function dias(item) {
+      if (item.tipo !== "cupom") return 9999;
+      var d = diasAteValidade(item.cupom);
+      return d === null ? 9999 : d;
+    }
+    function desconto(item) {
+      return item.tipo === "cupom"
+        ? valorDesconto(item.cupom.desconto, false)
+        : valorDesconto(item.oferta.titulo, true);
+    }
+    function conferido(item) {
+      return (item.cupom || item.oferta).conferido_em || "";
+    }
+    itens.sort(function (a, b) {
+      return ordem(a) - ordem(b) ||
+        dias(a) - dias(b) ||
+        desconto(b) - desconto(a) ||
+        (conferido(a) < conferido(b) ? 1 : conferido(a) > conferido(b) ? -1 : 0) ||
+        a.loja.nome.localeCompare(b.loja.nome, "pt-BR");
+    });
+    return itens;
+  }
+
+  function lojaEstaSalva(loja) {
+    if (!loja || loja.id === ID_MERCADO_LIVRE) return false;
+    var comoFavorita = normalizarFavorita(favoritaDoDiretorio(loja, "diretorio"));
+    return !!comoFavorita && !!favoritaExistente(comoFavorita);
+  }
+
+  function itemPassaFiltro(item) {
+    var filtro = estado.filtroFeed;
+    var loja = item.loja;
+    if (filtro === "confirmados") {
+      if (!(item.tipo === "cupom" && statusEfetivo(item.cupom) === "confirmado")) return false;
+    } else if (filtro === "vencendo") {
+      if (item.tipo !== "cupom") return false;
+      var dias = diasAteValidade(item.cupom);
+      if (dias === null || dias < 0 || dias > 7) return false;
+    } else if (filtro === "suas-lojas") {
+      if (!lojaEstaSalva(loja)) return false;
+    } else if (filtro !== "tudo") {
+      var categorias = loja.categorias.map(normalizar);
+      if (categorias.indexOf(filtro) < 0) return false;
+    }
+    var termo = normalizar(estado.buscaFeed).trim();
+    if (!termo) return true;
+    var partes = [loja.nome, dominioDeUrl(loja.url),
+      loja.categorias.map(rotuloCategoria).join(" ")];
+    if (item.tipo === "cupom") {
+      partes.push(item.cupom.titulo, item.cupom.codigo || "",
+        item.cupom.desconto || "", item.cupom.condicoes);
+    } else {
+      partes.push(item.oferta.titulo, item.oferta.detalhe);
+    }
+    var textoItem = normalizar(partes.join(" "));
+    return termo.split(/\s+/).every(function (palavra) {
+      return textoItem.indexOf(palavra) >= 0;
+    });
+  }
+
+  function inicialLoja(nome) {
+    var letra = texto(nome).charAt(0).toUpperCase();
+    return letra || "L";
+  }
+  function avatarLojaHTML(loja) {
+    return '<span class="loja-avatar" aria-hidden="true">' + esc(inicialLoja(loja.nome)) + "</span>";
+  }
+  /* Linha da loja no card: nome (abre detalhes) + salvar com um toque. */
+  function lojaLinhaHTML(loja) {
+    var salva = lojaEstaSalva(loja);
+    var ehML = loja.id === ID_MERCADO_LIVRE;
+    return '<div class="feed-loja">' + avatarLojaHTML(loja) +
+      '<button type="button" class="feed-loja-nome" data-detalhes="' + esc(loja.id) + '">' +
+        esc(loja.nome) + "</button>" +
+      (loja.categorias.length
+        ? '<span class="tag">' + esc(rotuloCategoria(loja.categorias[0])) + "</span>" : "") +
+      (ehML ? '<span class="tag tag-fixo">Sempre no Radar</span>'
+        : salva
+          ? '<span class="feed-salva">' + ICONE_CHECK + "Nas suas lojas</span>"
+          : '<button type="button" class="btn btn-small feed-salvar" data-favoritar-loja="' +
+            esc(loja.id) + '" aria-label="Salvar ' + esc(loja.nome) + ' nas suas lojas">' +
+            ICONE_ESTRELA + "Salvar</button>") +
+      "</div>";
+  }
+  /* Botões de saída do card. Mercado Livre sempre pelo link de afiliado
+     (comCodigoAfiliado) e com rel sponsored quando o afiliado entra. */
+  function botoesSaidaHTML(loja, opcoes) {
+    opcoes = opcoes || {};
+    var destino = destinoLoja(loja);
+    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
+    var html = "";
+    if (destinoCupons && destinoCupons.url && !opcoes.semVerCupons) {
+      html += '<a class="btn btn-small btn-cupons" href="' + esc(destinoCupons.url) +
+        '" target="_blank" rel="' + relDe(destinoCupons) + '" aria-label="Ver a página de cupons de ' +
+        esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>";
+    }
+    if (destino.url) {
+      html += '<a class="btn btn-small" href="' + esc(destino.url) +
+        '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>";
+    }
+    html += '<button type="button" class="btn btn-small" data-detalhes="' + esc(loja.id) +
+      '">Detalhes</button>';
+    return html;
+  }
+  function codigoCupomHTML(cupom, status) {
+    if (!cupom.codigo) {
+      return '<span class="best-meta">Sem código para copiar: o desconto é aplicado na página da loja.</span>';
+    }
+    return '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
+      (status !== "expirado"
+        ? '<button type="button" class="btn btn-small btn-primary" data-copiar="' +
+          esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+        : "") + "</span>";
+  }
+
+  function cardFeedCupomHTML(item) {
+    var loja = item.loja;
+    var cupom = item.cupom;
+    var status = statusEfetivo(cupom);
+    var destino = destinoCupom(loja, cupom);
+    var fonte = fonteHTML(cupom);
+    return '<article class="feed-card' + (status === "expirado" ? " is-expirado" : "") + '">' +
+      '<div class="feed-topo">' +
+        '<div class="feed-desconto' + (cupom.desconto ? "" : " is-sem-desconto") + '">' +
+          '<span class="feed-desconto-valor">' + esc(cupom.desconto || "Cupom") + "</span>" +
+          (cupom.desconto ? '<span class="feed-desconto-rotulo">de desconto</span>' : "") +
+        "</div>" +
+        '<div class="feed-cabeca">' + lojaLinhaHTML(loja) +
+          "<h3>" + esc(cupom.titulo) + "</h3>" +
+          seloComSignificadoHTML(status) +
+        "</div>" +
+      "</div>" +
+      codigoCupomHTML(cupom, status) +
+      condicaoHTML(cupom, true) +
+      cupomMetaHTML(cupom) +
+      (fonte ? '<p class="feed-fonte">' + fonte + "</p>" : "") +
+      (loja.id === ID_MERCADO_LIVRE
+        ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+      '<div class="feed-acoes">' +
+        (destino.url && status !== "expirado"
+          ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
+            '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
+          : "") +
+        botoesSaidaHTML(loja, {}) +
+      "</div></article>";
+  }
+
+  function cardFeedOfertaHTML(item) {
+    var loja = item.loja;
+    var oferta = item.oferta;
+    var fonte = fonteHTML(oferta);
+    return '<article class="feed-card">' +
+      '<div class="feed-topo">' +
+        '<div class="feed-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
+          'width="320" height="200" loading="lazy"></div>' +
+        '<div class="feed-cabeca">' + lojaLinhaHTML(loja) +
+          "<h3>" + esc(oferta.titulo) + "</h3>" +
+          '<span class="seal-row"><span class="seal seal-oferta">Promoção</span>' +
+          '<span class="seal-meaning">confira preço e condições na loja</span></span>' +
+        "</div>" +
+      "</div>" +
+      (oferta.detalhe ? '<p class="feed-detalhe">' + esc(oferta.detalhe) + "</p>" : "") +
+      '<span class="cupom-meta"><span><strong>Conferido em:</strong> ' +
+        esc(formatarData(oferta.conferido_em) || "data não informada") + "</span>" +
+        "<span><strong>Validade:</strong> não informada pela fonte</span></span>" +
+      (fonte ? '<p class="feed-fonte">' + fonte + "</p>" : "") +
+      (loja.id === ID_MERCADO_LIVRE
+        ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+      '<div class="feed-acoes">' + botoesSaidaHTML(loja, {}) + "</div></article>";
+  }
+
+  function cardDestaqueHTML(item) {
+    var loja = item.loja;
+    if (item.tipo === "oferta") {
+      return '<article class="destaque-card">' +
+        '<div class="destaque-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
+          'width="320" height="200" loading="lazy">' +
+          '<span class="destaque-badge">Promoção</span></div>' +
+        '<div class="destaque-corpo">' + lojaLinhaHTML(loja) +
+          "<h3>" + esc(item.oferta.titulo) + "</h3>" +
+          (item.oferta.detalhe ? '<p class="feed-detalhe">' + esc(item.oferta.detalhe) + "</p>" : "") +
+          '<div class="feed-acoes">' + botoesSaidaHTML(loja, {}) + "</div>" +
+        "</div></article>";
+    }
+    var cupom = item.cupom;
+    var status = statusEfetivo(cupom);
+    var destino = destinoCupom(loja, cupom);
+    return '<article class="destaque-card">' +
+      '<div class="destaque-media"><img src="assets/img/placeholder.svg?v=20261220r" alt="" ' +
+        'width="320" height="200" loading="lazy">' +
+        (cupom.desconto
+          ? '<span class="destaque-badge">' + esc(cupom.desconto) + "</span>" : "") +
+      "</div>" +
+      '<div class="destaque-corpo">' + lojaLinhaHTML(loja) +
+        "<h3>" + esc(cupom.titulo) + "</h3>" +
+        seloComSignificadoHTML(status) +
+        codigoCupomHTML(cupom, status) +
+        condicaoHTML(cupom, true) +
+        cupomMetaHTML(cupom) +
+        (loja.id === ID_MERCADO_LIVRE
+          ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+        '<div class="feed-acoes">' +
+          (destino.url && status !== "expirado"
+            ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
+              '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
+            : "") +
+          botoesSaidaHTML(loja, {}) +
+        "</div>" +
+      "</div></article>";
+  }
+
+  function cardLojaDestaqueHTML(loja) {
+    var validos = cuponsValidos(loja);
+    var melhor = validos[0] || null;
+    var salva = lojaEstaSalva(loja);
+    return '<article class="loja-card">' +
+      '<div class="loja-card-topo"><span class="loja-avatar loja-avatar-grande" aria-hidden="true">' +
+        esc(inicialLoja(loja.nome)) + "</span>" +
+        '<div class="loja-card-nome"><h3>' + esc(loja.nome) + "</h3>" +
+        '<p class="card-dominio">' + esc(dominioDeUrl(loja.url)) + "</p></div></div>" +
+      (loja.categorias.length
+        ? '<div class="card-tags">' + loja.categorias.slice(0, 2).map(function (c) {
+            return '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>";
+          }).join("") + "</div>" : "") +
+      '<p class="loja-card-meta">' +
+        (validos.length
+          ? validos.length + (validos.length === 1 ? " cupom valendo" : " cupons valendo") +
+            (melhor && melhor.desconto ? " · melhor: " + esc(melhor.desconto) : "")
+          : "Sem cupom valendo na última conferência") +
+        (loja.ofertas.length
+          ? " · " + loja.ofertas.length + (loja.ofertas.length === 1 ? " oferta" : " ofertas")
+          : "") + "</p>" +
+      (melhor ? seloHTML(statusEfetivo(melhor)) : "") +
+      '<div class="feed-acoes">' +
+        (salva
+          ? '<span class="feed-salva">' + ICONE_CHECK + "Nas suas lojas</span>"
+          : '<button type="button" class="btn btn-small btn-primary" data-favoritar-loja="' +
+            esc(loja.id) + '" aria-label="Salvar ' + esc(loja.nome) + ' nas suas lojas">' +
+            ICONE_ESTRELA + "Salvar</button>") +
+        botoesSaidaHTML(loja, {}) +
+      "</div></article>";
+  }
+
+  function favoritarLojaDiretorio(id) {
+    var loja = lojaDiretorioPorId(id);
+    if (!loja) return;
+    var resultado = adicionarFavorita(favoritaDoDiretorio(loja, "diretorio"));
+    if (resultado.resultado === "mercado-livre") { irParaMercadoLivre(); return; }
+    if (resultado.resultado === "ja-estava") {
+      toast(loja.nome + " já está nas suas lojas.");
+    } else if (resultado.resultado === "adicionada") {
+      toast(loja.nome + " salva em “Suas lojas”.");
+    }
+    renderizarHome();
+  }
+
+  function atualizarStats() {
+    var cuponsValendo = 0;
+    var ofertas = 0;
+    estado.diretorio.forEach(function (loja) {
+      cuponsValendo += cuponsValidos(loja).length;
+      ofertas += loja.ofertas.length;
+    });
+    if (el["stat-lojas"]) el["stat-lojas"].textContent = estado.dadosCarregados ? String(estado.diretorio.length) : "–";
+    if (el["stat-cupons"]) el["stat-cupons"].textContent = estado.dadosCarregados ? String(cuponsValendo) : "–";
+    if (el["stat-ofertas"]) el["stat-ofertas"].textContent = estado.dadosCarregados ? String(ofertas) : "–";
+  }
+
+  function renderizarHome() {
+    if (!el["grade-feed"]) return;
+    atualizarStats();
+    var filtrando = estado.filtroFeed !== "tudo" || !!texto(estado.buscaFeed);
+    if (el.destaques) el.destaques.hidden = filtrando;
+
+    if (!estado.dadosCarregados) {
+      var falhou = estado.dadosFalharam;
+      var aviso = falhou
+        ? '<div class="estado"><h3>Não consegui carregar as ofertas agora</h3>' +
+          "<p>Confira sua conexão e tente de novo. Suas lojas salvas continuam aqui neste aparelho.</p>" +
+          '<p><button type="button" class="btn btn-primary" data-recarregar="1">Tentar de novo</button></p></div>'
+        : '<p class="carregando" role="status">Carregando…</p>';
+      if (el["trilho-destaques"]) el["trilho-destaques"].innerHTML = aviso;
+      if (el["trilho-lojas"]) el["trilho-lojas"].innerHTML = aviso;
+      el["grade-feed"].innerHTML = falhou ? aviso : "";
+      if (el["feed-resumo"]) {
+        el["feed-resumo"].textContent = falhou
+          ? "As ofertas não carregaram agora."
+          : "Carregando ofertas e cupons…";
+      }
+      if (el["feed-vazio"]) el["feed-vazio"].hidden = true;
+      if (el["feed-mais"]) el["feed-mais"].hidden = true;
+      if (el["feed-expirados"]) el["feed-expirados"].innerHTML = "";
+      return;
+    }
+
+    var itens = itensDoFeed();
+    var valendo = itens.filter(function (item) {
+      return !(item.tipo === "cupom" && statusEfetivo(item.cupom) === "expirado");
+    });
+    var vencidos = itens.filter(function (item) {
+      return item.tipo === "cupom" && statusEfetivo(item.cupom) === "expirado";
+    });
+
+    /* Destaques: confirmados na loja, vencendo primeiro (a ordenação do
+       feed já faz isso). Se um dia houver poucos, completa com ofertas. */
+    if (!filtrando && el["trilho-destaques"]) {
+      var destaques = valendo.filter(function (item) {
+        return item.tipo === "cupom" && statusEfetivo(item.cupom) === "confirmado";
+      }).slice(0, 8);
+      if (destaques.length < 3) {
+        destaques = destaques.concat(valendo.filter(function (item) {
+          return item.tipo === "oferta";
+        }).slice(0, 3 - destaques.length));
+      }
+      el["trilho-destaques"].innerHTML = destaques.length
+        ? destaques.map(cardDestaqueHTML).join("")
+        : '<p class="carregando">Nenhum cupom confirmado na loja na última conferência. Veja o feed aqui embaixo.</p>';
+      if (el.destaques) el.destaques.hidden = !destaques.length;
+    }
+
+    var filtrados = valendo.filter(itemPassaFiltro);
+    var visiveis = filtrados.slice(0, estado.feedLimite);
+    el["grade-feed"].innerHTML = visiveis.map(function (item) {
+      return item.tipo === "cupom" ? cardFeedCupomHTML(item) : cardFeedOfertaHTML(item);
+    }).join("");
+
+    if (el["feed-resumo"]) {
+      var rotulosFiltro = {
+        "roupas": "de roupas", "eletronicos": "de eletrônicos",
+        "esporte": "de esporte", "marketplace": "de marketplaces",
+        "confirmados": "confirmados na loja", "vencendo": "vencendo em até 7 dias",
+        "suas-lojas": "das suas lojas"
+      };
+      var total = filtrados.length;
+      el["feed-resumo"].textContent =
+        total + (total === 1 ? " oferta ou cupom" : " ofertas e cupons") +
+        (rotulosFiltro[estado.filtroFeed] ? " " + rotulosFiltro[estado.filtroFeed] : "") +
+        (texto(estado.buscaFeed) ? " para “" + texto(estado.buscaFeed) + "”" : "") +
+        ". Confirmado na loja primeiro; depois, quem vence logo. " +
+        "Cupom “não testado ainda” pode não funcionar — confira na loja.";
+    }
+
+    if (el["feed-vazio"]) {
+      el["feed-vazio"].hidden = filtrados.length > 0;
+      if (!filtrados.length && el["feed-vazio-texto"]) {
+        el["feed-vazio-texto"].textContent =
+          estado.filtroFeed === "suas-lojas" && !estado.favoritas.length
+            ? "Você ainda não salvou nenhuma loja. Toque em “Salvar” numa loja em destaque ou busque pelo nome lá em cima."
+            : estado.filtroFeed === "vencendo"
+              ? "Nenhum cupom com validade nos próximos 7 dias na última conferência."
+              : texto(estado.buscaFeed)
+                ? "Nada com “" + texto(estado.buscaFeed) + "” por aqui. Confira a escrita ou veja tudo."
+                : "Tente outra categoria ou veja tudo de novo.";
+      }
+    }
+    if (el["feed-mais"]) {
+      var faltam = filtrados.length - visiveis.length;
+      el["feed-mais"].hidden = faltam <= 0;
+      if (faltam > 0) {
+        el["feed-mais"].textContent = "Mostrar mais ofertas (faltam " + faltam + ")";
+      }
+    }
+
+    var vencidosFiltrados = vencidos.filter(itemPassaFiltro);
+    if (el["feed-expirados"]) {
+      el["feed-expirados"].innerHTML = vencidosFiltrados.length
+        ? '<details class="expirados"><summary>Cupons que já venceram (' +
+          vencidosFiltrados.length + ") — só para você não perder tempo tentando</summary>" +
+          '<div class="feed-grid expirados-grid">' +
+          vencidosFiltrados.map(cardFeedCupomHTML).join("") + "</div></details>"
+        : "";
+    }
+
+    /* Lojas em destaque: no máximo 10 (o Mercado Livre já tem o card
+       fixo dele); o resto a pessoa acha buscando pelo nome. */
+    if (el["trilho-lojas"]) {
+      var lojasDestaque = estado.diretorio
+        .filter(function (loja) { return loja.id !== ID_MERCADO_LIVRE; })
+        .slice()
+        .sort(function (a, b) {
+          function confirmados(loja) {
+            return loja.cupons.filter(function (c) {
+              return statusEfetivo(c) === "confirmado";
+            }).length;
+          }
+          return confirmados(b) - confirmados(a) ||
+            cuponsValidos(b).length - cuponsValidos(a).length ||
+            b.ofertas.length - a.ofertas.length ||
+            a.nome.localeCompare(b.nome, "pt-BR");
+        })
+        .slice(0, 10);
+      el["trilho-lojas"].innerHTML = lojasDestaque.length
+        ? lojasDestaque.map(cardLojaDestaqueHTML).join("")
+        : '<p class="carregando">Nenhuma loja para mostrar agora.</p>';
+    }
+  }
+
+  if (el["filtros-linha"]) {
+    el["filtros-linha"].addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-filtro]");
+      if (!chip) return;
+      estado.filtroFeed = chip.getAttribute("data-filtro");
+      estado.feedLimite = FEED_PAGINA;
+      el["filtros-linha"].querySelectorAll("[data-filtro]").forEach(function (outro) {
+        outro.setAttribute("aria-pressed", outro === chip ? "true" : "false");
+      });
+      renderizarHome();
+    });
+  }
+  if (el["feed-mais"]) {
+    el["feed-mais"].addEventListener("click", function () {
+      estado.feedLimite += FEED_PAGINA;
+      renderizarHome();
+    });
+  }
+  function limparFiltrosFeed() {
+    estado.filtroFeed = "tudo";
+    estado.buscaFeed = "";
+    estado.feedLimite = FEED_PAGINA;
+    if (el["termo-loja"]) el["termo-loja"].value = "";
+    if (el["filtros-linha"]) {
+      el["filtros-linha"].querySelectorAll("[data-filtro]").forEach(function (chip) {
+        chip.setAttribute("aria-pressed",
+          chip.getAttribute("data-filtro") === "tudo" ? "true" : "false");
+      });
+    }
+    renderizarHome();
+  }
+  if (el["feed-limpar"]) el["feed-limpar"].addEventListener("click", limparFiltrosFeed);
+  /* Digitar na busca já filtra o feed; o botão Buscar continua sendo o
+     caminho de procurar a loja pelo nome e salvar com um toque. */
+  if (el["termo-loja"]) {
+    var buscaFeedTimer = null;
+    el["termo-loja"].addEventListener("input", function () {
+      window.clearTimeout(buscaFeedTimer);
+      buscaFeedTimer = window.setTimeout(function () {
+        estado.buscaFeed = texto(el["termo-loja"].value);
+        estado.feedLimite = FEED_PAGINA;
+        renderizarHome();
+      }, 160);
+    });
+  }
+
+  /* ---------- monitorar preço (opcional) e preços acompanhados ----------
      O link colado vai à função do próprio site (POST /.netlify/functions/
      extrair), que lê a página do produto e devolve nome, loja, preço etc.
      O produto encontrado fica salvo só neste aparelho (localStorage,
@@ -1828,7 +2348,7 @@
         ". Toque em “Conferir preço agora” outro dia para ver se subiu ou desceu.</p>");
     }
     partes.push('<p class="produto-nota">O histórico começa quando você cola o link e só ganha ' +
-      "registro novo quando você confere aqui — sem conta, não há monitoramento 24h.</p></div>");
+      "registro novo quando você confere aqui — não é acompanhamento o dia todo.</p></div>");
     return partes.join("");
   }
 
@@ -1937,21 +2457,20 @@
       if (validos.length) {
         cuponsHTML += validos.slice(0, 4).map(function (c) { return cupomProdutoHTML(loja, c); }).join("");
         if (validos.length > 4) {
-          cuponsHTML += '<p class="produto-nota">E mais ' + (validos.length - 4) +
-            " cupom(ns) em “Ver detalhes da loja”.</p>";
+          cuponsHTML += '<p class="produto-nota">Tem mais cupons em “Detalhes da loja”.</p>';
         }
-        cuponsHTML += '<p class="produto-nota">São os cupons já verificados no Radar para esta loja, ' +
-          "confirmados primeiro — não é uma conferência em tempo real dentro da loja.</p>";
+        cuponsHTML += '<p class="produto-nota">São os cupons que o Radar já achou para esta loja, ' +
+          "confirmados na loja primeiro. Confira o desconto antes de pagar.</p>";
       } else {
-        cuponsHTML += '<p class="produto-nota">Nenhum cupom confiável desta loja na última conferência do Radar' +
+        cuponsHTML += '<p class="produto-nota">Nenhum cupom valendo desta loja na última conferência' +
           (loja.cupons.length ? " (os que havia já expiraram)" : "") + ".</p>";
       }
       cuponsHTML += "</div>";
     } else if (favorita) {
       cuponsHTML = '<p class="produto-nota">A <strong>' + esc(favorita.nome) + "</strong> já está nas suas lojas, " +
-        "mas ainda não há cupons verificados dela no Radar.</p>";
+        "mas ainda não achamos cupons dela.</p>";
     } else {
-      cuponsHTML = '<p class="produto-nota">Ainda não há cupons verificados da <strong>' + esc(nomeLoja) +
+      cuponsHTML = '<p class="produto-nota">Ainda não achamos cupons da <strong>' + esc(nomeLoja) +
         "</strong> no Radar. Você pode salvar a loja nas suas lojas para acompanhar.</p>";
     }
 
@@ -1997,7 +2516,7 @@
         (destinoCupons && destinoCupons.url
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
             'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
-        (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes da loja</button>' : "") +
+        (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Detalhes da loja</button>' : "") +
         '<button type="button" class="btn" data-conferir-preco="' + esc(produto.urlLimpa) + '">Conferir preço agora</button>' +
         '<button type="button" class="btn" data-testar-pra-mim="' + esc(produto.urlLimpa) + '">Testar cupons pra mim</button>' +
         (!loja && !favorita && estado.dadosCarregados
@@ -2094,12 +2613,12 @@
     focarDepois(el["titulo-produtos"]);
   }
   function mensagemSucesso(produto, atualizado) {
-    var base = atualizado ? "Produto atualizado em “Seus produtos”. " : "Produto salvo em “Seus produtos”. ";
+    var base = atualizado ? "Preço atualizado em “Preços que acompanho”. " : "Produto salvo em “Preços que acompanho”. ";
     if (!estado.dadosCarregados) return base;
     var loja = lojaDoProduto(produto);
-    if (!loja) return base + "Ainda não há cupons verificados dessa loja no Radar.";
+    if (!loja) return base + "Ainda não achamos cupons dessa loja.";
     var validos = cuponsValidos(loja).length;
-    if (!validos) return base + "A " + loja.nome + " é conhecida no Radar, mas sem cupom confiável na última conferência.";
+    if (!validos) return base + "A " + loja.nome + " está no Radar, mas sem cupom valendo na última conferência.";
     return base + (validos === 1
       ? "Achamos 1 cupom da " + loja.nome + " no Radar, junto do produto."
       : "Achamos " + validos + " cupons da " + loja.nome + " no Radar, junto do produto.");
@@ -2115,7 +2634,7 @@
     }
     enviandoLink = true;
     esconderReserva();
-    feedbackLink("Lendo a página do produto para identificar a loja e os cupons…", false);
+    feedbackLink("Abrindo a página do produto para anotar o preço e achar os cupons da loja…", false);
     if (el["form-link"]) el["form-link"].setAttribute("aria-busy", "true");
     if (el["achar-cupons"]) {
       el["achar-cupons"].disabled = true;
@@ -2166,7 +2685,7 @@
       if (el["form-link"]) el["form-link"].removeAttribute("aria-busy");
       if (el["achar-cupons"]) {
         el["achar-cupons"].disabled = false;
-        el["achar-cupons"].textContent = "Achar cupons";
+        el["achar-cupons"].textContent = "Acompanhar preço";
       }
       if (el["colar-link"]) el["colar-link"].disabled = false;
     });
@@ -2238,6 +2757,7 @@
     renderizarFavoritas();
     renderizarMercadoLivre();
     renderizarProdutos();
+    renderizarHome();
   }
   function carregar() {
     var pedidos = FONTES.map(function (fonte) {
@@ -2279,9 +2799,9 @@
       var maisRecente = atualizacoes[atualizacoes.length - 1];
       if (el["atualizado-em"]) {
         el["atualizado-em"].textContent = !estado.dadosCarregados
-          ? "Não consegui carregar os cupons do Radar agora. Suas lojas e produtos continuam salvos neste aparelho."
+          ? "Não consegui carregar as ofertas agora. Suas lojas continuam salvas neste aparelho."
           : maisRecente
-            ? "Cupons conferidos até " + formatarData(maisRecente) + ". Cada cupom mostra a própria data de conferência."
+            ? "Ofertas e cupons conferidos até " + formatarData(maisRecente) + ". Cada cupom mostra a própria data."
             : "Cada cupom mostra a própria data de conferência.";
       }
       migrarFavoritasAntigas();

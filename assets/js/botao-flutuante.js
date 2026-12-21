@@ -1,9 +1,6 @@
 /* Radar de Compras — botão flutuante do site.
-   Abre um painel rápido (buscar loja, colar link, meus produtos, instalar
-   o botão da loja). Isto roda SÓ nas páginas do Radar: nenhum site pode
-   injetar botão ou código em aba de outro site (same-origin). O
-   equivalente na aba da loja é o bookmarklet "Botão na loja", tocado
-   pela pessoa na própria aba da loja — ver extensao.html. */
+   Atalhos simples: ofertas e cupons, buscar loja, suas lojas e
+   monitorar preço (opcional). Nada técnico, nada para instalar. */
 (function () {
   "use strict";
   if (document.getElementById("radar-flutuante")) return;
@@ -22,11 +19,10 @@
   painel.hidden = true;
 
   var itens = [
+    { rotulo: "Ofertas e cupons", href: prefixo + "#feed" },
     { rotulo: "Buscar uma loja", href: prefixo + "#buscar" },
-    { rotulo: "Colar link de um produto", href: prefixo + "#buscar", acao: "colar-link" },
-    { rotulo: "Meus produtos e histórico de preço", href: prefixo + "#seus-produtos" },
-    { rotulo: "Instalar o botão da loja", href: "extensao.html#botao-na-loja" },
-    { rotulo: "Testar cupons pra mim", href: "extensao.html#testar-pra-mim" }
+    { rotulo: "Suas lojas", href: prefixo + "#suas-lojas" },
+    { rotulo: "Monitorar preço (opcional)", href: prefixo + "#monitorar-preco", acao: "colar-link" }
   ];
   itens.forEach(function (item) {
     var a = document.createElement("a");
