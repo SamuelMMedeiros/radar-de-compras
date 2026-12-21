@@ -2,8 +2,18 @@
 
 Conferência de 2026-12-20 (frente dados/privacidade/documentação) sobre os
 `data/*.json` atuais: dá para reconhecer a loja de um link de produto colado
-na barra da tela inicial casando o domínio do link com o domínio de `url` /
-`url_cupons` de cada loja?
+casando o domínio do link com o domínio de `url` / `url_cupons` de cada loja?
+
+**Papel no conceito atual:** colar link de produto é a **ação secundária**
+do Radar (o fluxo principal é buscar a loja pelo nome, confirmar e
+favoritar — ver [`busca-de-loja.md`](busca-de-loja.md)). Os `data/*.json`
+são o **diretório interno/base de cupons conhecidos**, não uma vitrine: o
+casamento por domínio descrito aqui é o mesmo que faz os cupons aparecerem
+numa favorita e num produto colado quando a loja está na base — e que faz
+uma favorita adicionada por fora do diretório passar a mostrar cupons
+quando a loja entrar na base pela checagem diária. Loja fora do diretório:
+o produto pode até ser extraído, mas não há cupom da base para mostrar, e
+isso não vira selo de "sem cupom confiável" (selo só de loja conferida).
 
 **Resposta curta: sim, para as 19 lojas** — todas têm `url` com domínio
 claro da própria loja. Mas o casamento tem que ser pelo **domínio
@@ -39,7 +49,7 @@ coordenador decidir na implementação.
    destino final, ou pede o link completo — nunca chutar a loja pelo
    encurtador.
 
-## As 19 lojas
+## As 19 lojas do diretório interno (conferência de 2026-12-20)
 
 | Loja | Domínio cadastrado (`url`) | Observação para o casamento |
 | --- | --- | --- |
@@ -74,5 +84,8 @@ coordenador decidir na implementação.
   `br.` na SHEIN; resolver ou recusar link encurtado; tratar `amazon.com`/
   `nike.com` como "loja conhecida de outro país" em vez de desconhecida.
 - O que o site **não** deve prometer sobre a extração está no README
-  (seção "Colar link de produto — limites honestos") e, para o visitante,
-  em `privacidade.html` e `termos.html`.
+  (seção "Limites honestos") e, para o visitante, em `privacidade.html`
+  e `termos.html`. A busca de loja pelo nome (camada externa via função
+  `buscar-loja`) tem desenho e contrato próprios em
+  [`busca-de-loja.md`](busca-de-loja.md); ela não usa este casamento para
+  afirmar oficialidade de candidato externo.

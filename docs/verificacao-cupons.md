@@ -10,6 +10,16 @@ Este processo vale para a checagem diária (~10h30 America/Sao_Paulo, cron
 `cupons-sites-para-compras`), que atualiza o painel "Sites para compras" e os
 JSONs do Radar na mesma rodada.
 
+**Papel no conceito atual (2026-12-20):** os JSONs são o **diretório
+interno/base de cupons conhecidos** do site, não uma vitrine de lojas. A
+pessoa busca a loja, confirma e favorita (ver `docs/busca-de-loja.md`); os
+cupons conferidos por este processo aparecem quando a favorita casa com uma
+loja do diretório pelo domínio — inclusive favorita adicionada por fora do
+diretório, que passa a mostrar cupons quando a loja entrar na base. O
+Mercado Livre é a única loja fixa (afiliado). Este processo de verificação
+não muda com a virada de conceito: ele é justamente o que mantém a base
+confiável.
+
 ## Ordem de fontes (sempre nesta ordem)
 
 Para cada loja/marketplace, procurar nesta ordem e parar na melhor fonte
@@ -35,7 +45,7 @@ rajada e respeitando os Termos de Uso da loja.
 
 ## O que conferir antes de publicar
 
-Nenhum cupom entra no painel nem no site sem conferir, na fonte:
+Nenhum cupom entra no painel nem no diretório do site sem conferir, na fonte:
 
 - **Código** exato (ou, sem código, o título/mecânica da oferta);
 - **Desconto** (percentual ou valor, e teto se houver);
@@ -65,7 +75,7 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
 - **Candidato sempre rotulado "não testado"**: cupom de agregador, notícia ou
   criador aparece como candidato, nunca como garantido.
 - **Sem `condicoes` preenchido, não publica**: nenhum cupom (confirmado ou
-  candidato) entra no painel nem no site com a condição de uso vazia ou
+  candidato) entra no painel nem no diretório do site com a condição de uso vazia ou
   omitida. Ou a condição verificada na fonte, em texto curto e direto em
   pt-BR para o card, ou a declaração explícita de que ela não foi
   informada/verificada na fonte — nunca condição inventada ou vaga
@@ -94,7 +104,7 @@ Nenhum cupom entra no painel nem no site sem conferir, na fonte:
   segmento pode não existir para outro visitante; se entrar, entra como
   candidato com essa condição escrita, nunca como confirmado geral.
 - **Nunca testar em checkout/carrinho com conta de ninguém** — nem a do
-  quem mantém o site, nem de terceiro. "Confirmado" aqui significa "publicado pela loja
+  de quem mantém o site, nem de terceiro. "Confirmado" aqui significa "publicado pela loja
   oficial na data da conferência", não "testado numa compra".
 - **Respeitar bloqueios e ToS**: se a loja bloquear a leitura pública,
   registrar (loja, data, tipo de bloqueio) e seguir para a próxima fonte/loja.
@@ -170,4 +180,27 @@ Limites (não prometer o que não dá):
 - Cupom personalizado por conta/app/segmento não é confirmável para todo mundo: se entrar, entra como candidato com essa condição escrita.
 - Nunca teste cupom em checkout/carrinho com conta de ninguém (nem a de quem mantém o site). "Confirmado" = publicado pela loja oficial na data da conferência, não testado numa compra.
 - Respeite bloqueios e os Termos de Uso das lojas: sem contornar captcha, sem robô de clique, sem raspar em volume. Bloqueou, registra (loja, data, tipo de bloqueio) e segue para a próxima fonte/loja.
+```
+
+## Proposta de ajuste da checagem diária para o novo conceito (não aplicada)
+
+> **Status:** proposta de texto, escrita na virada de conceito de
+> 2026-12-20. **Não foi aplicada ao cron** — quem aplica é o agente
+> principal, com quem mantém o site ciente. Ela complementa o bloco acima:
+> o processo de verificação (fontes, selos, condição obrigatória,
+> validador, ids estáveis, aprovação para push) continua igual; o que muda
+> é o **destino** do que a checagem atualiza. Bloco pronto para colar no
+> corpo do job `cupons-sites-para-compras`, substituindo as menções a
+> vitrine/grade de lojas do site:
+
+```text
+AJUSTE DE CONCEITO — RADAR DE COMPRAS É BUSCA DE LOJA, NÃO VITRINE
+
+O Radar de Compras não tem mais vitrine/grade de lojas para atualizar. O fluxo do site é: a pessoa digita o nome da loja, confirma se é a loja correta e salva como favorita (só no aparelho dela). A única loja fixa é o Mercado Livre (afiliado). Não há aba/seção de lojas prontas para manter, reordenar ou destacar.
+
+Nesta checagem diária, continue atualizando os data/*.json do Radar como DIRETÓRIO INTERNO/base de cupons conhecidos: é essa base que casa por nome/domínio com a loja que a pessoa buscar/favoritar e que fornece os cupons exibidos (selo, condição de uso no card, fonte e data da conferência). O processo de verificação continua o mesmo: fontes oficiais primeiro, "confirmado" só com fonte oficial + data, candidato sempre rotulado não testado, condição de uso obrigatória, vencido vira "expirado" antes do push, ids estáveis sem duplicar, python3 scripts/validar.py verde e push só com aprovação.
+
+Loja nova conferida entra no diretório como qualquer outra: a partir da publicação, quem já tinha essa loja favoritada por fora do diretório passa a ver os cupons dela automaticamente (casamento por domínio) — não é preciso avisar pessoa por pessoa nem mexer em favorita de ninguém (favoritas ficam só no aparelho de cada um e a checagem não tem acesso a elas). Pelo mesmo motivo, não tente descobrir quais lojas os visitantes favoritaram: a base cresce pela conferência das fontes e pelos pedidos de quem mantém o site, não por dado de visitante.
+
+O painel "Sites para compras" continua sendo atualizado na mesma rodada, como visão pessoal/operacional, com o mesmo status de cupom nos dois lugares. Avise só novidade ou mudança relevante (cupom novo, desconto melhorado, loja nova no diretório, status que mudou), sem repetir a mesma oferta e sem anunciar "vitrine atualizada" — o aviso certo é sobre a base de cupons conhecidos.
 ```

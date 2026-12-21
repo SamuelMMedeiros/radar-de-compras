@@ -1,7 +1,10 @@
 /* Radar de Compras — app.js
-   Carrega data/meus-sites.json, data/marketplaces.json e
-   data/anunciantes-instagram.json. Favoritos e itens adicionados pelo
-   usuário ficam só no localStorage deste aparelho. Sem framework. */
+   Conceito: a pessoa busca a loja pelo nome, confirma se é a loja certa e
+   salva em "Suas lojas" (localStorage deste aparelho). As lojas de
+   data/*.json são o diretório interno de conhecimento do Radar (cupons já
+   verificados), não uma vitrine: elas só aparecem quando a pessoa busca
+   por elas, quando estão salvas nas favoritas, ou no card fixo do
+   Mercado Livre. Sem framework. */
 (function () {
   "use strict";
 
@@ -11,12 +14,22 @@
     { url: "data/marketplaces.json", tipoPadrao: "marketplace" },
     { url: "data/anunciantes-instagram.json", tipoPadrao: "anunciante-instagram" }
   ];
-  var LS_FAVORITOS = "radar_favoritos_v1";
-  var LS_LOCAIS = "radar_itens_locais_v1";
+  /* Favoritas no conceito novo: [{nome, dominio, url, urlCupons?,
+     diretorioId?, origem: "diretorio"|"busca"|"manual", adicionadoEm}] —
+     mais cuponsLocais/descricao quando vieram da migração de itens
+     manuais antigos (para não perder cupom guardado pela pessoa). */
+  var LS_FAVORITAS = "radar_lojas_favoritas_v1";
+  /* Chaves do conceito antigo, só para migração na primeira carga.
+     Não são apagadas: ficam como reserva e a migração roda uma vez só
+     (a existência da chave nova, mesmo vazia, marca que já migrou). */
+  var LS_FAVORITOS_ANTIGOS = "radar_favoritos_v1";
+  var LS_LOCAIS_ANTIGOS = "radar_itens_locais_v1";
   var LS_TEMA = "radar_tema_v1";
   /* Produtos colados na barra de link: chave própria, só neste aparelho. */
   var LS_PRODUTOS = "radar-produtos";
   var FUNCAO_EXTRAIR = "/.netlify/functions/extrair";
+  var FUNCAO_BUSCAR_LOJA = "/.netlify/functions/buscar-loja";
+  var ID_MERCADO_LIVRE = "mercado-livre";
 
   var SELOS = {
     "confirmado": "Confirmado",
@@ -39,33 +52,31 @@
   };
 
   var estado = {
-    lojas: [],
+    diretorio: [],
     atualizacoes: [],
-    aba: "todos",
-    busca: "",
-    categoria: "",
-    status: "",
-    ordenacao: "relevancia",
-    favoritos: lerJSON(LS_FAVORITOS, []),
-    locais: lerJSON(LS_LOCAIS, []),
+    favoritas: [],
     produtos: lerJSON(LS_PRODUTOS, []),
     dadosCarregados: false,
+    dadosFalharam: false,
+    /* Migração adiada (dados não carregaram): favoritas em memória sem
+       gravar a chave nova, para tentar de novo na próxima visita. */
+    migracaoAdiada: false,
+    candidatos: [],
     ultimoFoco: null
   };
-  if (!Array.isArray(estado.favoritos)) estado.favoritos = [];
-  if (!Array.isArray(estado.locais)) estado.locais = [];
   if (!Array.isArray(estado.produtos)) estado.produtos = [];
 
   var el = {};
-  ["grade", "estado", "contador", "atualizado-em", "busca", "filtro-categoria",
-   "filtro-status", "filtro-ordenacao", "limpar-filtros", "modal-backdrop", "modal",
-   "modal-conteudo", "modal-fechar", "toast",
-   "form-adicionar", "form-instagram", "feedback-adicionar", "feedback-instagram",
-   "disclosure-afiliado", "add-menu", "bottom-add-btn", "add-sheet-backdrop",
-   "add-sheet", "add-sheet-fechar",
+  ["form-busca-loja", "termo-loja", "buscar-loja-btn", "feedback-busca",
+   "resultados-busca", "manual-toggle", "form-manual", "manual-url",
+   "manual-nome", "feedback-manual",
+   "grade-favoritas", "suas-lojas-vazio", "vazio-buscar", "card-mercado-livre",
+   "atualizado-em", "modal-backdrop", "modal", "modal-conteudo",
+   "modal-fechar", "toast", "disclosure-afiliado",
    "form-link", "link-produto", "colar-link", "achar-cupons", "feedback-link",
    "reserva-manual", "reserva-nome", "reserva-salvar", "reserva-cancelar",
-   "seus-produtos", "grade-produtos", "titulo-produtos"].forEach(function (id) {
+   "seus-produtos", "grade-produtos", "titulo-produtos",
+   "bottom-colar-btn"].forEach(function (id) {
     el[id] = document.getElementById(id);
   });
 
@@ -75,6 +86,9 @@
       var bruto = window.localStorage.getItem(chave);
       return bruto ? JSON.parse(bruto) : padrao;
     } catch (e) { return padrao; }
+  }
+  function chaveExiste(chave) {
+    try { return window.localStorage.getItem(chave) !== null; } catch (e) { return false; }
   }
   function salvarJSON(chave, valor) {
     try { window.localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) { /* sem espaço/permissão: segue sem salvar */ }
@@ -94,17 +108,29 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(valor));
     return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
   }
+  function hojeISO() {
+    var d = new Date();
+    var mes = String(d.getMonth() + 1).padStart(2, "0");
+    var dia = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + mes + "-" + dia;
+  }
+  /* Sem acento e sem caixa: "Renner", "rênner" e "RENNER" casam igual. */
   function normalizar(s) {
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
   function afiliadoAtivo() { return !!urlSegura(CONFIG.mercadoLivreAfiliadoUrl); }
+  function dominioDeUrl(url) {
+    try {
+      return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    } catch (e) { return ""; }
+  }
 
   function toast(mensagem) {
     if (!el.toast) return;
     el.toast.textContent = mensagem;
     el.toast.hidden = false;
     window.clearTimeout(toast._t);
-    toast._t = window.setTimeout(function () { el.toast.hidden = true; }, 2600);
+    toast._t = window.setTimeout(function () { el.toast.hidden = true; }, 3200);
   }
 
   /* ---------- tema ---------- */
@@ -138,8 +164,13 @@
     if (!elemento) return;
     elemento.scrollIntoView({ behavior: movimentoReduzido() ? "auto" : "smooth", block: "start" });
   }
+  function focarDepois(elemento) {
+    window.setTimeout(function () {
+      if (elemento) elemento.focus({ preventScroll: true });
+    }, movimentoReduzido() ? 60 : 480);
+  }
 
-  /* ---------- normalização dos dados ---------- */
+  /* ---------- normalização dos dados do diretório ---------- */
   function normalizarCupom(c) {
     c = c || {};
     var status = ["confirmado", "candidato", "expirado"].indexOf(c.status) >= 0 ? c.status : "candidato";
@@ -166,7 +197,7 @@
       conferido_em: texto(o.conferido_em)
     };
   }
-  function normalizarLoja(l, local, tipoPadrao) {
+  function normalizarLoja(l, tipoPadrao) {
     l = l || {};
     var tipo = TIPOS[l.tipo] ? l.tipo : (TIPOS[tipoPadrao] ? tipoPadrao : "meu-site");
     return {
@@ -178,11 +209,9 @@
       url_cupons: urlSegura(l.url_cupons) || null,
       instagram: texto(l.instagram) || null,
       descricao: texto(l.descricao),
-      favorito_padrao: !!l.favorito_padrao,
       ofertas: lista(l.ofertas).map(normalizarOferta),
       cupons: lista(l.cupons).map(normalizarCupom),
-      observacao: texto(l.observacao) || null,
-      local: !!local
+      observacao: texto(l.observacao) || null
     };
   }
 
@@ -193,12 +222,6 @@
   };
   function rotuloCategoria(c) { return ROTULOS_CATEGORIA[normalizar(c)] || c; }
 
-  function todasAsLojas() {
-    return estado.lojas.concat(estado.locais.map(function (l) { return normalizarLoja(l, true); }));
-  }
-  function ehFavorito(loja) {
-    return estado.favoritos.indexOf(loja.id) >= 0;
-  }
   function diasAteValidade(cupom) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(cupom && cupom.validade));
     if (!m) return null;
@@ -236,6 +259,9 @@
   }
   function cuponsOrdenados(loja) { return loja.cupons.slice().sort(compararCupons); }
   function melhorCupom(loja) { return cuponsOrdenados(loja)[0] || null; }
+  function cuponsValidos(loja) {
+    return cuponsOrdenados(loja).filter(function (c) { return statusEfetivo(c) !== "expirado"; });
+  }
   function ultimaConferencia(loja) {
     var datas = loja.cupons.concat(loja.ofertas)
       .map(function (i) { return i.conferido_em; }).filter(Boolean).sort();
@@ -243,16 +269,21 @@
   }
 
   /* Destino dos botões: todo link do Mercado Livre sai com o código de
-     afiliado de quem mantém o site junto (matt_word = etiqueta, matt_tool = ferramenta,
-     tirados do link que ele enviou e guardados em config.js), preservando
-     a página de destino (cupons, produto, loja). Sem etiqueta configurada,
-     cai para a vitrine de afiliado e, sem ela, para a página pública. */
+     afiliado de quem mantém o site junto (matt_word = etiqueta, matt_tool
+     = ferramenta, guardados em config.js), preservando a página de
+     destino (cupons, produto, loja). Sem etiqueta configurada, cai para
+     a vitrine de afiliado e, sem ela, para a página pública. */
   function ehMercadoLivre(url) {
     try {
       var host = new URL(url).hostname.toLowerCase();
       return host === "mercadolivre.com.br" || host.endsWith(".mercadolivre.com.br") ||
         host === "mercadolibre.com" || host.endsWith(".mercadolibre.com");
     } catch (e) { return false; }
+  }
+  function ehDominioMercadoLivre(dominio) {
+    var d = texto(dominio).toLowerCase().replace(/^www\./, "");
+    return d === "mercadolivre.com.br" || d.endsWith(".mercadolivre.com.br") ||
+      d === "mercadolibre.com" || d.endsWith(".mercadolibre.com");
   }
   function comCodigoAfiliado(url) {
     var destino = urlSegura(url);
@@ -273,15 +304,11 @@
   }
   function destinoCupom(loja, cupom) {
     var url = (cupom && cupom.url_destino) || loja.url_cupons || loja.url;
-    if (loja.id === "mercado-livre" && !url) url = urlSegura(CONFIG.mercadoLivreCuponsUrl);
+    if (loja.id === ID_MERCADO_LIVRE && !url) url = urlSegura(CONFIG.mercadoLivreCuponsUrl);
     return comCodigoAfiliado(url);
   }
-  function destinoLoja(loja) {
-    return comCodigoAfiliado(loja.url);
-  }
-  function destinoCuponsLoja(loja) {
-    return comCodigoAfiliado(loja.url_cupons);
-  }
+  function destinoLoja(loja) { return comCodigoAfiliado(loja.url); }
+  function destinoCuponsLoja(loja) { return comCodigoAfiliado(loja.url_cupons); }
   function relDe(destino) { return destino.afiliado ? "sponsored nofollow noopener noreferrer" : "noopener"; }
   function textoDisclosure() {
     return afiliadoAtivo()
@@ -294,6 +321,7 @@
   var ICONE_ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>';
   var ICONE_COPIAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>';
   var ICONE_EXTERNO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4L11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  var ICONE_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
   function seloHTML(status) {
     return '<span class="seal seal-' + esc(status) + '">' + esc(SELOS[status] || status) + "</span>";
@@ -491,51 +519,289 @@
     return "Fonte: <strong>" + nome + "</strong>" + link;
   }
 
-  /* ---------- renderização dos cards ---------- */
-  function cardHTML(loja) {
-    var status = statusDaLoja(loja);
+
+  /* ---------- diretório interno (lojas conhecidas do Radar) ---------- */
+  /* Domínios que são a mesma loja com endereços diferentes. */
+  var DOMINIOS_ALIAS = [
+    /* Sem "amazon.com": produto da Amazon EUA não recebe cupom brasileiro. */
+    ["shein.com.br", "br.shein.com"],
+    ["mercadolivre.com.br", "mercadolibre.com"]
+  ];
+  function mesmoDominio(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.endsWith("." + b) || b.endsWith("." + a)) return true;
+    return DOMINIOS_ALIAS.some(function (grupo) {
+      function noGrupo(d) {
+        return grupo.some(function (membro) { return d === membro || d.endsWith("." + membro); });
+      }
+      return noGrupo(a) && noGrupo(b);
+    });
+  }
+  function lojaDiretorioPorId(id) {
+    return estado.diretorio.filter(function (l) { return l.id === id; })[0] || null;
+  }
+  /* Casa um domínio com uma loja do diretório (subdomínio conta:
+     especiais.loja.com.br casa com loja.com.br). Desempate: domínio
+     exato primeiro, depois mais cupons não expirados. É este casamento
+     que faz uma favorita de fora passar a mostrar cupons se a loja
+     entrar no diretório depois. */
+  function lojaDiretorioPorDominio(dominio) {
+    var alvo = texto(dominio).toLowerCase().replace(/^www\./, "");
+    if (!alvo) return null;
+    var melhor = null;
+    var melhorPontos = -1;
+    estado.diretorio.forEach(function (loja) {
+      var pontos = -1;
+      [loja.url, loja.url_cupons].forEach(function (url) {
+        var d = dominioDeUrl(url);
+        if (!d || !mesmoDominio(alvo, d)) return;
+        pontos = Math.max(pontos, d === alvo ? 2 : 1);
+      });
+      if (pontos < 0) return;
+      var total = pontos * 100 + cuponsValidos(loja).length;
+      if (total > melhorPontos) { melhorPontos = total; melhor = loja; }
+    });
+    return melhor;
+  }
+  function mercadoLivreDiretorio() { return lojaDiretorioPorId(ID_MERCADO_LIVRE); }
+
+  /* ---------- favoritas ("Suas lojas") ---------- */
+  /* Domínios genéricos (rede social etc.): várias lojas diferentes podem
+     morar neles, então a identidade é a URL inteira, não o domínio. */
+  var DOMINIOS_GENERICOS = ["instagram.com", "facebook.com", "fb.com",
+    "tiktok.com", "youtube.com", "youtu.be", "x.com", "twitter.com",
+    "linktr.ee", "wa.me", "whatsapp.com"];
+  function ehDominioGenerico(dominio) {
+    return DOMINIOS_GENERICOS.some(function (g) {
+      return dominio === g || dominio.endsWith("." + g);
+    });
+  }
+  function normalizarFavorita(bruta) {
+    bruta = bruta || {};
+    var url = urlSegura(bruta.url);
+    if (!url) return null;
+    /* Domínio derivado da própria URL, nunca só do campo gravado. */
+    var dominio = dominioDeUrl(url);
+    if (!dominio) return null;
+    var origem = ["diretorio", "busca", "manual"].indexOf(bruta.origem) >= 0
+      ? bruta.origem : "manual";
+    var favorita = {
+      nome: texto(bruta.nome) || dominio,
+      dominio: dominio,
+      url: url,
+      origem: origem,
+      adicionadoEm: texto(bruta.adicionadoEm) || hojeISO()
+    };
+    var urlCupons = urlSegura(bruta.urlCupons);
+    if (urlCupons) favorita.urlCupons = urlCupons;
+    if (texto(bruta.diretorioId)) favorita.diretorioId = texto(bruta.diretorioId);
+    var cuponsLocais = lista(bruta.cuponsLocais).map(normalizarCupom)
+      .filter(function (c) { return c.codigo || c.titulo !== "Cupom"; });
+    if (cuponsLocais.length) favorita.cuponsLocais = cuponsLocais;
+    if (texto(bruta.descricao)) favorita.descricao = texto(bruta.descricao);
+    return favorita;
+  }
+  function ehMercadoLivreFavorita(favorita) {
+    return !!favorita && (favorita.diretorioId === ID_MERCADO_LIVRE ||
+      ehDominioMercadoLivre(favorita.dominio));
+  }
+  /* Mesma loja? Por id do diretório, por domínio (fora os genéricos) ou
+     pela URL exata. É o que impede duplicar ao favoritar de novo. */
+  function mesmaLoja(a, b) {
+    if (!a || !b) return false;
+    if (a.diretorioId && b.diretorioId && a.diretorioId === b.diretorioId) return true;
+    if (a.dominio && b.dominio && !ehDominioGenerico(a.dominio) &&
+        mesmoDominio(a.dominio, b.dominio)) return true;
+    return a.url === b.url;
+  }
+  function favoritaExistente(nova) {
+    return estado.favoritas.filter(function (f) { return mesmaLoja(f, nova); })[0] || null;
+  }
+  function salvarFavoritas() {
+    salvarJSON(LS_FAVORITAS, estado.favoritas);
+    estado.migracaoAdiada = false;
+  }
+  /* Adiciona sem duplicar. Devolve {resultado: "adicionada"|"ja-estava"|
+     "mercado-livre", favorita}. Mercado Livre nunca entra na lista: ele
+     já tem o card fixo. Se a loja já estava e a nova traz id do
+     diretório que faltava, completa o cadastro existente. */
+  function adicionarFavorita(bruta) {
+    var nova = normalizarFavorita(bruta);
+    if (!nova) return { resultado: "invalida", favorita: null };
+    if (ehMercadoLivreFavorita(nova)) return { resultado: "mercado-livre", favorita: null };
+    var existente = favoritaExistente(nova);
+    if (existente) {
+      var mudou = false;
+      if (!existente.diretorioId && nova.diretorioId) { existente.diretorioId = nova.diretorioId; mudou = true; }
+      if (!existente.urlCupons && nova.urlCupons) { existente.urlCupons = nova.urlCupons; mudou = true; }
+      if (mudou) { salvarFavoritas(); renderizarFavoritas(); }
+      return { resultado: "ja-estava", favorita: existente };
+    }
+    estado.favoritas.unshift(nova);
+    salvarFavoritas();
+    renderizarFavoritas();
+    renderizarProdutos();
+    return { resultado: "adicionada", favorita: nova };
+  }
+  function removerFavorita(alvo) {
+    var antes = estado.favoritas.length;
+    estado.favoritas = estado.favoritas.filter(function (f) { return !mesmaLoja(f, alvo); });
+    if (estado.favoritas.length === antes) return false;
+    salvarFavoritas();
+    renderizarFavoritas();
+    renderizarProdutos();
+    return true;
+  }
+  function favoritaDoDiretorio(loja, origem) {
+    return {
+      nome: loja.nome,
+      dominio: dominioDeUrl(loja.url),
+      url: loja.url,
+      urlCupons: loja.url_cupons || undefined,
+      diretorioId: loja.id,
+      origem: origem || "diretorio",
+      adicionadoEm: hojeISO()
+    };
+  }
+
+  /* Migração do conceito antigo, uma vez só: favoritos por id
+     (radar_favoritos_v1) e itens manuais (radar_itens_locais_v1) viram
+     favoritas. As chaves antigas NÃO são apagadas (reserva), e a chave
+     nova existir — mesmo vazia — marca que já migrou, para uma favorita
+     removida não ressuscitar na próxima visita. Se os dados do
+     diretório não carregaram e há ids antigos para resolver, a migração
+     fica só em memória e tenta de novo na próxima visita, em vez de
+     gravar uma lista incompleta. */
+  function migrarFavoritasAntigas() {
+    if (chaveExiste(LS_FAVORITAS)) {
+      estado.favoritas = lista(lerJSON(LS_FAVORITAS, []))
+        .map(normalizarFavorita).filter(Boolean)
+        .filter(function (f) { return !ehMercadoLivreFavorita(f); });
+      return;
+    }
+    var idsAntigos = lista(lerJSON(LS_FAVORITOS_ANTIGOS, [])).map(texto).filter(Boolean);
+    var locaisAntigos = lista(lerJSON(LS_LOCAIS_ANTIGOS, []));
+    var migradas = [];
+    var naoResolvidos = 0;
+    idsAntigos.forEach(function (id) {
+      if (id === ID_MERCADO_LIVRE) return; /* já é o card fixo */
+      var loja = lojaDiretorioPorId(id);
+      if (!loja) { naoResolvidos += 1; return; }
+      migradas.push(favoritaDoDiretorio(loja, "diretorio"));
+    });
+    locaisAntigos.forEach(function (item) {
+      item = item || {};
+      var url = urlSegura(item.url);
+      if (!url) return;
+      var doDiretorio = lojaDiretorioPorDominio(dominioDeUrl(url));
+      migradas.push({
+        nome: texto(item.nome) || dominioDeUrl(url),
+        dominio: dominioDeUrl(url),
+        url: url,
+        urlCupons: urlSegura(item.url_cupons) || undefined,
+        diretorioId: doDiretorio ? doDiretorio.id : undefined,
+        origem: "manual",
+        adicionadoEm: hojeISO(),
+        cuponsLocais: lista(item.cupons),
+        descricao: texto(item.descricao) || undefined
+      });
+    });
+    /* Dedupe entre migradas (ex.: favorita antiga + item manual da
+       mesma loja) e fora o Mercado Livre. Na duplicada, cupons guardados
+       pela pessoa e descrição são fundidos na que fica — dedupe não pode
+       apagar cupom manual. */
+    estado.favoritas = [];
+    migradas.map(normalizarFavorita).filter(Boolean).forEach(function (f) {
+      if (ehMercadoLivreFavorita(f)) return;
+      var existente = favoritaExistente(f);
+      if (!existente) { estado.favoritas.push(f); return; }
+      lista(f.cuponsLocais).forEach(function (c) {
+        var jaTem = lista(existente.cuponsLocais).some(function (outro) {
+          return outro.codigo && c.codigo &&
+            normalizar(outro.codigo) === normalizar(c.codigo);
+        });
+        if (!jaTem) {
+          existente.cuponsLocais = lista(existente.cuponsLocais).concat([c]);
+        }
+      });
+      if (!existente.descricao && f.descricao) existente.descricao = f.descricao;
+      if (!existente.diretorioId && f.diretorioId) existente.diretorioId = f.diretorioId;
+      if (!existente.urlCupons && f.urlCupons) existente.urlCupons = f.urlCupons;
+    });
+    if (naoResolvidos > 0 && !estado.dadosCarregados) {
+      estado.migracaoAdiada = true;
+      return;
+    }
+    if (naoResolvidos > 0 && estado.dadosFalharam) {
+      /* Parte do diretório não carregou: não grava ainda, tenta depois. */
+      estado.migracaoAdiada = true;
+      return;
+    }
+    salvarFavoritas();
+  }
+
+  /* Loja "montada" para renderizar card/modal: favorita + cupons do
+     diretório casados por diretorioId ou domínio + cupons guardados
+     pela pessoa na migração. */
+  function lojaDaFavorita(favorita) {
+    var diretorio = (favorita.diretorioId && lojaDiretorioPorId(favorita.diretorioId)) ||
+      lojaDiretorioPorDominio(favorita.dominio);
+    var cupons = [];
+    if (diretorio) cupons = cupons.concat(diretorio.cupons);
+    lista(favorita.cuponsLocais).forEach(function (c) {
+      var jaTem = cupons.some(function (outro) {
+        return outro.codigo && c.codigo &&
+          normalizar(outro.codigo) === normalizar(c.codigo);
+      });
+      if (!jaTem) cupons.push(c);
+    });
+    return {
+      id: diretorio ? diretorio.id : "favorita-" + favorita.dominio,
+      nome: favorita.nome,
+      tipo: diretorio ? diretorio.tipo : null,
+      categorias: diretorio ? diretorio.categorias : [],
+      url: favorita.url,
+      url_cupons: favorita.urlCupons || (diretorio ? diretorio.url_cupons : null),
+      instagram: diretorio ? diretorio.instagram : null,
+      descricao: favorita.descricao || (diretorio ? diretorio.descricao : ""),
+      ofertas: diretorio ? diretorio.ofertas : [],
+      cupons: cupons,
+      observacao: diretorio ? diretorio.observacao : null,
+      diretorio: diretorio,
+      favorita: favorita
+    };
+  }
+
+  /* ---------- card de loja (favorita e Mercado Livre fixo) ---------- */
+  function destaqueCupomHTML(loja) {
     var cupom = melhorCupom(loja);
     var oferta = loja.ofertas[0] || null;
-    var conferido = formatarData(ultimaConferencia(loja));
-    var destino = destinoLoja(loja);
-    /* Página de cupons da loja, quando existe: mesmo caminho do modal
-       (destinoCuponsLoja -> comCodigoAfiliado), então o Mercado Livre já
-       sai com o código de afiliado mesmo sem copiar cupom. Sem
-       url_cupons, nenhum botão é renderizado. */
-    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
-    var favorito = ehFavorito(loja);
-
-    var tags = loja.categorias.map(function (c) {
-      return '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>";
-    }).join("");
-    tags += '<span class="tag">' + esc(TIPOS[loja.tipo]) + "</span>";
-    if (loja.local) tags += '<span class="tag tag-local">Adicionado por você (neste aparelho)</span>';
-
-    var destaque = "";
     if (cupom) {
       var dc = destinoCupom(loja, cupom);
       var statusCupom = statusEfetivo(cupom);
-      destaque =
-        '<div class="best">' +
-          '<span class="best-label">' + (statusCupom === "expirado" ? "Último cupom visto" : "Melhor cupom") + "</span>" +
-          '<span class="best-title">' + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</span>" +
-          seloComSignificadoHTML(statusCupom) +
-          (cupom.codigo
-            ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
-              /* Expirado é só histórico: sem botão de copiar nem de usar. */
-              (statusCupom !== "expirado"
-                ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
-                : "") + "</span>"
-            : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
-          condicaoHTML(cupom, true) +
-          cupomMetaHTML(cupom) +
-          (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
-          (statusCupom === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
-          (loja.id === "mercado-livre" ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
+      var validos = cuponsValidos(loja).length;
+      return '<div class="best">' +
+        '<span class="best-label">' + (statusCupom === "expirado" ? "Último cupom visto" : "Melhor cupom") + "</span>" +
+        '<span class="best-title">' + esc(cupom.titulo) + (cupom.desconto ? " — " + esc(cupom.desconto) : "") + "</span>" +
+        seloComSignificadoHTML(statusCupom) +
+        (cupom.codigo
+          ? '<span class="best-code-row"><span class="code">' + esc(cupom.codigo) + "</span>" +
+            /* Expirado é só histórico: sem botão de copiar nem de usar. */
+            (statusCupom !== "expirado"
+              ? '<button type="button" class="btn btn-small" data-copiar="' + esc(cupom.codigo) + '">' + ICONE_COPIAR + "Copiar cupom</button>"
+              : "") + "</span>"
+          : '<span class="best-meta">Sem código: o desconto é aplicado na página da loja.</span>') +
+        condicaoHTML(cupom, true) +
+        cupomMetaHTML(cupom) +
+        (validos > 1
+          ? '<span class="best-meta">E mais ' + (validos - 1) + " cupom(ns) em “Ver detalhes”.</span>" : "") +
+        (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+        (statusCupom === "expirado" ? '<span class="best-meta">Cupom encerrado, mantido só como histórico.</span>' : "") +
         "</div>";
-    } else if (oferta) {
-      destaque =
-        '<div class="best"><span class="best-label">Promoção em destaque</span>' +
+    }
+    if (oferta) {
+      return '<div class="best"><span class="best-label">Promoção em destaque</span>' +
         '<span class="best-title">' + esc(oferta.titulo) + "</span>" +
         (oferta.detalhe ? '<span class="best-meta">' + esc(oferta.detalhe) + "</span>" : "") +
         (formatarData(oferta.conferido_em)
@@ -543,126 +809,219 @@
             "<span><strong>Validade:</strong> não informada pela fonte</span></span>"
           : "") +
         "</div>";
-    } else {
-      destaque = '<div class="best"><span class="best-label">Cupons</span>' +
-        '<span class="best-meta">Nenhum cupom confiável encontrado na última conferência.</span></div>';
+    }
+    return "";
+  }
+
+  function cardLojaHTML(loja, opcoes) {
+    opcoes = opcoes || {};
+    var destino = destinoLoja(loja);
+    /* Página de cupons da loja, quando conhecida: no Mercado Livre já
+       sai com o código de afiliado, mesmo sem copiar cupom. */
+    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
+    var dominio = dominioDeUrl(loja.url);
+    var tags = "";
+    if (opcoes.fixo) tags += '<span class="tag tag-fixo">Sempre no Radar</span>';
+    if (loja.diretorio || (opcoes.fixo && !estado.dadosFalharam)) {
+      tags += '<span class="tag">Cupons verificados no Radar</span>';
+    } else if (estado.dadosCarregados) {
+      tags += '<span class="tag tag-local">Sem cupons verificados ainda</span>';
+    }
+    loja.categorias.slice(0, 2).forEach(function (c) {
+      tags += '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>";
+    });
+
+    var corpo = destaqueCupomHTML(loja);
+    if (!corpo && !opcoes.fixo && estado.dadosCarregados && !loja.diretorio) {
+      corpo = '<div class="best"><span class="best-label">Cupons</span>' +
+        '<span class="best-meta">Ainda não há cupons verificados desta loja no Radar. ' +
+        "Se você tiver o link de um produto dela, cole na barra de link que a gente confere.</span>" +
+        '<button type="button" class="btn btn-small" data-colar-link-loja="' + esc(loja.nome) + '">Colar link de um produto dela</button></div>';
+    } else if (!corpo && estado.dadosFalharam && !loja.diretorio) {
+      /* Dados não carregaram: nada de "carregando" eterno nem de fingir
+         conferência — os links da loja seguem funcionando. */
+      corpo = '<div class="best"><span class="best-label">Cupons</span>' +
+        '<span class="best-meta">Não consegui carregar os cupons do Radar agora. ' +
+        "Os links da loja aqui embaixo continuam funcionando.</span></div>";
+    } else if (!corpo && estado.dadosCarregados) {
+      var conferido = formatarData(ultimaConferencia(loja));
+      corpo = '<div class="best"><span class="best-label">Cupons</span>' +
+        '<span class="best-meta">Nenhum cupom confiável encontrado na última conferência' +
+        (conferido ? " (" + esc(conferido) + ")" : "") + ".</span></div>";
+    } else if (!corpo) {
+      corpo = '<div class="best"><span class="best-meta">Carregando os cupons do Radar…</span></div>';
     }
 
-    return '<article class="card" data-loja-id="' + esc(loja.id) + '">' +
+    return '<article class="card' + (opcoes.fixo ? " card-ml" : "") + '" data-card-loja="' + esc(loja.id) + '">' +
       '<div class="card-head"><h3>' + esc(loja.nome) + "</h3>" +
-      '<button type="button" class="fav-btn" data-favorito="' + esc(loja.id) + '" aria-pressed="' + (favorito ? "true" : "false") + '" ' +
-      'aria-label="' + (favorito ? "Remover " : "Favoritar ") + esc(loja.nome) + '">' + ICONE_ESTRELA + "</button></div>" +
-      '<div class="card-tags">' + tags + "</div>" +
+      (opcoes.fixo ? "" :
+        '<span class="fav-marca" aria-hidden="true">' + ICONE_ESTRELA + "</span>") +
+      "</div>" +
+      (dominio ? '<p class="card-dominio">' + esc(dominio) + "</p>" : "") +
+      (tags ? '<div class="card-tags">' + tags + "</div>" : "") +
       (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
-      destaque +
-      (cupom ? "" :
-        '<div class="best-meta">' + seloHTML(status) +
-          (conferido ? ' <span>Conferido em ' + esc(conferido) + "</span>" : "") + "</div>") +
+      corpo +
+      (opcoes.fixo ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
       '<div class="card-foot">' +
         '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes</button>' +
         (destinoCupons && destinoCupons.url
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
             'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
         (destino.url ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
-        (loja.local ? '<button type="button" class="btn btn-danger" data-remover-local="' + esc(loja.id) + '">Remover</button>' : "") +
+        (opcoes.fixo ? "" :
+          '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) + '" ' +
+          'aria-label="Remover ' + esc(loja.nome) + ' das suas lojas">Remover</button>') +
       "</div></article>";
   }
 
-  function aplicarFiltros(lojas) {
-    var busca = normalizar(estado.busca);
-    return lojas.filter(function (loja) {
-      if (estado.aba === "favoritos" && !ehFavorito(loja)) return false;
-      if (estado.aba !== "todos" && estado.aba !== "favoritos" && loja.tipo !== estado.aba) return false;
-      if (estado.categoria && loja.categorias.map(normalizar).indexOf(normalizar(estado.categoria)) < 0) return false;
-      if (estado.status === "sem-cupom" && loja.cupons.length > 0) return false;
-      if (estado.status && estado.status !== "sem-cupom" &&
-          !loja.cupons.some(function (c) { return statusEfetivo(c) === estado.status; })) return false;
-      if (busca) {
-        var alvo = normalizar([loja.nome, loja.descricao, loja.instagram || "", loja.categorias.join(" "),
-          TIPOS[loja.tipo],
-          loja.cupons.map(function (c) {
-            return (c.codigo || "") + " " + c.titulo + " " + c.condicoes + " " +
-              chipsCondicao(c.condicoes).map(function (chip) { return chip.rotulo; }).join(" ");
-          }).join(" "),
-          loja.ofertas.map(function (o) { return o.titulo; }).join(" ")
-        ].join(" "));
-        if (alvo.indexOf(busca) < 0) return false;
-      }
-      return true;
-    });
+  function renderizarFavoritas() {
+    if (!el["grade-favoritas"]) return;
+    var lojas = estado.favoritas.map(lojaDaFavorita);
+    el["grade-favoritas"].innerHTML = lojas.map(function (loja) {
+      return cardLojaHTML(loja, {});
+    }).join("");
+    if (el["suas-lojas-vazio"]) el["suas-lojas-vazio"].hidden = lojas.length > 0;
   }
 
-  function ordenarLojas(lojas) {
-    var ordemLoja = { confirmado: 0, candidato: 1, "sem-cupom": 2, expirado: 3 };
-    function validadeProxima(loja) {
-      var dias = loja.cupons
-        .filter(function (c) { return statusEfetivo(c) !== "expirado"; })
-        .map(diasAteValidade).filter(function (d) { return d !== null; })
-        .sort(function (a, b) { return a - b; });
-      return dias.length ? dias[0] : null;
+  /* Card fixo do Mercado Livre: sempre visível, mesmo se os dados do
+     diretório falharem (aí entram só os links do config, com afiliado). */
+  function lojaMercadoLivre() {
+    var diretorio = mercadoLivreDiretorio();
+    if (diretorio) {
+      var loja = normalizarLoja(diretorio, "marketplace");
+      loja.diretorio = diretorio;
+      loja.favorita = null;
+      return loja;
     }
-    return lojas.slice().sort(function (a, b) {
-      var va = validadeProxima(a);
-      var vb = validadeProxima(b);
-      if (estado.ordenacao === "nome") return a.nome.localeCompare(b.nome, "pt-BR");
-      if (estado.ordenacao === "conferencia") {
-        var ca = ultimaConferencia(a);
-        var cb = ultimaConferencia(b);
-        if (ca !== cb) return ca < cb ? 1 : -1;
-        return a.nome.localeCompare(b.nome, "pt-BR");
-      }
-      if (estado.ordenacao === "validade") {
-        if (va !== null && vb !== null && va !== vb) return va - vb;
-        if (va !== null && vb === null) return -1;
-        if (va === null && vb !== null) return 1;
-      }
-      /* Relevância (padrão): confirmado primeiro, candidato continua
-         visível logo depois, sem cupom e só-expirado por último;
-         desempate pela validade mais próxima e pelo nome. */
-      var d = ordemLoja[statusDaLoja(a)] - ordemLoja[statusDaLoja(b)];
-      if (d !== 0) return d;
-      if (va !== null && vb !== null && va !== vb) return va - vb;
-      if (va !== null && vb === null) return -1;
-      if (va === null && vb !== null) return 1;
-      return a.nome.localeCompare(b.nome, "pt-BR");
-    });
+    return {
+      id: ID_MERCADO_LIVRE,
+      nome: "Mercado Livre",
+      tipo: "marketplace",
+      categorias: [],
+      url: "https://www.mercadolivre.com.br/",
+      url_cupons: urlSegura(CONFIG.mercadoLivreCuponsUrl) || "https://www.mercadolivre.com.br/cupons",
+      instagram: null,
+      descricao: "",
+      ofertas: [],
+      cupons: [],
+      observacao: null,
+      diretorio: null,
+      favorita: null
+    };
   }
-
-  function renderizar() {
-    var todas = todasAsLojas();
-    var visiveis = ordenarLojas(aplicarFiltros(todas));
-    if (el.contador) {
-      el.contador.textContent = visiveis.length === 1
-        ? "1 loja encontrada"
-        : visiveis.length + " lojas encontradas";
-    }
-    if (!visiveis.length) {
-      el.grade.innerHTML = "";
-      el.estado.hidden = false;
-      el.estado.innerHTML = estado.aba === "favoritos"
-        ? "<h3>Nenhum favorito ainda</h3><p>Toque na estrela de uma loja para ela aparecer aqui. Os favoritos ficam salvos neste aparelho.</p>"
-        : "<h3>Nada por aqui com esses filtros</h3><p>Tente outra busca ou limpe os filtros para ver todas as lojas.</p>";
-      return;
-    }
-    el.estado.hidden = true;
-    el.grade.innerHTML = visiveis.map(cardHTML).join("");
-  }
-
-  function preencherCategorias() {
-    if (!el["filtro-categoria"]) return;
-    var vistas = {};
-    todasAsLojas().forEach(function (loja) {
-      loja.categorias.forEach(function (c) { vistas[c] = true; });
-    });
-    var atual = el["filtro-categoria"].value;
-    var opcoes = Object.keys(vistas).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
-    el["filtro-categoria"].innerHTML = '<option value="">Todas as categorias</option>' +
-      opcoes.map(function (c) { return '<option value="' + esc(c) + '">' + esc(rotuloCategoria(c)) + "</option>"; }).join("");
-    el["filtro-categoria"].value = opcoes.indexOf(atual) >= 0 ? atual : "";
-    if (el["filtro-categoria"].value !== estado.categoria) estado.categoria = el["filtro-categoria"].value;
+  function renderizarMercadoLivre() {
+    if (!el["card-mercado-livre"]) return;
+    el["card-mercado-livre"].innerHTML = cardLojaHTML(lojaMercadoLivre(), { fixo: true });
   }
 
   /* ---------- modal de detalhes ---------- */
+  function lojaParaDetalhes(id) {
+    if (id === ID_MERCADO_LIVRE) return lojaMercadoLivre();
+    var favorita = estado.favoritas.filter(function (f) {
+      return lojaDaFavorita(f).id === id;
+    })[0];
+    if (favorita) return lojaDaFavorita(favorita);
+    var diretorio = lojaDiretorioPorId(id);
+    if (diretorio) {
+      var loja = normalizarLoja(diretorio, diretorio.tipo);
+      loja.diretorio = diretorio;
+      loja.favorita = null;
+      return loja;
+    }
+    return null;
+  }
+
+  function abrirDetalhes(id) {
+    var loja = lojaParaDetalhes(id);
+    if (!loja || !el["modal-conteudo"]) return;
+    var destino = destinoLoja(loja);
+    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
+    var dominio = dominioDeUrl(loja.url);
+    var ehML = loja.id === ID_MERCADO_LIVRE;
+    var html = "<h2 id=\"modal-titulo\">" + esc(loja.nome) + "</h2>" +
+      (dominio ? '<p class="card-dominio">' + esc(dominio) + "</p>" : "") +
+      '<div class="card-tags">' +
+      (ehML ? '<span class="tag tag-fixo">Sempre no Radar</span>' : "") +
+      loja.categorias.map(function (c) { return '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>"; }).join("") +
+      (loja.tipo && TIPOS[loja.tipo] ? '<span class="tag">' + esc(TIPOS[loja.tipo]) + "</span>" : "") +
+      "</div>" +
+      (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
+      (loja.cupons.length ? "<p>" + seloComSignificadoHTML(statusDaLoja(loja)) + "</p>" : "") +
+      '<div class="detail-actions">' +
+      (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
+      (destinoCupons && destinoCupons.url
+        ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
+          'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Página de cupons da loja</a>" : "") +
+      (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
+      (loja.favorita
+        ? '<button type="button" class="btn btn-danger" data-remover-favorita="' + esc(loja.favorita.url) + '">Remover das suas lojas</button>'
+        : "") +
+      "</div>" +
+      (ehML ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "");
+
+    html += "<h3>Cupons</h3>";
+    if (loja.cupons.length) {
+      html += cuponsOrdenados(loja).map(function (c) { return cupomDetalheHTML(loja, c); }).join("");
+    } else if (!estado.dadosCarregados && estado.dadosFalharam) {
+      html += '<p class="modal-note">Não consegui carregar os cupons do Radar agora. Os links da loja acima continuam funcionando.</p>';
+    } else if (!estado.dadosCarregados) {
+      html += '<p class="modal-note">Carregando os cupons do Radar…</p>';
+    } else if (loja.diretorio || ehML) {
+      html += '<p class="modal-note">Nenhum cupom confiável encontrado na última conferência. Se aparecer um, ele entra aqui com fonte e data.</p>';
+    } else {
+      html += '<p class="modal-note">Ainda não há cupons verificados desta loja no Radar. ' +
+        "Quando houver, eles aparecem aqui automaticamente.</p>" +
+        '<div class="detail-actions"><button type="button" class="btn" data-colar-link-loja="' +
+        esc(loja.nome) + '">Colar link de um produto dela</button></div>';
+    }
+
+    if (loja.ofertas.length) {
+      html += "<h3>Promoções</h3>" + loja.ofertas.map(function (oferta) {
+        var fonte = fonteHTML(oferta);
+        return '<div class="detail-item"><h4>' + esc(oferta.titulo) + "</h4>" +
+          (oferta.detalhe ? '<p class="detail-meta">' + esc(oferta.detalhe) + "</p>" : "") +
+          (oferta.conferido_em ? '<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</p>" +
+            '<p class="detail-meta"><strong>Validade:</strong> não informada pela fonte</p>' : "") +
+          (fonte ? '<p class="detail-meta">' + fonte + "</p>" : "") + "</div>";
+      }).join("");
+    }
+    if (loja.observacao) {
+      html += '<h3>Observação</h3><p class="modal-note">' + esc(loja.observacao) + "</p>";
+    }
+    el["modal-conteudo"].innerHTML = html;
+    /* Nome acessível do diálogo vem do h2#modal-titulo (aria-labelledby). */
+    estado.ultimoFoco = document.activeElement;
+    el["modal-backdrop"].hidden = false;
+    document.body.style.overflow = "hidden";
+    el["modal-fechar"].focus();
+  }
+
+  function fecharModal() {
+    el["modal-backdrop"].hidden = true;
+    document.body.style.overflow = "";
+    if (estado.ultimoFoco && estado.ultimoFoco.focus) estado.ultimoFoco.focus();
+  }
+
+  if (el["modal-fechar"]) el["modal-fechar"].addEventListener("click", fecharModal);
+  if (el["modal-backdrop"]) {
+    el["modal-backdrop"].addEventListener("click", function (e) {
+      if (e.target === el["modal-backdrop"]) fecharModal();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!el["modal-backdrop"] || el["modal-backdrop"].hidden) return;
+    if (e.key === "Escape") { fecharModal(); return; }
+    if (e.key === "Tab") {
+      var focaveis = el.modal.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focaveis.length) return;
+      var primeiro = focaveis[0];
+      var ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    }
+  });
+
   function cupomDetalheHTML(loja, cupom) {
     var destino = destinoCupom(loja, cupom);
     var status = statusEfetivo(cupom);
@@ -708,83 +1067,6 @@
     return partes.join("");
   }
 
-  function abrirDetalhes(id) {
-    var loja = todasAsLojas().filter(function (l) { return l.id === id; })[0];
-    if (!loja || !el["modal-conteudo"]) return;
-    var destino = destinoLoja(loja);
-    var destinoCupons = loja.url_cupons ? destinoCuponsLoja(loja) : null;
-    var favorito = ehFavorito(loja);
-    var html = "<h2 id=\"modal-titulo\">" + esc(loja.nome) + "</h2>" +
-      '<div class="card-tags">' +
-      loja.categorias.map(function (c) { return '<span class="tag">' + esc(rotuloCategoria(c)) + "</span>"; }).join("") +
-      '<span class="tag">' + esc(TIPOS[loja.tipo]) + "</span>" +
-      (loja.local ? '<span class="tag tag-local">Adicionado por você (neste aparelho)</span>' : "") +
-      "</div>" +
-      (loja.descricao ? '<p class="card-desc">' + esc(loja.descricao) + "</p>" : "") +
-      "<p>" + seloComSignificadoHTML(statusDaLoja(loja)) + "</p>" +
-      '<div class="detail-actions">' +
-      (destino.url ? '<a class="btn btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '">' + ICONE_EXTERNO + "Ir para a loja</a>" : "") +
-      (destinoCupons && destinoCupons.url
-        ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
-          'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Página de cupons da loja</a>" : "") +
-      (loja.instagram ? '<span class="detail-meta">Instagram: <strong>' + esc(loja.instagram) + "</strong></span>" : "") +
-      '<button type="button" class="btn" data-favorito="' + esc(loja.id) + '" aria-pressed="' + (favorito ? "true" : "false") + '">' +
-        ICONE_ESTRELA + (favorito ? "Favoritado" : "Favoritar") + "</button>" +
-      (loja.local ? '<button type="button" class="btn btn-danger" data-remover-local="' + esc(loja.id) + '">Remover do meu aparelho</button>' : "") +
-      "</div>";
-
-    html += "<h3>Cupons</h3>";
-    html += loja.cupons.length
-      ? cuponsOrdenados(loja).map(function (c) { return cupomDetalheHTML(loja, c); }).join("")
-      : '<p class="modal-note">Nenhum cupom confiável encontrado na última conferência. Se aparecer um, ele entra aqui com fonte e data.</p>';
-
-    if (loja.ofertas.length) {
-      html += "<h3>Promoções</h3>" + loja.ofertas.map(function (oferta) {
-        var fonte = fonteHTML(oferta);
-        return '<div class="detail-item"><h4>' + esc(oferta.titulo) + "</h4>" +
-          (oferta.detalhe ? '<p class="detail-meta">' + esc(oferta.detalhe) + "</p>" : "") +
-          (oferta.conferido_em ? '<p class="detail-meta"><strong>Conferido em:</strong> ' + esc(formatarData(oferta.conferido_em)) + "</p>" +
-            '<p class="detail-meta"><strong>Validade:</strong> não informada pela fonte</p>' : "") +
-          (fonte ? '<p class="detail-meta">' + fonte + "</p>" : "") + "</div>";
-      }).join("");
-    }
-    if (loja.observacao) {
-      html += '<h3>Observação</h3><p class="modal-note">' + esc(loja.observacao) + "</p>";
-    }
-    el["modal-conteudo"].innerHTML = html;
-    /* Nome acessível do diálogo vem do h2#modal-titulo (aria-labelledby). */
-    estado.ultimoFoco = document.activeElement;
-    el["modal-backdrop"].hidden = false;
-    document.body.style.overflow = "hidden";
-    el["modal-fechar"].focus();
-  }
-
-  function fecharModal() {
-    el["modal-backdrop"].hidden = true;
-    document.body.style.overflow = "";
-    if (estado.ultimoFoco && estado.ultimoFoco.focus) estado.ultimoFoco.focus();
-  }
-
-  if (el["modal-fechar"]) el["modal-fechar"].addEventListener("click", fecharModal);
-  if (el["modal-backdrop"]) {
-    el["modal-backdrop"].addEventListener("click", function (e) {
-      if (e.target === el["modal-backdrop"]) fecharModal();
-    });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (el["modal-backdrop"].hidden) return;
-    if (e.key === "Escape") { fecharModal(); return; }
-    if (e.key === "Tab") {
-      var focaveis = el.modal.querySelectorAll(
-        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      if (!focaveis.length) return;
-      var primeiro = focaveis[0];
-      var ultimo = focaveis[focaveis.length - 1];
-      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
-      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
-    }
-  });
-
   /* ---------- copiar cupom ---------- */
   function copiarTexto(textoCopiar) {
     function sucesso() { toast("Cupom " + textoCopiar + " copiado."); }
@@ -810,33 +1092,463 @@
     } catch (e) { falha(); }
   }
 
-  /* ---------- interações da grade e do modal ---------- */
+
+  /* ---------- busca de loja pelo nome ----------
+     1) Casa no diretório interno (nome, apelido, domínio, Instagram),
+        sem acento/caixa. Candidato do diretório já traz os cupons.
+     2) Candidatos externos vêm da função buscar-loja. Se houve casamento
+        exato no diretório, a função NÃO é chamada de cara: aparece um
+        botão "Ver outras opções na web" (sob demanda). Sem casamento
+        exato, chama direto. Domínio já mostrado nunca se repete. */
+  var APELIDOS = {
+    "mercado-livre": ["mercado livre", "mercadolivre"],
+    "magalu": ["magazine luiza", "magalu"],
+    "alpha-co": ["alpha"],
+    "lojas-renner": ["renner"],
+    "nike-brasil": ["nike"],
+    "berzerk-oversized": ["berzerk"],
+    "casas-bahia": ["casas bahia"],
+    "amazon-brasil": ["amazon"],
+    "shein-brasil": ["shein"],
+    "samsung-brasil": ["samsung"],
+    "insider-store": ["insider"],
+    "black-dragon-esporte": ["black dragon"]
+  };
+  function tokensDe(s) {
+    return normalizar(s).split(/[^a-z0-9]+/).filter(Boolean);
+  }
+  function pontuarDiretorio(loja, termoNorm) {
+    var nome = normalizar(loja.nome);
+    var idEspacos = normalizar(loja.id).replace(/-/g, " ");
+    var dominio = dominioDeUrl(loja.url);
+    var baseDominio = dominio.split(".")[0];
+    var apelidos = APELIDOS[loja.id] || [];
+    if (termoNorm === nome || termoNorm === idEspacos ||
+        termoNorm === dominio || termoNorm === baseDominio ||
+        apelidos.indexOf(termoNorm) >= 0) return 100;
+    var tokensNome = tokensDe(loja.nome);
+    var tokensTermo = tokensDe(termoNorm);
+    if (tokensTermo.length === 1 && tokensNome.indexOf(tokensTermo[0]) >= 0) return 85;
+    if (tokensTermo.length > 1 &&
+        tokensTermo.every(function (t) { return tokensNome.indexOf(t) >= 0; })) return 85;
+    var instagram = normalizar(loja.instagram || "").replace(/^@/, "");
+    if (instagram && termoNorm === instagram) return 85;
+    if (nome.indexOf(termoNorm) === 0 || baseDominio.indexOf(termoNorm.replace(/\s+/g, "")) === 0) return 60;
+    if (nome.indexOf(termoNorm) >= 0 || dominio.indexOf(termoNorm.replace(/\s+/g, "")) >= 0) return 40;
+    return 0;
+  }
+  function buscarNoDiretorio(termo) {
+    var termoNorm = normalizar(termo).replace(/\s+/g, " ").trim();
+    if (!termoNorm) return [];
+    return estado.diretorio
+      .map(function (loja) { return { loja: loja, pontos: pontuarDiretorio(loja, termoNorm) }; })
+      .filter(function (r) { return r.pontos >= 40; })
+      .sort(function (a, b) {
+        return b.pontos - a.pontos || a.loja.nome.localeCompare(b.loja.nome, "pt-BR");
+      })
+      .slice(0, 5);
+  }
+
+  var buscaSeq = 0;
+  var buscandoExterno = false;
+  function feedbackBusca(mensagem, erro) {
+    if (!el["feedback-busca"]) return;
+    el["feedback-busca"].textContent = mensagem;
+    el["feedback-busca"].classList.toggle("is-error", !!erro);
+  }
+  function candidatoDoDiretorio(resultado) {
+    var loja = resultado.loja;
+    return {
+      nome: loja.nome,
+      dominio: dominioDeUrl(loja.url),
+      url: loja.url,
+      titulo: "",
+      descricao: loja.descricao || "",
+      fonte: "diretorio",
+      diretorioId: loja.id,
+      pontos: resultado.pontos,
+      cuponsValidos: cuponsValidos(loja).length
+    };
+  }
+  function candidatoExterno(bruto) {
+    bruto = bruto || {};
+    var url = urlSegura(bruto.url);
+    if (!url) return null;
+    /* Domínio derivado da URL do candidato, não do campo solto. */
+    var dominio = dominioDeUrl(url);
+    if (!dominio) return null;
+    return {
+      nome: texto(bruto.nome) || dominio,
+      dominio: dominio,
+      url: url,
+      titulo: texto(bruto.titulo).slice(0, 140),
+      descricao: texto(bruto.descricao).slice(0, 220),
+      fonte: "busca",
+      diretorioId: null,
+      pontos: 0,
+      cuponsValidos: 0
+    };
+  }
+  function candidatoJaSalvo(candidato) {
+    if (candidato.diretorioId === ID_MERCADO_LIVRE ||
+        ehDominioMercadoLivre(candidato.dominio)) return "mercado-livre";
+    var comoFavorita = normalizarFavorita({
+      nome: candidato.nome, url: candidato.url,
+      diretorioId: candidato.diretorioId || undefined, origem: "busca"
+    });
+    return favoritaExistente(comoFavorita) ? "suas-lojas" : "";
+  }
+  function candidatoHTML(candidato, indice) {
+    var destino = comCodigoAfiliado(candidato.url);
+    var salvo = candidatoJaSalvo(candidato);
+    var seloFonte = candidato.fonte === "diretorio"
+      ? '<span class="tag tag-conhecida">Já conhecida no Radar</span>' +
+        (candidato.cuponsValidos > 0
+          ? '<span class="tag">' + candidato.cuponsValidos + " cupom(ns) aqui</span>"
+          : '<span class="tag">Sem cupom confiável na última conferência</span>')
+      : '<span class="tag tag-local">Sugestão da busca</span>';
+    var acao;
+    if (salvo === "mercado-livre") {
+      acao = '<button type="button" class="btn btn-primary" data-ir-mercado-livre="1">Ver no card do Mercado Livre</button>';
+    } else if (salvo === "suas-lojas") {
+      acao = '<span class="candidato-salvo">' + ICONE_CHECK + "Já está nas suas lojas</span>";
+    } else {
+      acao = '<button type="button" class="btn btn-primary" data-confirmar-candidato="' + indice + '">É essa loja</button>';
+    }
+    return '<article class="candidato">' +
+      '<div class="candidato-head"><h3>' + esc(candidato.nome) + "</h3>" + seloFonte + "</div>" +
+      '<p class="card-dominio">' + esc(candidato.dominio) + "</p>" +
+      (candidato.titulo && normalizar(candidato.titulo) !== normalizar(candidato.nome)
+        ? '<p class="candidato-titulo">' + esc(candidato.titulo) + "</p>" : "") +
+      (candidato.descricao ? '<p class="candidato-desc">' + esc(candidato.descricao) + "</p>" : "") +
+      '<div class="candidato-acoes">' + acao +
+      (destino.url
+        ? '<a class="btn" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" ' +
+          'aria-label="Abrir ' + esc(candidato.nome) + ' para conferir se é a loja certa">' +
+          ICONE_EXTERNO + "Abrir para conferir</a>" : "") +
+      "</div></article>";
+  }
+  /* estadoBusca: {termo, candidatos, fase: "diretorio"|"buscando"|
+     "pronto"|"erro", mensagemExtra, mostrarOutras} */
+  function renderizarResultados(estadoBusca) {
+    var caixa = el["resultados-busca"];
+    if (!caixa) return;
+    estado.candidatos = estadoBusca.candidatos;
+    caixa.hidden = false;
+    var html = '<h2 class="resultados-titulo">É alguma destas?</h2>';
+    if (estadoBusca.candidatos.length) {
+      html += '<p class="resultados-nota">Confira o endereço (domínio) de cada uma antes de salvar. ' +
+        "Candidato de busca é só uma sugestão — o Radar não garante que é a loja oficial.</p>" +
+        estadoBusca.candidatos.map(candidatoHTML).join("");
+    }
+    if (estadoBusca.fase === "buscando") {
+      html += '<p class="resultados-nota" role="status">Procurando outras opções na web…</p>';
+    }
+    if (estadoBusca.mostrarOutras) {
+      html += '<p class="resultados-outras"><button type="button" class="btn" id="ver-outras-opcoes">' +
+        "Não é essa? Ver outras opções na web</button></p>";
+    }
+    if (estadoBusca.mensagemExtra) {
+      html += '<p class="resultados-nota">' + esc(estadoBusca.mensagemExtra) + "</p>";
+    }
+    caixa.innerHTML = html;
+    var outras = document.getElementById("ver-outras-opcoes");
+    if (outras) {
+      outras.addEventListener("click", function () {
+        buscarExternos(estadoBusca.termo, estadoBusca.candidatos);
+      });
+    }
+  }
+  function esconderResultados() {
+    if (el["resultados-busca"]) {
+      el["resultados-busca"].hidden = true;
+      el["resultados-busca"].innerHTML = "";
+    }
+    estado.candidatos = [];
+  }
+
+  function buscarExternos(termo, candidatosDiretorio) {
+    var seq = ++buscaSeq;
+    buscandoExterno = true;
+    if (el["buscar-loja-btn"]) {
+      el["buscar-loja-btn"].disabled = true;
+      el["buscar-loja-btn"].textContent = "Buscando…";
+    }
+    if (el["form-busca-loja"]) el["form-busca-loja"].setAttribute("aria-busy", "true");
+    renderizarResultados({
+      termo: termo, candidatos: candidatosDiretorio, fase: "buscando"
+    });
+
+    var opcoes = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ termo: termo })
+    };
+    var controlador = null;
+    if ("AbortController" in window) {
+      controlador = new AbortController();
+      opcoes.signal = controlador.signal;
+      window.setTimeout(function () { controlador.abort(); }, 25000);
+    }
+    fetch(FUNCAO_BUSCAR_LOJA, opcoes).then(function (resposta) {
+      return resposta.json().catch(function () { return null; }).then(function (dados) {
+        return { status: resposta.status, dados: dados };
+      });
+    }).then(function (resultado) {
+      if (seq !== buscaSeq) return;
+      var dados = resultado.dados;
+      if (!dados || !dados.ok) {
+        var erro = (dados && dados.erro) || {};
+        var mensagem = texto(erro.mensagem) ||
+          "Não consegui buscar agora. Tente de novo ou cole o link da loja aqui embaixo.";
+        if (candidatosDiretorio.length) {
+          feedbackBusca("Achei no Radar, mas não consegui buscar outras opções agora.", false);
+          renderizarResultados({
+            termo: termo, candidatos: candidatosDiretorio, fase: "erro",
+            mensagemExtra: mensagem
+          });
+        } else {
+          feedbackBusca(mensagem, true);
+          esconderResultados();
+          abrirManual(true);
+        }
+        return;
+      }
+      var dominiosMostrados = {};
+      candidatosDiretorio.forEach(function (c) { dominiosMostrados[c.dominio] = true; });
+      var externos = [];
+      lista(dados.candidatos).forEach(function (bruto) {
+        var candidato = candidatoExterno(bruto);
+        if (!candidato || externos.length >= 6) return;
+        /* Nunca duplicar domínio já mostrado (diretório ou busca). */
+        var duplicado = Object.keys(dominiosMostrados).some(function (d) {
+          return mesmoDominio(d, candidato.dominio);
+        });
+        if (duplicado) return;
+        dominiosMostrados[candidato.dominio] = true;
+        externos.push(candidato);
+      });
+      var todos = candidatosDiretorio.concat(externos);
+      var avisos = lista(dados.avisos).map(texto).filter(Boolean);
+      if (!todos.length) {
+        feedbackBusca("Não achei nenhuma loja com esse nome. Confira a escrita ou cole o link da loja aqui embaixo.", true);
+        esconderResultados();
+        abrirManual(true);
+        return;
+      }
+      feedbackBusca(
+        todos.length === 1
+          ? "Achei 1 opção. Confira se é a loja certa e toque em “É essa loja”."
+          : "Achei " + todos.length + " opções. Confira o domínio e toque em “É essa loja”.",
+        false);
+      renderizarResultados({
+        termo: termo, candidatos: todos, fase: "pronto",
+        mensagemExtra: avisos.join(" ")
+      });
+    }).catch(function () {
+      if (seq !== buscaSeq) return;
+      if (candidatosDiretorio.length) {
+        feedbackBusca("Achei no Radar, mas a busca na web falhou agora.", false);
+        renderizarResultados({
+          termo: termo, candidatos: candidatosDiretorio, fase: "erro",
+          mensagemExtra: "Não consegui falar com a busca. Se não for nenhuma destas, cole o link da loja aqui embaixo."
+        });
+      } else {
+        feedbackBusca("Não consegui falar com a busca. Confira sua conexão e tente de novo — ou cole o link da loja aqui embaixo.", true);
+        esconderResultados();
+        abrirManual(true);
+      }
+    }).then(function () {
+      if (seq !== buscaSeq) return;
+      buscandoExterno = false;
+      if (el["buscar-loja-btn"]) {
+        el["buscar-loja-btn"].disabled = false;
+        el["buscar-loja-btn"].textContent = "Buscar";
+      }
+      if (el["form-busca-loja"]) el["form-busca-loja"].removeAttribute("aria-busy");
+    });
+  }
+
+  function buscarLoja(termoBruto) {
+    var termo = texto(termoBruto).replace(/\s+/g, " ");
+    if (termo.length < 2) {
+      feedbackBusca("Digite o nome da loja para buscar.", true);
+      if (el["termo-loja"]) el["termo-loja"].focus();
+      return;
+    }
+    if (buscandoExterno) buscaSeq += 1; /* ignora a resposta anterior */
+    var doDiretorio = buscarNoDiretorio(termo).map(candidatoDoDiretorio);
+    var exato = doDiretorio.some(function (c) { return c.pontos >= 85; });
+    if (exato) {
+      /* Casamento exato no diretório: mostra já, sem gastar a busca
+         externa. Outras opções ficam sob demanda. */
+      feedbackBusca("Achei no Radar. Confira se é a loja certa e toque em “É essa loja”.", false);
+      renderizarResultados({
+        termo: termo, candidatos: doDiretorio, fase: "pronto", mostrarOutras: true
+      });
+      return;
+    }
+    feedbackBusca("Procurando “" + termo + "”…", false);
+    buscarExternos(termo, doDiretorio);
+  }
+  if (el["form-busca-loja"]) {
+    el["form-busca-loja"].addEventListener("submit", function (e) {
+      e.preventDefault();
+      buscarLoja(el["termo-loja"] ? el["termo-loja"].value : "");
+    });
+  }
+  if (el["vazio-buscar"]) {
+    el["vazio-buscar"].addEventListener("click", function () {
+      rolarPara(document.getElementById("buscar"));
+      focarDepois(el["termo-loja"]);
+    });
+  }
+
+  function confirmarCandidato(indice) {
+    var candidato = estado.candidatos[indice];
+    if (!candidato) return;
+    var bruta;
+    if (candidato.fonte === "diretorio") {
+      var loja = lojaDiretorioPorId(candidato.diretorioId);
+      bruta = loja ? favoritaDoDiretorio(loja, "diretorio") : null;
+    } else {
+      var doDiretorio = lojaDiretorioPorDominio(candidato.dominio);
+      bruta = {
+        nome: candidato.nome,
+        dominio: candidato.dominio,
+        url: candidato.url,
+        urlCupons: doDiretorio ? doDiretorio.url_cupons || undefined : undefined,
+        diretorioId: doDiretorio ? doDiretorio.id : undefined,
+        origem: "busca",
+        adicionadoEm: hojeISO()
+      };
+    }
+    if (!bruta) return;
+    var resultado = adicionarFavorita(bruta);
+    if (resultado.resultado === "mercado-livre") {
+      irParaMercadoLivre();
+      return;
+    }
+    if (resultado.resultado === "ja-estava") {
+      feedbackBusca(candidato.nome + " já está nas suas lojas.", false);
+      toast(candidato.nome + " já está nas suas lojas.");
+    } else if (resultado.resultado === "adicionada") {
+      feedbackBusca(candidato.nome + " salva em “Suas lojas”.", false);
+      toast(candidato.nome + " salva em “Suas lojas”.");
+    }
+    /* Atualiza os botões dos candidatos (salvo vira "já está"). */
+    if (el["resultados-busca"] && !el["resultados-busca"].hidden) {
+      var termo = el["termo-loja"] ? texto(el["termo-loja"].value) : "";
+      renderizarResultados({ termo: termo, candidatos: estado.candidatos, fase: "pronto" });
+    }
+  }
+
+  /* ---------- reserva manual: colar o link da loja ---------- */
+  function abrirManual(focar) {
+    if (el["form-manual"]) el["form-manual"].hidden = false;
+    if (el["manual-toggle"]) el["manual-toggle"].setAttribute("aria-expanded", "true");
+    if (focar) focarDepois(el["manual-url"]);
+  }
+  function fecharManual() {
+    if (el["form-manual"]) el["form-manual"].hidden = true;
+    if (el["manual-toggle"]) el["manual-toggle"].setAttribute("aria-expanded", "false");
+  }
+  if (el["manual-toggle"]) {
+    el["manual-toggle"].addEventListener("click", function () {
+      if (el["form-manual"] && el["form-manual"].hidden) abrirManual(true);
+      else fecharManual();
+    });
+  }
+  function feedbackManual(mensagem, erro) {
+    if (!el["feedback-manual"]) return;
+    el["feedback-manual"].textContent = mensagem;
+    el["feedback-manual"].classList.toggle("is-error", !!erro);
+  }
+  if (el["form-manual"]) {
+    el["form-manual"].addEventListener("submit", function (e) {
+      e.preventDefault();
+      var url = normalizarLinkColado(el["manual-url"] ? el["manual-url"].value : "");
+      if (!url) {
+        feedbackManual("Cole um link válido da loja, começando com https:// (ou tipo loja.com.br).", true);
+        if (el["manual-url"]) el["manual-url"].focus();
+        return;
+      }
+      var dominio = dominioDeUrl(url);
+      var nome = texto(el["manual-nome"] ? el["manual-nome"].value : "") || dominio;
+      var doDiretorio = lojaDiretorioPorDominio(dominio);
+      var resultado = adicionarFavorita({
+        nome: doDiretorio ? doDiretorio.nome : nome,
+        dominio: dominio,
+        url: doDiretorio ? doDiretorio.url : url,
+        urlCupons: doDiretorio ? doDiretorio.url_cupons || undefined : undefined,
+        diretorioId: doDiretorio ? doDiretorio.id : undefined,
+        origem: "manual",
+        adicionadoEm: hojeISO()
+      });
+      if (resultado.resultado === "mercado-livre") {
+        feedbackManual("O Mercado Livre já está sempre no Radar, no card dele aqui embaixo.", false);
+        irParaMercadoLivre();
+        return;
+      }
+      if (resultado.resultado === "ja-estava") {
+        feedbackManual(resultado.favorita.nome + " já está nas suas lojas.", false);
+        toast(resultado.favorita.nome + " já está nas suas lojas.");
+        return;
+      }
+      var mensagem = doDiretorio
+        ? doDiretorio.nome + " salva em “Suas lojas” — essa loja já é conhecida no Radar, cupons incluídos."
+        : nome + " salva em “Suas lojas”. Ainda não há cupons verificados dela no Radar.";
+      feedbackManual(mensagem, false);
+      toast(nome + " salva em “Suas lojas”.");
+      el["form-manual"].reset();
+      rolarPara(document.getElementById("suas-lojas"));
+    });
+  }
+
+  function irParaMercadoLivre() {
+    feedbackBusca("O Mercado Livre já está sempre no Radar — está no card dele aqui embaixo.", false);
+    toast("O Mercado Livre já está no card fixo do Radar.");
+    rolarPara(document.getElementById("mercado-livre"));
+    focarDepois(document.getElementById("titulo-mercado-livre"));
+  }
+  function focarBarraLink() {
+    rolarPara(document.getElementById("buscar"));
+    focarDepois(el["link-produto"]);
+  }
+
+  /* ---------- cliques (cards, candidatos, modal, produtos) ---------- */
   function tratarClique(e) {
     var copiar = e.target.closest("[data-copiar]");
     if (copiar) { e.stopPropagation(); copiarTexto(copiar.getAttribute("data-copiar")); return; }
-    var fav = e.target.closest("[data-favorito]");
-    if (fav) {
-      e.stopPropagation();
-      var idFav = fav.getAttribute("data-favorito");
-      var pos = estado.favoritos.indexOf(idFav);
-      if (pos >= 0) { estado.favoritos.splice(pos, 1); toast("Removido dos favoritos."); }
-      else { estado.favoritos.push(idFav); toast("Adicionado aos favoritos."); }
-      salvarJSON(LS_FAVORITOS, estado.favoritos);
-      renderizar();
-      if (!el["modal-backdrop"].hidden) abrirDetalhes(idFav);
+    var confirmar = e.target.closest("[data-confirmar-candidato]");
+    if (confirmar) {
+      confirmarCandidato(Number(confirmar.getAttribute("data-confirmar-candidato")));
       return;
     }
-    var remover = e.target.closest("[data-remover-local]");
-    if (remover) {
-      e.stopPropagation();
-      var idRemover = remover.getAttribute("data-remover-local");
-      estado.locais = estado.locais.filter(function (l) { return l.id !== idRemover; });
-      salvarJSON(LS_LOCAIS, estado.locais);
+    if (e.target.closest("[data-ir-mercado-livre]")) { irParaMercadoLivre(); return; }
+    var colarLoja = e.target.closest("[data-colar-link-loja]");
+    if (colarLoja) {
       if (!el["modal-backdrop"].hidden) fecharModal();
-      preencherCategorias();
-      renderizar();
-      renderizarProdutos();
-      toast("Item removido deste aparelho.");
+      feedbackLink("Cole o link de um produto da " +
+        colarLoja.getAttribute("data-colar-link-loja") + " aqui.", false);
+      focarBarraLink();
+      return;
+    }
+    var removerFav = e.target.closest("[data-remover-favorita]");
+    if (removerFav) {
+      e.stopPropagation();
+      var urlFav = removerFav.getAttribute("data-remover-favorita");
+      var alvo = estado.favoritas.filter(function (f) { return f.url === urlFav; })[0];
+      if (alvo && removerFavorita(alvo)) {
+        if (!el["modal-backdrop"].hidden) fecharModal();
+        toast(alvo.nome + " removida das suas lojas.");
+        if (el["resultados-busca"] && !el["resultados-busca"].hidden) {
+          renderizarResultados({
+            termo: el["termo-loja"] ? texto(el["termo-loja"].value) : "",
+            candidatos: estado.candidatos, fase: "pronto"
+          });
+        }
+      }
       return;
     }
     var removerProduto = e.target.closest("[data-remover-produto]");
@@ -854,295 +1566,64 @@
     var detalhes = e.target.closest("[data-detalhes]");
     if (detalhes) { abrirDetalhes(detalhes.getAttribute("data-detalhes")); return; }
     var card = e.target.closest(".card");
-    if (card && !e.target.closest("a, button")) abrirDetalhes(card.getAttribute("data-loja-id"));
-  }
-  el.grade.addEventListener("click", tratarClique);
-  el["modal-conteudo"].addEventListener("click", tratarClique);
-  if (el["grade-produtos"]) el["grade-produtos"].addEventListener("click", tratarClique);
-
-  /* ---------- abas, navegação e atalhos de adicionar ---------- */
-  var secaoAtual = "lojas";
-  function atualizarNavAtual() {
-    var emAdicionar = secaoAtual === "adicionar";
-    document.querySelectorAll("[data-nav-tab]").forEach(function (item) {
-      if (!emAdicionar && item.getAttribute("data-nav-tab") === estado.aba) {
-        item.setAttribute("aria-current", "page");
-      } else {
-        item.removeAttribute("aria-current");
-      }
-    });
-    if (el["bottom-add-btn"]) {
-      if (emAdicionar) el["bottom-add-btn"].setAttribute("aria-current", "page");
-      else el["bottom-add-btn"].removeAttribute("aria-current");
-    }
-    var resumo = el["add-menu"] ? el["add-menu"].querySelector("summary") : null;
-    if (resumo) {
-      resumo.classList.toggle("is-current", emAdicionar);
-      if (emAdicionar) resumo.setAttribute("aria-current", "page");
-      else resumo.removeAttribute("aria-current");
+    if (card && !e.target.closest("a, button")) {
+      abrirDetalhes(card.getAttribute("data-card-loja"));
     }
   }
-  function selecionarAba(nome) {
-    estado.aba = nome;
-    document.querySelectorAll(".tab").forEach(function (outra) {
-      var ativa = outra.getAttribute("data-tab") === nome;
-      outra.classList.toggle("is-active", ativa);
-      outra.setAttribute("aria-pressed", ativa ? "true" : "false");
-    });
-    atualizarNavAtual();
-  }
+  ["grade-favoritas", "card-mercado-livre", "resultados-busca",
+   "modal-conteudo", "grade-produtos"].forEach(function (id) {
+    if (el[id]) el[id].addEventListener("click", tratarClique);
+  });
 
-  /* Barra inferior (celular) e topnav (desktop) trocam a aba e rolam
-     para a lista, sem recarregar a página. */
-  document.querySelectorAll("[data-nav-tab]").forEach(function (item) {
+  /* ---------- navegação (topo e barra inferior) ---------- */
+  function marcarNavAtual(nome) {
+    document.querySelectorAll("[data-nav]").forEach(function (item) {
+      if (item.getAttribute("data-nav") === nome) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+  }
+  document.querySelectorAll("[data-nav]").forEach(function (item) {
     item.addEventListener("click", function (e) {
-      e.preventDefault();
-      secaoAtual = "lojas";
-      selecionarAba(item.getAttribute("data-nav-tab"));
-      renderizar();
-      rolarPara(document.getElementById("lojas"));
-      try { window.history.pushState(null, "", "#lojas"); } catch (err) { /* file:// sem histórico */ }
-    });
-  });
-
-  /* Atalhos de adicionar: cada um cai no formulário e no campo certo,
-     com destaque temporário do formulário. Loja e cupom dividem o
-     form-adicionar (nome/link são obrigatórios também para o cupom). */
-  var ATALHOS_ADICIONAR = {
-    loja: { formulario: "form-adicionar", campo: "add-nome" },
-    cupom: { formulario: "form-adicionar", campo: "add-cupom",
-             dica: "Cole o código do cupom aqui e preencha também o nome e o link da loja acima." },
-    instagram: { formulario: "form-instagram", campo: "ig-link" }
-  };
-  var destaqueTimer = null;
-  function irParaAdicionar(tipo) {
-    var atalho = ATALHOS_ADICIONAR[tipo] || ATALHOS_ADICIONAR.loja;
-    fecharFolhaAdicionar(false);
-    if (el["add-menu"]) el["add-menu"].removeAttribute("open");
-    secaoAtual = "adicionar";
-    atualizarNavAtual();
-    var formulario = document.getElementById(atalho.formulario);
-    var campo = document.getElementById(atalho.campo);
-    rolarPara(formulario);
-    if (formulario) {
-      formulario.classList.add("is-highlight");
-      window.clearTimeout(destaqueTimer);
-      destaqueTimer = window.setTimeout(function () {
-        formulario.classList.remove("is-highlight");
-      }, 2600);
-    }
-    if (atalho.dica && el["feedback-adicionar"]) {
-      el["feedback-adicionar"].textContent = atalho.dica;
-      el["feedback-adicionar"].classList.remove("is-error");
-    }
-    try { window.history.pushState(null, "", "#adicionar"); } catch (err) { /* file:// sem histórico */ }
-    window.setTimeout(function () {
-      if (campo) campo.focus({ preventScroll: true });
-    }, movimentoReduzido() ? 60 : 480);
-  }
-  document.querySelectorAll("[data-add-target]").forEach(function (item) {
-    item.addEventListener("click", function (e) {
-      e.preventDefault();
-      irParaAdicionar(item.getAttribute("data-add-target"));
-    });
-  });
-
-  /* Folha de opções do botão Adicionar da barra inferior. */
-  var focoAntesFolha = null;
-  function abrirFolhaAdicionar() {
-    if (!el["add-sheet-backdrop"]) return;
-    focoAntesFolha = document.activeElement;
-    el["add-sheet-backdrop"].hidden = false;
-    if (el["bottom-add-btn"]) el["bottom-add-btn"].setAttribute("aria-expanded", "true");
-    var primeira = el["add-sheet"].querySelector(".add-sheet-option");
-    if (primeira) primeira.focus();
-  }
-  function fecharFolhaAdicionar(devolverFoco) {
-    if (!el["add-sheet-backdrop"] || el["add-sheet-backdrop"].hidden) return;
-    el["add-sheet-backdrop"].hidden = true;
-    if (el["bottom-add-btn"]) el["bottom-add-btn"].setAttribute("aria-expanded", "false");
-    if (devolverFoco && focoAntesFolha && focoAntesFolha.focus) focoAntesFolha.focus();
-  }
-  if (el["bottom-add-btn"]) el["bottom-add-btn"].addEventListener("click", abrirFolhaAdicionar);
-  if (el["add-sheet-fechar"]) {
-    el["add-sheet-fechar"].addEventListener("click", function () { fecharFolhaAdicionar(true); });
-  }
-  if (el["add-sheet-backdrop"]) {
-    el["add-sheet-backdrop"].addEventListener("click", function (e) {
-      if (e.target === el["add-sheet-backdrop"]) fecharFolhaAdicionar(true);
-    });
-  }
-  document.addEventListener("keydown", function (e) {
-    if (el["add-sheet-backdrop"] && !el["add-sheet-backdrop"].hidden) {
-      if (e.key === "Escape") { fecharFolhaAdicionar(true); return; }
-      if (e.key === "Tab") {
-        var focaveis = el["add-sheet"].querySelectorAll("button:not([disabled])");
-        if (!focaveis.length) return;
-        var primeiro = focaveis[0];
-        var ultimo = focaveis[focaveis.length - 1];
-        if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
-        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+      var nome = item.getAttribute("data-nav");
+      if (nome === "produtos" && (!el["seus-produtos"] || el["seus-produtos"].hidden)) {
+        e.preventDefault();
+        toast("Nenhum produto salvo ainda. Cole o link de um produto para começar.");
+        focarBarraLink();
+        return;
       }
-      return;
-    }
-    if (e.key === "Escape" && el["add-menu"] && el["add-menu"].hasAttribute("open")) {
-      el["add-menu"].removeAttribute("open");
-      var resumo = el["add-menu"].querySelector("summary");
-      if (resumo) resumo.focus();
-    }
+      e.preventDefault();
+      marcarNavAtual(nome);
+      var destino = document.getElementById(
+        nome === "produtos" ? "seus-produtos" : nome);
+      rolarPara(destino);
+      try { window.history.pushState(null, "", "#" + (destino ? destino.id : nome)); }
+      catch (err) { /* file:// sem histórico */ }
+    });
   });
-  document.addEventListener("click", function (e) {
-    if (el["add-menu"] && el["add-menu"].hasAttribute("open") && !el["add-menu"].contains(e.target)) {
-      el["add-menu"].removeAttribute("open");
-    }
-  });
-
-  /* Estado ativo da navegação conforme a seção visível. */
+  if (el["bottom-colar-btn"]) {
+    el["bottom-colar-btn"].addEventListener("click", focarBarraLink);
+  }
   if ("IntersectionObserver" in window) {
     var observador = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
         if (!entrada.isIntersecting) return;
-        secaoAtual = entrada.target.id === "adicionar" ? "adicionar" : "lojas";
-        atualizarNavAtual();
+        marcarNavAtual(entrada.target.id === "seus-produtos" ? "produtos" : entrada.target.id);
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
-    ["lojas", "adicionar"].forEach(function (id) {
+    ["buscar", "suas-lojas", "mercado-livre", "seus-produtos"].forEach(function (id) {
       var secao = document.getElementById(id);
       if (secao) observador.observe(secao);
     });
   }
-  atualizarNavAtual();
-  document.querySelectorAll(".tab").forEach(function (aba) {
-    aba.addEventListener("click", function () {
-      selecionarAba(aba.getAttribute("data-tab"));
-      renderizar();
-    });
-  });
-  if (el.busca) el.busca.addEventListener("input", function () { estado.busca = el.busca.value; renderizar(); });
-  if (el["filtro-categoria"]) el["filtro-categoria"].addEventListener("change", function () {
-    estado.categoria = el["filtro-categoria"].value; renderizar();
-  });
-  if (el["filtro-status"]) el["filtro-status"].addEventListener("change", function () {
-    estado.status = el["filtro-status"].value; renderizar();
-  });
-  if (el["filtro-ordenacao"]) el["filtro-ordenacao"].addEventListener("change", function () {
-    estado.ordenacao = el["filtro-ordenacao"].value; renderizar();
-  });
-  if (el["limpar-filtros"]) el["limpar-filtros"].addEventListener("click", function () {
-    estado.busca = ""; estado.categoria = ""; estado.status = ""; estado.ordenacao = "relevancia";
-    el.busca.value = ""; el["filtro-categoria"].value = ""; el["filtro-status"].value = "";
-    if (el["filtro-ordenacao"]) el["filtro-ordenacao"].value = "relevancia";
-    renderizar();
-  });
 
-  /* ---------- adicionar (localStorage) ---------- */
-  function hojeISO() {
-    var d = new Date();
-    var mes = String(d.getMonth() + 1).padStart(2, "0");
-    var dia = String(d.getDate()).padStart(2, "0");
-    return d.getFullYear() + "-" + mes + "-" + dia;
-  }
-  function salvarItemLocal(item, feedbackEl, mensagem) {
-    estado.locais.unshift(item);
-    salvarJSON(LS_LOCAIS, estado.locais);
-    selecionarAba("todos");
-    estado.busca = ""; estado.categoria = ""; estado.status = "";
-    if (el.busca) el.busca.value = "";
-    if (el["filtro-status"]) el["filtro-status"].value = "";
-    preencherCategorias();
-    if (el["filtro-categoria"]) el["filtro-categoria"].value = "";
-    renderizar();
-    renderizarProdutos();
-    feedbackEl.textContent = mensagem;
-    feedbackEl.classList.remove("is-error");
-    toast(mensagem);
-    secaoAtual = "lojas";
-    atualizarNavAtual();
-    rolarPara(document.getElementById("lojas"));
-  }
-  function erroFormulario(feedbackEl, mensagem) {
-    feedbackEl.textContent = mensagem;
-    feedbackEl.classList.add("is-error");
-  }
-
-  if (el["form-adicionar"]) {
-    el["form-adicionar"].addEventListener("submit", function (e) {
-      e.preventDefault();
-      var nome = texto(document.getElementById("add-nome").value);
-      var url = urlSegura(document.getElementById("add-url").value);
-      var categoria = document.getElementById("add-categoria").value;
-      var codigo = texto(document.getElementById("add-cupom").value);
-      var condicoes = texto(document.getElementById("add-condicoes").value);
-      if (!nome || !url) {
-        erroFormulario(el["feedback-adicionar"], "Preencha o nome e um link válido começando com https://");
-        return;
-      }
-      salvarItemLocal({
-        id: "local-" + Date.now(),
-        nome: nome,
-        tipo: categoria === "marketplace" ? "marketplace" : "meu-site",
-        categorias: [categoria],
-        url: url,
-        url_cupons: null,
-        instagram: null,
-        descricao: condicoes || "Adicionado por você neste aparelho.",
-        favorito_padrao: false,
-        ofertas: [],
-        cupons: codigo ? [{
-          codigo: codigo, titulo: "Cupom adicionado por você", desconto: null,
-          condicoes: condicoes, status: "candidato",
-          fonte_nome: "Adicionado por você (neste aparelho)", fonte_url: url,
-          conferido_em: hojeISO(), validade: null, url_destino: url
-        }] : [],
-        observacao: "Item salvo só neste aparelho. Para ele entrar na lista oficial do site, peça para incluir na próxima conferência."
-      }, el["feedback-adicionar"], nome + " salvo neste aparelho.");
-      el["form-adicionar"].reset();
-    });
-  }
-
-  if (el["form-instagram"]) {
-    el["form-instagram"].addEventListener("submit", function (e) {
-      e.preventDefault();
-      var link = urlSegura(document.getElementById("ig-link").value);
-      var lojaNome = texto(document.getElementById("ig-loja").value);
-      var codigo = texto(document.getElementById("ig-cupom").value);
-      var categoria = document.getElementById("ig-categoria").value;
-      if (!link || !lojaNome) {
-        erroFormulario(el["feedback-instagram"], "Cole o link do anúncio e o nome da loja.");
-        return;
-      }
-      salvarItemLocal({
-        id: "local-ig-" + Date.now(),
-        nome: lojaNome,
-        tipo: "anunciante-instagram",
-        categorias: [categoria],
-        url: link,
-        url_cupons: null,
-        instagram: null,
-        descricao: "Anúncio do Instagram guardado por você neste aparelho.",
-        favorito_padrao: false,
-        ofertas: [],
-        cupons: codigo ? [{
-          codigo: codigo, titulo: "Cupom visto no anúncio", desconto: null,
-          condicoes: "Visto num anúncio do Instagram; confira as condições na loja.",
-          status: "candidato",
-          fonte_nome: "Anúncio que você guardou (neste aparelho)", fonte_url: link,
-          conferido_em: hojeISO(), validade: null, url_destino: link
-        }] : [],
-        observacao: "Este site não captura anúncios automaticamente da sua conta: este item foi guardado manualmente por você, só neste aparelho."
-      }, el["feedback-instagram"], "Anúncio de " + lojaNome + " guardado neste aparelho.");
-      el["form-instagram"].reset();
-    });
-  }
 
   /* ---------- barra de link e "Seus produtos" ----------
      O link colado vai à função do próprio site (POST /.netlify/functions/
      extrair), que lê a página do produto e devolve nome, loja, preço etc.
      O produto encontrado fica salvo só neste aparelho (localStorage,
-     chave "radar-produtos") e aparece na seção "Seus produtos", logo
-     abaixo do hero. Os cupons do card são os já cadastrados no Radar
-     para aquela loja (casamento pelo domínio), confirmados primeiro —
-     não é uma conferência em tempo real dentro da loja. */
+     chave "radar-produtos"). Os cupons do card são os já verificados no
+     Radar para aquela loja (casamento pelo domínio no diretório),
+     confirmados primeiro — não é conferência em tempo real na loja. */
   var ROTULOS_FONTE_PRODUTO = {
     "shopify": "Dados lidos da página do produto.",
     "json-ld": "Dados lidos da página do produto.",
@@ -1150,53 +1631,17 @@
     "slug": "Nome deduzido do próprio link, sem confirmação da página.",
     "manual": "Salvo manualmente por você, só com o link."
   };
-  /* Domínios que são a mesma loja com endereços diferentes. */
-  var DOMINIOS_ALIAS = [
-    /* Sem "amazon.com": produto da Amazon EUA não recebe cupom brasileiro
-       (docs/extracao-link-produto.md). */
-    ["shein.com.br", "br.shein.com"],
-    ["mercadolivre.com.br", "mercadolibre.com"]
-  ];
 
-  function dominioDeUrl(url) {
-    try {
-      return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
-    } catch (e) { return ""; }
-  }
-  function mesmoDominio(a, b) {
-    if (!a || !b) return false;
-    if (a === b) return true;
-    if (a.endsWith("." + b) || b.endsWith("." + a)) return true;
-    return DOMINIOS_ALIAS.some(function (grupo) {
-      function noGrupo(d) {
-        return grupo.some(function (membro) { return d === membro || d.endsWith("." + membro); });
-      }
-      return noGrupo(a) && noGrupo(b);
-    });
-  }
-  /* Casa o produto com uma loja do Radar pelo domínio de url/url_cupons
-     (subdomínio conta: especiais.loja.com.br casa com loja.com.br).
-     Desempate: domínio exato primeiro, depois mais cupons não expirados;
-     lojas oficiais vêm antes das locais na lista. */
   function lojaDoProduto(produto) {
-    var dominio = texto(produto && produto.dominio).toLowerCase().replace(/^www\./, "") ||
-      dominioDeUrl(produto && produto.urlLimpa);
+    var dominio = dominioDeUrl(produto && produto.urlLimpa);
+    return dominio ? lojaDiretorioPorDominio(dominio) : null;
+  }
+  function favoritaDoProduto(produto) {
+    var dominio = dominioDeUrl(produto && produto.urlLimpa);
     if (!dominio) return null;
-    var melhor = null;
-    var melhorPontos = -1;
-    todasAsLojas().forEach(function (loja) {
-      var pontos = -1;
-      [loja.url, loja.url_cupons].forEach(function (url) {
-        var d = dominioDeUrl(url);
-        if (!d || !mesmoDominio(dominio, d)) return;
-        pontos = Math.max(pontos, d === dominio ? 2 : 1);
-      });
-      if (pontos < 0) return;
-      var validos = loja.cupons.filter(function (c) { return statusEfetivo(c) !== "expirado"; }).length;
-      var total = pontos * 100 + validos;
-      if (total > melhorPontos) { melhorPontos = total; melhor = loja; }
-    });
-    return melhor;
+    return estado.favoritas.filter(function (f) {
+      return mesmoDominio(f.dominio, dominio);
+    })[0] || null;
   }
 
   function normalizarProduto(bruto) {
@@ -1209,8 +1654,7 @@
       nome: texto(bruto.nome) || "Produto sem nome",
       lojaNome: texto(bruto.lojaNome) || null,
       /* Domínio derivado da própria urlLimpa, nunca do campo "dominio"
-         da resposta: resposta adulterada não casa cupom de outra loja
-         (ex.: url de site qualquer com dominio "mercadolivre.com.br"). */
+         da resposta: resposta adulterada não casa cupom de outra loja. */
       dominio: dominioDeUrl(urlLimpa),
       preco: preco,
       precoTexto: texto(bruto.precoTexto) || null,
@@ -1283,6 +1727,7 @@
     var produto = normalizarProduto(bruto);
     if (!produto) return "";
     var loja = estado.dadosCarregados ? lojaDoProduto(produto) : null;
+    var favorita = favoritaDoProduto(produto);
     var nomeLoja = (loja && loja.nome) || produto.lojaNome || produto.dominio;
     var preco = formatarPreco(produto);
     /* Link do produto (e qualquer link do Mercado Livre do card) sai por
@@ -1291,8 +1736,6 @@
     var destinoCupons = loja && loja.url_cupons ? destinoCuponsLoja(loja) : null;
     var temAfiliado = destinoProduto.afiliado || (destinoCupons && destinoCupons.afiliado);
 
-    /* Linha secundária do estilo lista: loja · categoria (quando houver),
-       com o domínio ao lado quando difere do nome da loja. */
     var linhaLoja = esc(nomeLoja);
     if (produto.categoria && normalizar(produto.categoria) !== normalizar(nomeLoja)) {
       linhaLoja += " · " + esc(produto.categoria);
@@ -1305,13 +1748,13 @@
     if (!estado.dadosCarregados) {
       cuponsHTML = '<p class="produto-nota">Carregando os cupons do Radar…</p>';
     } else if (loja) {
-      var validos = cuponsOrdenados(loja).filter(function (c) { return statusEfetivo(c) !== "expirado"; });
+      var validos = cuponsValidos(loja);
       cuponsHTML = '<div class="produto-cupons"><h4 class="produto-cupons-titulo">Cupons da ' + esc(loja.nome) + " no Radar</h4>";
       if (validos.length) {
         cuponsHTML += validos.slice(0, 4).map(function (c) { return cupomProdutoHTML(loja, c); }).join("");
         if (validos.length > 4) {
           cuponsHTML += '<p class="produto-nota">E mais ' + (validos.length - 4) +
-            " cupom(ns) no card da loja, em “Ver detalhes da loja”.</p>";
+            " cupom(ns) em “Ver detalhes da loja”.</p>";
         }
         cuponsHTML += '<p class="produto-nota">São os cupons já verificados no Radar para esta loja, ' +
           "confirmados primeiro — não é uma conferência em tempo real dentro da loja.</p>";
@@ -1320,9 +1763,12 @@
           (loja.cupons.length ? " (os que havia já expiraram)" : "") + ".</p>";
       }
       cuponsHTML += "</div>";
+    } else if (favorita) {
+      cuponsHTML = '<p class="produto-nota">A <strong>' + esc(favorita.nome) + "</strong> já está nas suas lojas, " +
+        "mas ainda não há cupons verificados dela no Radar.</p>";
     } else {
-      cuponsHTML = '<p class="produto-nota">A loja <strong>' + esc(nomeLoja) + "</strong> ainda não está no Radar, " +
-        "então não tenho cupons dela para mostrar. Você pode salvar a loja neste aparelho e guardar um cupom dela aqui.</p>";
+      cuponsHTML = '<p class="produto-nota">Ainda não há cupons verificados da <strong>' + esc(nomeLoja) +
+        "</strong> no Radar. Você pode salvar a loja nas suas lojas para acompanhar.</p>";
     }
 
     var avisoPreco = "";
@@ -1332,10 +1778,9 @@
       avisoPreco = "Preço não confirmado — confira na loja.";
     }
 
-    /* Estilo lista (pedido de quem mantém o site, 2026-12-20): miniatura quadrada
-       arredondada à esquerda; à direita nome em destaque (até 2 linhas),
-       loja · categoria em texto secundário e preço em destaque. Cupons,
-       avisos e ações ficam abaixo da linha, no mesmo item. */
+    /* Estilo lista: miniatura quadrada arredondada à esquerda; à direita
+       nome em destaque (até 2 linhas), loja · categoria em texto
+       secundário e preço em destaque. Cupons, avisos e ações abaixo. */
     return '<article class="produto-card" data-produto-url="' + esc(produto.urlLimpa) + '">' +
       '<div class="produto-linha">' +
         '<div class="produto-media">' +
@@ -1353,8 +1798,6 @@
         "</div>" +
       "</div>" +
       '<p class="produto-fonte">' + esc(ROTULOS_FONTE_PRODUTO[produto.fonte]) + "</p>" +
-      /* Avisos da função, sem repetir o que o card já diz (preço não
-         confirmado e placeholder de foto). */
       produto.avisos.filter(function (aviso) {
         if (avisoPreco && /^preço não confirmado/i.test(aviso)) return false;
         if (!produto.imagem && /^imagem não confirmada/i.test(aviso)) return false;
@@ -1370,8 +1813,8 @@
           ? '<a class="btn btn-cupons" href="' + esc(destinoCupons.url) + '" target="_blank" rel="' + relDe(destinoCupons) + '" ' +
             'aria-label="Ver página de cupons de ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Ver cupons</a>" : "") +
         (loja ? '<button type="button" class="btn" data-detalhes="' + esc(loja.id) + '">Ver detalhes da loja</button>' : "") +
-        (!loja && estado.dadosCarregados
-          ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) + '">Salvar loja neste aparelho</button>' : "") +
+        (!loja && !favorita && estado.dadosCarregados
+          ? '<button type="button" class="btn" data-salvar-loja-produto="' + esc(produto.urlLimpa) + '">Salvar loja nas suas lojas</button>' : "") +
         '<button type="button" class="btn btn-danger" data-remover-produto="' + esc(produto.urlLimpa) + '">Remover produto</button>' +
       "</div>" +
       (temAfiliado ? '<p class="disclosure">' + esc(textoDisclosure()) + "</p>" : "") +
@@ -1384,31 +1827,33 @@
     el["seus-produtos"].hidden = produtos.length === 0;
     el["grade-produtos"].innerHTML = produtos.map(produtoCardHTML).join("");
   }
-  /* Foto que não carrega (loja bloqueou, link morreu) sai e fica o
-     placeholder desenhado atrás dela. Erro de imagem não borbulha:
-     escuta na fase de captura. */
+  /* Foto que não carrega sai e fica o placeholder desenhado atrás dela.
+     Erro de imagem não borbulha: escuta na fase de captura. */
   document.addEventListener("error", function (e) {
     var alvo = e.target;
     if (alvo && alvo.classList && alvo.classList.contains("produto-foto")) alvo.remove();
   }, true);
 
-  /* Loja fora do Radar: reaproveita o formulário de adicionar, já
-     preenchido com nome e endereço da loja do produto. */
+  /* Loja do produto fora do diretório: salva direto nas favoritas. */
   function salvarLojaDoProduto(urlLimpa) {
     var chave = chaveProduto(urlLimpa);
     var produto = estado.produtos.map(normalizarProduto).filter(Boolean)
       .filter(function (p) { return chaveProduto(p.urlLimpa) === chave; })[0];
-    if (!produto) return;
-    var campoNome = document.getElementById("add-nome");
-    var campoUrl = document.getElementById("add-url");
-    if (campoNome) campoNome.value = produto.lojaNome || produto.dominio;
-    if (campoUrl) campoUrl.value = produto.dominio ? "https://" + produto.dominio + "/" : produto.urlLimpa;
-    if (el["feedback-adicionar"]) {
-      el["feedback-adicionar"].textContent =
-        "Confira o nome e o link da loja e salve. Se você tiver um cupom dela, cole o código no campo de cupom.";
-      el["feedback-adicionar"].classList.remove("is-error");
+    if (!produto || !produto.dominio) return;
+    var resultado = adicionarFavorita({
+      nome: produto.lojaNome || produto.dominio,
+      dominio: produto.dominio,
+      url: "https://" + produto.dominio + "/",
+      origem: "manual",
+      adicionadoEm: hojeISO()
+    });
+    if (resultado.resultado === "mercado-livre") { irParaMercadoLivre(); return; }
+    if (resultado.resultado === "ja-estava") {
+      toast(resultado.favorita.nome + " já está nas suas lojas.");
+    } else if (resultado.resultado === "adicionada") {
+      toast(resultado.favorita.nome + " salva em “Suas lojas”.");
     }
-    irParaAdicionar("loja");
+    renderizarProdutos();
   }
 
   /* ---------- fluxo da barra de link ---------- */
@@ -1459,17 +1904,15 @@
   }
   function irParaProdutos() {
     rolarPara(el["seus-produtos"]);
-    window.setTimeout(function () {
-      if (el["titulo-produtos"]) el["titulo-produtos"].focus({ preventScroll: true });
-    }, movimentoReduzido() ? 60 : 480);
+    focarDepois(el["titulo-produtos"]);
   }
   function mensagemSucesso(produto, atualizado) {
     var base = atualizado ? "Produto atualizado em “Seus produtos”. " : "Produto salvo em “Seus produtos”. ";
     if (!estado.dadosCarregados) return base;
     var loja = lojaDoProduto(produto);
-    if (!loja) return base + "Essa loja ainda não está no Radar, então não há cupons dela para mostrar.";
-    var validos = loja.cupons.filter(function (c) { return statusEfetivo(c) !== "expirado"; }).length;
-    if (!validos) return base + "A " + loja.nome + " está no Radar, mas sem cupom confiável na última conferência.";
+    if (!loja) return base + "Ainda não há cupons verificados dessa loja no Radar.";
+    var validos = cuponsValidos(loja).length;
+    if (!validos) return base + "A " + loja.nome + " é conhecida no Radar, mas sem cupom confiável na última conferência.";
     return base + (validos === 1
       ? "Achamos 1 cupom da " + loja.nome + " no Radar, junto do produto."
       : "Achamos " + validos + " cupons da " + loja.nome + " no Radar, junto do produto.");
@@ -1593,7 +2036,6 @@
       if (el["link-produto"]) el["link-produto"].focus();
     });
   }
-  renderizarProdutos();
 
   /* ---------- disclosure do rodapé ---------- */
   if (el["disclosure-afiliado"] && afiliadoAtivo()) {
@@ -1604,32 +2046,13 @@
       "sem clicar em outro link de afiliado, mantém a atribuição; depois disso, clique de novo pelo Radar.";
   }
 
-  /* ---------- carregamento dos dados ---------- */
-  function mostrarErro() {
-    el.grade.innerHTML = "";
-    el.estado.hidden = false;
-    el.estado.innerHTML = "<h3>Não consegui carregar as lojas agora</h3>" +
-      "<p>Pode ser a conexão ou os dados ainda não foram publicados. " +
-      "Os itens que você adicionou neste aparelho continuam salvos — recarregue a página para tentar de novo.</p>" +
-      '<p><button type="button" class="btn" id="tentar-novamente">Tentar de novo</button></p>';
-    var btn = document.getElementById("tentar-novamente");
-    if (btn) btn.addEventListener("click", carregar);
-    if (el.contador) el.contador.textContent = "";
-    if (el["atualizado-em"]) el["atualizado-em"].textContent = "Dados indisponíveis no momento.";
-    estado.dadosCarregados = true;
+  /* ---------- carregamento do diretório ---------- */
+  function renderizarTudo() {
+    renderizarFavoritas();
+    renderizarMercadoLivre();
     renderizarProdutos();
-    /* Mesmo sem os JSONs, mostra o que o usuário guardou localmente. */
-    if (estado.locais.length) {
-      el.estado.hidden = true;
-      preencherCategorias();
-      renderizar();
-      toast("Mostrando só os itens deste aparelho: os dados do site não carregaram.");
-    }
   }
-
   function carregar() {
-    el.estado.hidden = false;
-    el.estado.innerHTML = "<h3>Carregando lojas e cupons…</h3><p>Um instante.</p>";
     var pedidos = FONTES.map(function (fonte) {
       return fetch(fonte.url, { cache: "no-cache" }).then(function (resposta) {
         if (!resposta.ok) throw new Error(fonte.url + ": " + resposta.status);
@@ -1644,16 +2067,15 @@
         if (resultado.status === "fulfilled" && resultado.value) {
           var dados = resultado.value.dados || {};
           lista(dados.lojas).forEach(function (l) {
-            lojas.push(normalizarLoja(l, false, resultado.value.tipoPadrao));
+            lojas.push(normalizarLoja(l, resultado.value.tipoPadrao));
           });
           if (texto(dados.atualizado_em)) atualizacoes.push(texto(dados.atualizado_em));
         } else {
           falhas += 1;
         }
       });
-      if (!lojas.length && falhas === FONTES.length) { mostrarErro(); return; }
-      /* IDs repetidos entre arquivos (ex.: mesma loja em duas seções)
-         ganham sufixo para favorito/modal não confundirem os cards. */
+      /* IDs repetidos entre arquivos ganham sufixo para o modal e o
+         casamento por diretorioId não confundirem as lojas. */
       var idsVistos = {};
       lojas.forEach(function (loja) {
         if (idsVistos[loja.id]) {
@@ -1663,27 +2085,29 @@
         }
         idsVistos[loja.id] = true;
       });
-      estado.lojas = lojas;
-      /* Favoritos padrão dos dados entram na primeira visita. */
-      if (!lerJSON(LS_FAVORITOS, null)) {
-        estado.favoritos = lojas.filter(function (l) { return l.favorito_padrao; })
-          .map(function (l) { return l.id; });
-        salvarJSON(LS_FAVORITOS, estado.favoritos);
-      }
+      estado.diretorio = lojas;
+      estado.dadosFalharam = falhas > 0;
+      estado.dadosCarregados = lojas.length > 0;
       atualizacoes.sort();
       var maisRecente = atualizacoes[atualizacoes.length - 1];
       if (el["atualizado-em"]) {
-        el["atualizado-em"].textContent = maisRecente
-          ? "Dados atualizados em " + formatarData(maisRecente) + ". Cada cupom mostra a própria data de conferência."
-          : "Cada cupom mostra a própria data de conferência.";
+        el["atualizado-em"].textContent = !estado.dadosCarregados
+          ? "Não consegui carregar os cupons do Radar agora. Suas lojas e produtos continuam salvos neste aparelho."
+          : maisRecente
+            ? "Cupons conferidos até " + formatarData(maisRecente) + ". Cada cupom mostra a própria data de conferência."
+            : "Cada cupom mostra a própria data de conferência.";
       }
-      estado.dadosCarregados = true;
-      preencherCategorias();
-      renderizar();
-      renderizarProdutos();
-      if (falhas > 0) toast("Parte dos dados não carregou; mostrando o que deu certo.");
+      migrarFavoritasAntigas();
+      renderizarTudo();
+      if (falhas > 0 && estado.dadosCarregados) {
+        toast("Parte dos dados não carregou; mostrando o que deu certo.");
+      }
     });
   }
 
+  /* Antes dos dados chegarem: favoritas da chave nova e o card fixo já
+     aparecem (cupons entram quando o diretório carregar). */
+  if (chaveExiste(LS_FAVORITAS)) migrarFavoritasAntigas();
+  renderizarTudo();
   carregar();
 })();

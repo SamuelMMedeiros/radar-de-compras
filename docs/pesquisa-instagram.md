@@ -1,10 +1,20 @@
 # Pesquisa Instagram — Radar de Compras (Frente B)
 
+> **Registro histórico de pesquisa (2026-12-20), não a vitrine atual.**
+> Este documento registra o limite real de captura de anúncios e o desenho
+> que alimentou parte do **diretório interno** (`data/*.json`). No conceito
+> atual não há grade/seção de anunciantes para navegar: a pessoa busca a
+> loja pelo nome, confirma e favorita (ver
+> [`busca-de-loja.md`](busca-de-loja.md)); colar/compartilhar link é ação
+> secundária. O limite abaixo continua valendo — **sem captura automática
+> de anúncio do Instagram** — e o processo vigente de conferência é o de
+> [`verificacao-cupons.md`](verificacao-cupons.md).
+
 Data da conferência: 2026-12-20.
 
 ## O limite real, sem promessa falsa
 
-O quem mantém o site pediu para o Radar pegar os anunciantes de eletrônicos e roupas que
+Quem mantém o site pediu para o Radar pegar os anunciantes de eletrônicos e roupas que
 aparecem para ele no Instagram ("ele já pega sempre que aparecer anúncio lá").
 Isso **não é possível de forma automática e em tempo real** com o que existe
 hoje:
@@ -72,10 +82,14 @@ Resultado desta rodada em `data/anunciantes-instagram.json`: 9 anunciantes
 Lojas Renner, Reserva, Nike Brasil), com cupons confirmados nas lojas que
 publicam cupom no próprio site e candidatos marcados nas demais.
 
-## (b) Entrada rápida: colar link/print do anúncio que ele viu
+## (b) Entrada rápida: colar link/print do anúncio que ele viu (desenho da época)
 
-Como o anúncio personalizado só quem mantém o site vê, o fluxo certo é ele mandar o
-que viu e o Radar extrair e guardar. Desenho para o front/painel:
+Como o anúncio personalizado só quem mantém o site vê, o fluxo desenhado na
+época era ele mandar o que viu e o Radar extrair e guardar. **Estado
+atual:** o que entrou no site foi colar/compartilhar o **link** (ação
+secundária, fluxo de extração); print/OCR e botão "Vi um anúncio" não são
+o fluxo vigente — loja nova entra pela busca com confirmação ou pela
+reserva manual de colar link. O desenho original fica registrado abaixo:
 
 - **Botão/campo "Vi um anúncio"** no Radar (e, no chat, ele pode mandar
   direto para o Muse): aceita **link do post/reel/anúncio**, **print**
@@ -87,11 +101,11 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
   (maiúsculas/números) + valores em R$ e %.
 - **Confirmação antes de salvar**: mostrar o que foi extraído (loja, cupom,
   desconto, condições, validade) para quem mantém o site confirmar/corrigir com um
-  toque. Nada entra no catálogo sem essa confirmação.
+  toque. Nada entra na base sem essa confirmação.
 - **Registro com procedência**: item salvo com `status: candidato`,
-  fonte "Anúncio visto pelquem mantém o site no Instagram em <data>" e a data. Se a
-  loja já existe no Radar, o cupom entra nela; se é nova, cria a loja na
-  seção de anunciantes com o @ do anúncio.
+  fonte "Anúncio visto por quem mantém o site no Instagram em <data>" e a data. Se a
+  loja já existe no diretório, o cupom entra nela; se é nova, ela só entra
+  na base após conferência pelas fontes oficiais (checagem diária).
 - **Privacidade do print**: o print é dado pessoal dele (pode mostrar
   notificações, nome, foto). Guardar só os campos extraídos; não publicar
   a imagem no site público nem guardar o print além do necessário para a
@@ -124,9 +138,9 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
 
 - **Nada dos salvos privados de quem mantém o site entra no site público**: nem posts
   salvos, coleções, curtidas, seguidos ou qualquer dado das contas
-  das contas pessoais. O Radar público só carrega lojas, perfis
-  públicos de marcas, ofertas e cupons com fonte pública — ou o que ele
-  mesmo colar no fluxo (b) e confirmar.
+  pessoais. O diretório público só carrega lojas, perfis
+  públicos de marcas, ofertas e cupons com fonte pública. Favorita e
+  produto salvo de visitante ficam só no aparelho de cada um.
 - Os sites dele (Berzerk, Alpha Co, Black Dragon Esporte) entram porque ele
   pediu para guardar/monitorar; a ressalva da Alpha Co (assumida sem
   confirmação) fica registrada na observação até ele confirmar.
@@ -135,8 +149,9 @@ que viu e o Radar extrair e guardar. Desenho para o front/painel:
 ## Nota de integração (coordenação + QA, 2026-12-20)
 
 Os 9 anunciantes acima são o resultado desta frente. Na integração,
-KaBuM!, Pichau e TerabyteShop foram deduplicados para a seção Marketplaces
-(entrada única com o @ do perfil, cupons das duas frentes mesclados), então
-`data/anunciantes-instagram.json` ficou com 6 lojas: Samsung Brasil, SHEIN
-Brasil, Insider Store, Lojas Renner, Reserva e Nike Brasil. Totais finais
-no README (19 lojas, 48 cupons).
+KaBuM!, Pichau e TerabyteShop foram deduplicados para o arquivo de
+marketplaces do diretório interno (entrada única com o @ do perfil, cupons
+das duas frentes mesclados), então `data/anunciantes-instagram.json` ficou
+com 6 lojas: Samsung Brasil, SHEIN Brasil, Insider Store, Lojas Renner,
+Reserva e Nike Brasil. Totais da conferência no README (19 lojas no
+diretório, 48 cupons).

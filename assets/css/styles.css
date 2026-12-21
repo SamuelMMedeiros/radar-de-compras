@@ -114,45 +114,113 @@ a { color: var(--accent-strong); }
 
 /* ---------- Layout ---------- */
 main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
-#lojas, #adicionar, #seus-produtos, .add-card { scroll-margin-top: var(--topbar-offset); }
+#buscar, #suas-lojas, #mercado-livre, #seus-produtos { scroll-margin-top: var(--topbar-offset); }
 
-/* Apresentação compacta: o que é + barra de link + recursos escaneáveis,
-   sem esconder as lojas. No celular a ilustração sai e o hero fica curto. */
+
+/* ---------- Hero enxuto: buscar loja + colar link ---------- */
 .hero {
-  display: grid; gap: 1rem; align-items: center;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 1.1rem; margin-bottom: 1.2rem;
+  padding: 1.1rem; margin-bottom: 1.4rem;
 }
-.hero h1 { margin: 0 0 0.45rem; font-size: 1.42rem; line-height: 1.22; }
-.hero p { margin: 0 0 0.5rem; color: var(--muted); }
-.hero p strong { color: var(--text); }
-.hero-lead { font-size: 0.98rem; }
-.hero-meta { font-size: 0.9rem; font-weight: 600; color: var(--accent-strong); margin-top: 0.7rem; }
-.hero-img { display: none; width: 100%; max-width: 320px; height: auto; justify-self: center; border-radius: 12px; }
+.hero h1 { margin: 0 0 0.9rem; font-size: 1.42rem; line-height: 1.22; }
+.hero-meta { font-size: 0.88rem; font-weight: 600; color: var(--accent-strong); margin: 0.8rem 0 0; }
 
-.hero-features {
-  list-style: none; margin: 0.9rem 0 0; padding: 0;
-  display: grid; gap: 0.55rem;
+.busca-loja { display: grid; gap: 0.55rem; }
+.busca-loja-label { font-weight: 800; font-size: 1.05rem; }
+.busca-loja-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.busca-loja-row input {
+  flex: 1 1 100%; min-width: 0; min-height: 52px;
+  font: inherit; font-size: 1.05rem; color: var(--text); background: var(--bg);
+  border: 2px solid var(--accent); border-radius: 12px;
+  padding: 0.7rem 0.85rem;
 }
-.hero-features li {
-  display: flex; gap: 0.6rem; align-items: flex-start;
-  color: var(--muted); font-size: 0.92rem; line-height: 1.45;
-}
-.hero-features strong { color: var(--text); }
-.hero-features svg {
-  width: 21px; height: 21px; flex: none; margin-top: 0.1rem;
-  color: var(--accent-strong);
-}
+.busca-loja-row .btn { flex: 1 1 auto; min-height: 52px; min-width: 0; font-size: 1rem; }
+.busca-ajuda { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.busca-feedback:empty { display: none; }
 
-/* ---------- Barra de colar link ---------- */
+/* Candidatos da busca (diretório primeiro, sugestões depois) */
+.resultados-busca { display: grid; gap: 0.7rem; margin-top: 1rem; }
+.resultados-busca[hidden] { display: none; }
+.resultados-titulo { margin: 0; font-size: 1.1rem; }
+.resultados-nota { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.resultados-outras { margin: 0; }
+.resultados-outras .btn { min-height: 44px; }
+.candidato {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.85rem;
+  display: grid; gap: 0.35rem; min-width: 0;
+}
+.candidato-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.candidato-head h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; overflow-wrap: break-word; }
+.candidato-titulo { margin: 0; font-weight: 600; overflow-wrap: break-word; }
+.candidato-desc { margin: 0; color: var(--muted); font-size: 0.92rem; overflow-wrap: break-word; }
+.candidato-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+.candidato-acoes .btn { flex: 1 1 auto; min-width: 0; }
+.candidato-salvo {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-weight: 800; color: var(--green); min-height: 44px;
+}
+.candidato-salvo svg { width: 19px; height: 19px; flex: none; }
+.tag-conhecida { background: var(--green-bg); color: var(--green); border-color: transparent; text-transform: none; }
+.tag-fixo { background: var(--amber-bg); color: var(--amber); border-color: transparent; text-transform: none; }
+
+/* Reserva discreta: adicionar loja pelo link */
+.manual-reserva { margin-top: 0.7rem; }
+.manual-toggle {
+  font: inherit; font-weight: 700; color: var(--accent-strong);
+  background: none; border: none; cursor: pointer;
+  min-height: 44px; padding: 0.4rem 0.2rem; text-align: left;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.form-manual {
+  display: grid; gap: 0.7rem; margin-top: 0.4rem;
+  background: var(--surface-muted); border: 1px dashed var(--border);
+  border-radius: 12px; padding: 0.85rem;
+}
+.form-manual[hidden] { display: none; }
+.form-manual .btn { min-height: 48px; }
+.form-manual .form-feedback:empty { display: none; }
+
+/* Botão de instalação (PWA): discreto, dentro do hero. */
+.install-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.5rem; margin-top: 0.8rem;
+}
+.install-row[hidden] { display: none; }
+.install-row .btn-install {
+  background: var(--surface-muted);
+  border-color: var(--accent); color: var(--accent-strong);
+  min-height: 44px; min-width: 0;
+}
+.install-row .btn-install:hover { border-color: var(--accent-strong); }
+.install-row .btn-install-dismiss { align-self: center; color: var(--muted); }
+
+/* ---------- Seções (Suas lojas / Mercado Livre) ---------- */
+.secao { margin-bottom: 1.8rem; }
+.secao h2 { margin: 0 0 0.3rem; font-size: 1.35rem; }
+.secao h2:focus { outline: none; }
+.secao-intro { color: var(--muted); margin: 0 0 1rem; max-width: 65ch; }
+.ml-wrap { max-width: 720px; }
+.card-ml { border-color: var(--accent); border-width: 2px; }
+.card-dominio {
+  margin: 0; color: var(--muted); font-size: 0.88rem; font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fav-marca { flex: none; color: #b45309; line-height: 0; padding: 0.3rem; }
+html[data-theme="dark"] .fav-marca { color: #fbbf24; }
+.fav-marca svg { width: 22px; height: 22px; }
+.fav-marca svg path { fill: currentColor; }
+.estado .btn { margin-top: 0.6rem; }
+
+/* ---------- Barra de colar link (ação secundária) ---------- */
 .link-bar {
   margin-top: 0.85rem;
   background: var(--surface-muted); border: 1px solid var(--border);
   border-radius: 12px; padding: 0.85rem;
   display: grid; gap: 0.55rem;
 }
-.link-bar-label { font-weight: 800; font-size: 1rem; color: var(--text); }
+.link-bar-label { font-weight: 700; font-size: 0.95rem; color: var(--text); }
 .link-bar-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .link-bar-row input {
   flex: 1 1 100%; min-width: 0; min-height: 48px;
@@ -176,7 +244,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .reserva-manual-acoes .btn { flex: 1 1 auto; min-width: 0; }
 
 /* ---------- Seus produtos (links colados) ----------
-   Estilo lista (referência do Samuel, 2026-12-20): linhas empilhadas,
+   Estilo lista: linhas empilhadas,
    miniatura quadrada arredondada à esquerda, nome em destaque (até 2
    linhas com ellipsis), loja · categoria secundário e preço em destaque
    à direita; cupons e ações abaixo da linha, dentro do mesmo item.
@@ -236,25 +304,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
   .produto-info h3 { font-size: 1.08rem; }
 }
 
-/* ---------- Abas e filtros ---------- */
-.tabs {
-  display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.4rem;
-  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
-}
-.tab {
-  flex: none; font: inherit; font-weight: 700; font-size: 0.93rem;
-  background: var(--surface); color: var(--muted);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 0.5rem 0.95rem; min-height: 44px; cursor: pointer;
-}
-.tab:hover { color: var(--text); border-color: var(--accent); }
-.tab.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-
-.toolbar {
-  display: grid; gap: 0.7rem; margin: 0.7rem 0 0.4rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 0.9rem;
-}
+/* ---------- Campos e botões ---------- */
 .field { display: grid; gap: 0.3rem; }
 .field label { font-weight: 700; font-size: 0.88rem; }
 .field input, .field select, .field textarea {
@@ -279,7 +329,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .btn-small { padding: 0.45rem 0.75rem; font-size: 0.88rem; min-height: 44px; }
 .btn-danger:hover { border-color: var(--red); color: var(--red); }
 
-.result-count { color: var(--muted); font-weight: 600; margin: 0.6rem 0; }
 
 .estado {
   background: var(--surface); border: 1px dashed var(--border);
@@ -310,16 +359,11 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
   font-size: 0.78rem; font-weight: 700; text-transform: capitalize;
   background: var(--surface-muted); color: var(--muted);
   border: 1px solid var(--border); border-radius: 999px; padding: 0.14rem 0.55rem;
+  /* Tag longa ("Sem cupom confiável na última conferência") quebra em
+     vez de vazar do card em 320px. */
+  max-width: 100%; overflow-wrap: break-word;
 }
 .tag-local { background: var(--amber-bg); color: var(--amber); border-color: transparent; text-transform: none; }
-
-.fav-btn {
-  flex: none; background: none; border: none; cursor: pointer;
-  padding: 0.3rem; min-width: 44px; min-height: 44px; border-radius: 999px; color: var(--muted); line-height: 0;
-}
-.fav-btn svg { width: 24px; height: 24px; }
-.fav-btn[aria-pressed="true"] { color: #f59e0b; }
-.fav-btn[aria-pressed="true"] svg path { fill: #f59e0b; }
 
 .best {
   background: var(--surface-muted); border: 1px solid var(--border);
@@ -386,18 +430,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .btn-cupons:hover { background: var(--surface-muted); border-color: var(--accent-strong); }
 .disclosure { font-size: 0.82rem; color: var(--muted); margin: 0; }
 
-/* ---------- Adicionar ---------- */
-.add-section { margin-top: 2.2rem; }
-.add-section h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
-.add-intro { color: var(--muted); margin: 0 0 1rem; max-width: 65ch; }
-.add-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-.add-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 1.1rem; display: grid; gap: 0.8rem; align-content: start;
-}
-.add-card h3 { margin: 0; font-size: 1.05rem; }
-.add-note { margin: 0; color: var(--muted); font-size: 0.93rem; }
+/* ---------- Feedback de formulário ---------- */
 .form-feedback { margin: 0; font-weight: 700; color: var(--green); min-height: 1.2em; }
 .form-feedback.is-error { color: var(--red); }
 
@@ -458,33 +491,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 .text-page .updated { font-weight: 700; color: var(--accent-strong); }
 
 
-/* ---------- Menu Adicionar (desktop) ---------- */
-.add-menu { position: relative; }
-.add-menu summary {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  min-height: 44px; padding: 0.45rem 0.85rem; border-radius: 999px;
-  background: var(--accent); color: var(--on-accent);
-  font-weight: 700; font-size: 0.95rem; cursor: pointer; list-style: none;
-}
-.add-menu summary::-webkit-details-marker { display: none; }
-.add-menu summary svg { width: 17px; height: 17px; flex: none; }
-.add-menu summary:hover { background: var(--accent-strong); }
-.add-menu summary.is-current { outline: 3px solid var(--accent); outline-offset: 2px; }
-.add-menu-panel {
-  position: absolute; right: 0; top: calc(100% + 0.45rem); z-index: 46;
-  width: min(21rem, calc(100vw - 2rem));
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.45rem;
-  display: grid; gap: 0.25rem;
-}
-.add-menu-panel a {
-  display: grid; gap: 0.1rem; min-height: 44px;
-  padding: 0.6rem 0.7rem; border-radius: 10px; text-decoration: none;
-}
-.add-menu-panel a:hover { background: var(--surface-muted); }
-.add-menu-panel a strong { color: var(--text); }
-.add-menu-panel a span { color: var(--muted); font-size: 0.88rem; font-weight: 500; }
-
 /* ---------- Barra inferior (mobile-first) ---------- */
 .bottom-nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
@@ -531,57 +537,12 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 @media (min-width: 768px) {
   .bottom-nav { display: none; }
 }
-/* Celular estreito: "Marketplaces" precisa caber na coluna sem vazar. */
+/* Celular estreito: os rotulos da barra inferior cabem sem vazar. */
 @media (max-width: 380px) {
   .bottom-nav-item { font-size: 0.66rem; }
 }
 
-/* ---------- Folha "Adicionar" (atalhos no celular) ---------- */
-.add-sheet-backdrop {
-  position: fixed; inset: 0; z-index: 55;
-  background: rgba(8, 14, 28, 0.62);
-  display: flex; align-items: flex-end; justify-content: center;
-}
-.add-sheet-backdrop[hidden] { display: none; }
-.add-sheet {
-  background: var(--surface); color: var(--text);
-  width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto;
-  border-radius: 18px 18px 0 0;
-  padding: 1.1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
-}
-.add-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; }
-.add-sheet-head h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
-.add-sheet-close { border-radius: 999px; padding: 0.45rem; min-width: 44px; }
-.add-sheet-note { margin: 0.35rem 0 0.9rem; color: var(--muted); font-size: 0.93rem; }
-.add-sheet-options { display: grid; gap: 0.6rem; }
-.add-sheet-option {
-  display: flex; align-items: center; gap: 0.85rem; text-align: left;
-  font: inherit; cursor: pointer; min-height: 56px;
-  background: var(--bg); color: var(--text);
-  border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 0.9rem;
-}
-.add-sheet-option:hover { border-color: var(--accent); }
-.add-sheet-option svg { width: 26px; height: 26px; flex: none; color: var(--accent-strong); }
-.add-sheet-option span { display: grid; gap: 0.1rem; }
-.add-sheet-option small { color: var(--muted); font-size: 0.88rem; }
-@media (min-width: 640px) {
-  .add-sheet-backdrop { align-items: center; padding: 1.2rem; }
-  .add-sheet { border-radius: 18px; }
-}
-
-/* ---------- Atalhos e destaque dos formulários ---------- */
-.add-shortcuts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
-.add-card.is-highlight {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent), var(--shadow);
-}
-
 /* ---------- Validade e significado dos selos ---------- */
-.seal-legend {
-  display: flex; flex-wrap: wrap; gap: 0.45rem 1.1rem;
-  margin-top: 0.8rem; font-size: 0.88rem; color: var(--muted);
-}
-.seal-legend-item { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .seal-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin: 0; }
 .seal-meaning { font-size: 0.85rem; color: var(--muted); }
 .cupom-meta { display: grid; gap: 0.15rem; font-size: 0.87rem; color: var(--muted); margin: 0; }
@@ -595,29 +556,22 @@ main { max-width: 1120px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
   .link-bar-row .btn { flex: 0 0 auto; }
 }
 @media (min-width: 640px) {
-  .hero { grid-template-columns: 1fr 320px; padding: 1.6rem; }
+  .hero { padding: 1.6rem; }
   .hero h1 { font-size: 1.9rem; }
-  .hero-img { display: block; }
-  .hero-features { grid-template-columns: 1fr 1fr; gap: 0.7rem 1.2rem; }
-  .toolbar { grid-template-columns: 1fr 1fr; align-items: end; }
-  .toolbar .field-search { grid-column: 1 / -1; }
+  .busca-loja-row input { flex: 1 1 16rem; }
+  .busca-loja-row .btn { flex: 0 0 auto; }
   .grid { grid-template-columns: repeat(2, 1fr); }
-  .add-grid { grid-template-columns: 1fr 1fr; }
   .modal-backdrop { align-items: center; padding: 1.2rem; }
   .modal { border-radius: 18px; }
 }
 
 @media (min-width: 1024px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
-  .toolbar { grid-template-columns: 2fr 1fr 1fr 1.2fr auto; }
-  .toolbar .field-search { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .add-card { transition: none; }
 }
-.add-card { transition: box-shadow 0.25s ease, border-color 0.25s ease; }
 
 /* Páginas de texto (sem JS): respeitam o tema do sistema. */
 @media (prefers-color-scheme: dark) {

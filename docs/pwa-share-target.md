@@ -8,6 +8,18 @@ inserir, e o coordenador integra junto do versionamento. Tom e vocabulário
 seguem as páginas atuais (pt-BR direto, sem juridiquês, sem promessa
 maior que o comportamento real).
 
+**Papel no conceito atual:** compartilhar/colar link é a **ação
+secundária** do Radar; o fluxo principal é buscar a loja pelo nome,
+confirmar e favoritar (ver [`busca-de-loja.md`](busca-de-loja.md)). Os
+`data/*.json` são o diretório interno/base de cupons conhecidos, não uma
+vitrine: cupom junto ao produto compartilhado só aparece se a loja estiver
+na base (casamento por domínio). Favoritas e produtos salvos ficam só no
+aparelho. Este documento continua sendo o registro dos trechos de
+privacidade/termos do share target e das notas de QA dele; a integração da
+busca de loja exige, além destes trechos, a descrição do termo de busca
+indo à função `buscar-loja` e à fonte pública de busca (seção 5 de
+`busca-de-loja.md`) — o coordenador junta os dois na mesma publicação.
+
 Contexto assumido (se a implementação divergir, ajustar o texto antes de
 publicar — nunca publicar texto que descreve o que o site não faz):
 
@@ -16,8 +28,9 @@ publicar — nunca publicar texto que descreve o que o site não faz):
   (`POST /.netlify/functions/extrair` lê a página da loja no servidor).
 - Produto salvo continua só no aparelho (`localStorage`).
 - Service worker guarda cópia local da casca (páginas/CSS/JS/ícones) e pode
-  guardar a última cópia dos dados de cupons/ofertas no aparelho; offline
-  abre a casca, dados podem estar desatualizados ou exigir rede.
+  guardar a última cópia do diretório interno (lojas conhecidas/cupons) no
+  aparelho; offline abre a casca e as favoritas salvas, mas a base pode
+  estar desatualizada e busca externa/extração exigem rede.
 - Share target só após instalar no Android/Chrome; iOS sem share target e
   sem prompt de instalação.
 
@@ -38,7 +51,7 @@ Onde: logo **depois** do fechamento da seção "Colar o link de um produto"
     </ul>
 
     <h2>Cópia local para abrir sem internet</h2>
-    <p>Para o Radar abrir mesmo sem rede, o navegador guarda <strong>no seu próprio aparelho</strong> uma cópia da estrutura do site (páginas, estilos, scripts e ícones) e pode guardar a última cópia dos dados de lojas, cupons e ofertas que você viu. Essa cópia <strong>não é enviada para ninguém</strong> e não serve para rastrear você: ela só faz o site abrir offline — e, sem internet, os cupons mostrados podem ser dessa cópia antiga, ou seja, <strong>podem estar desatualizados</strong>. Se você limpar os dados do navegador ou desinstalar o app, a cópia some junto.</p>
+    <p>Para o Radar abrir mesmo sem rede, o navegador guarda <strong>no seu próprio aparelho</strong> uma cópia da estrutura do site (páginas, estilos, scripts e ícones) e pode guardar a última cópia da base de lojas conhecidas e cupons. Essa cópia <strong>não é enviada para ninguém</strong> e não serve para rastrear você: ela só faz o site abrir offline — e, sem internet, os cupons mostrados podem ser dessa cópia antiga, ou seja, <strong>podem estar desatualizados</strong>. Se você limpar os dados do navegador ou desinstalar o app, a cópia some junto.</p>
 ```
 
 ### Ajustes pontuais no texto existente (mesma integração)
@@ -127,15 +140,19 @@ reais na integração e corrigir o texto se algo divergir.
       tema estão lá, cupons aparecem da última cópia ou com aviso honesto
       de falta de rede — nunca tela quebrada nem cupom velho fingindo ser
       atual (data de conferência visível no card).
-- [ ] Offline, colar/compartilhar link novo falha com mensagem de rede,
-      sem inventar produto; a função `/.netlify/functions/extrair` nunca é
-      respondida do cache.
+- [ ] Offline, colar/compartilhar link novo e buscar loja fora do
+      diretório falham com mensagem de rede, sem inventar produto nem
+      candidato; as funções `/.netlify/functions/extrair` e
+      `/.netlify/functions/buscar-loja` nunca são respondidas do cache.
+      Favoritas salvas continuam visíveis offline.
 - [ ] Atualização: publicar mudança de CSS/JS com `?v=` novo **e** versão de
       cache do `sw.js` nova na mesma rodada; no app instalado, fechar e
       reabrir entrega a versão nova (sem HTML novo com CSS velho — lição do
       `AGENTS.md`) e os caches antigos somem.
-- [ ] `data/*.json` novo aparece com rede (network-first) mesmo com o app
-      instalado há dias; cupom vencido não volta como válido por cache.
+- [ ] `data/*.json` novo (diretório interno) aparece com rede
+      (network-first) mesmo com o app instalado há dias; cupom vencido não
+      volta como válido por cache e favorita de loja que entrou na base
+      passa a mostrar os cupons dela.
 - [ ] CSP do `netlify.toml` continua estrita e compatível: manifest e
       service worker são da própria origem (`default-src 'self'` cobre
       `manifest-src`/`worker-src`); nenhum script inline novo para registrar
@@ -154,7 +171,9 @@ reais na integração e corrigir o texto se algo divergir.
 - [ ] Se a implementação guardar algo além do descrito (ex.: título/texto
       do compartilhamento, imagem de produto em cache), o trecho de
       privacidade muda **antes** do deploy, não depois.
-- [ ] README (seção "PWA e compartilhar para o Radar") confere com o
-      comportamento final: nomes de arquivo, estratégia de cache e passo a
-      passo de instalação/compartilhamento testados no aparelho de quem mantém o site
-      antes de pedir o teste dele.
+- [ ] README e `docs/busca-de-loja.md` conferem com o comportamento
+      final: nomes de arquivo, estratégia de cache, instalação/
+      compartilhamento e busca de loja testados no aparelho de quem
+      mantém o site antes de pedir o teste dele. Nenhum texto publicado
+      descreve vitrine/grade de lojas nem promete captura de anúncio do
+      Instagram.

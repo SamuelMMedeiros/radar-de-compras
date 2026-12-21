@@ -1,9 +1,21 @@
 # Pesquisa — Marketplaces do Brasil (Frente A)
 
+> **Registro histórico de pesquisa (2026-12-20), não a vitrine atual.**
+> Este documento registra fontes, bloqueios e critérios da conferência que
+> originou parte do **diretório interno** (`data/*.json`) do Radar. No
+> conceito atual o site não expõe grade/vitrine de lojas: a pessoa busca a
+> loja pelo nome, confirma e favorita, e os cupons da base aparecem pelo
+> casamento de domínio (ver [`busca-de-loja.md`](busca-de-loja.md)). O
+> processo vigente de conferência é o de
+> [`verificacao-cupons.md`](verificacao-cupons.md); contagens e estados
+> abaixo valem para a rodada registrada, não para o dado atual.
+
 Data da conferência: **2026-12-20** (America/Sao_Paulo). Arquivo de dados: `data/marketplaces.json`.
 Regras seguidas: cupom só com fonte nomeada, URL e data; nada testado em checkout; sem conta/login;
 sem raspagem em massa nem contorno de bloqueio; link de afiliado do Mercado Livre **não** usado
-(ainda não informado por quem mantém o site).
+nesta rodada (ainda não informado por quem mantém o site na época; hoje ele
+está configurado em `assets/js/config.js` e o Mercado Livre é a única loja
+fixa do site).
 
 ## Critério: confirmado × candidato × expirado
 
@@ -19,14 +31,13 @@ Nesta rodada, **nenhum cupom ficou como confirmado**: as páginas oficiais de cu
 ou bloquearam a leitura, ou não foram localizadas em fonte pública aberta. Todos os códigos listados
 são **candidatos**, e a Pichau ficou sem cupom (ver abaixo).
 
-## Mercado Livre — fallback sem afiliado
+## Mercado Livre — fallback sem afiliado (estado da época)
 
 - Página oficial de cupons: **https://www.mercadolivre.com.br/cupons**
   (caminho `mercadolivre.com.br/cupons` citado por guias de 12/12/2026; exige conta conectada).
 - Página oficial de ofertas citada nas mesmas fontes: `mercadolivre.com.br/ofertas`.
-- Enquantquem mantém o site não enviar o link de afiliado, **todos os botões do Mercado Livre apontam para a
-  página oficial pública de cupons**, sem parâmetro de afiliado. Quando o link chegar, trocar só o
-  destino dos botões — não alterar códigos nem status por causa disso.
+- Enquanto quem mantém o site não enviasse o link de afiliado, **todos os botões do Mercado Livre apontariam para a
+  página oficial pública de cupons**, sem parâmetro de afiliado. (Registro da época: o link depois chegou e foi configurado em `assets/js/config.js`, sem alterar códigos nem status por causa disso.)
 - Bloqueio: a leitura direta de `mercadolivre.com.br` foi bloqueada pela ferramenta de fetch
   (policy), sem nova tentativa por outra rota.
 
@@ -69,9 +80,8 @@ URLs completas de cada fonte estão no JSON, em `fonte_url` de cada cupom/oferta
    usa `titulo` normalizado como chave. Se a chave já existe, **atualizar** condições/validade/fonte/
    `conferido_em` no mesmo item — nunca acrescentar duplicado.
 3. A cada rodada: atualizar `atualizado_em` do arquivo e `conferido_em` só dos itens reconferidos;
-   item não reconferido mantém a data antiga (o front pode esmaecer itens velhos).
-4. Cupom cuja `validade` passou: remover da lista ativa (ou marcar `expirado` por no máximo uma
-   rodada, se o front quiser mostrar o que acabou de vencer).
+   item não reconferido mantém a data antiga (a tela pode esmaecer itens velhos).
+4. Cupom cuja `validade` passou: marcar `expirado` na mesma rodada, antes do push, mantido como histórico (regra vigente em `verificacao-cupons.md`, que prevalece sobre a redação original deste registro).
 5. Só promover `candidato` → `confirmado` quando o código for lido na própria loja/canal oficial,
    com a URL oficial em `fonte_url`. Relato de site de cupons, mesmo dizendo "verificado", continua
    candidato.
@@ -81,9 +91,9 @@ URLs completas de cada fonte estão no JSON, em `fonte_url` de cada cupom/oferta
 
 ## Nota de integração (coordenação + QA, 2026-12-20)
 
-As contagens acima são as desta frente, antes da integração. No catálogo
-final, KaBuM!, Pichau e Terabyte aparecem uma única vez, nesta seção
-(marketplaces), com o @ do Instagram, e os cupons que a Frente B leu nas
+As contagens acima são as desta frente, antes da integração. No diretório
+interno final, KaBuM!, Pichau e Terabyte aparecem uma única vez, neste
+arquivo (marketplaces), com o @ do Instagram, e os cupons que a Frente B leu nas
 páginas oficiais entraram junto: Pichau com 2 confirmados
 (`PROJETOVERAO`, `DINGOBELLS`), Terabyte com 5 cupons (3 candidatos desta
 frente + 2 confirmados da página oficial) e KaBuM! com 4 candidatos (o

@@ -4,8 +4,8 @@
 -- ATENÇÃO: este arquivo é DESENHO, não foi aplicado em nenhum projeto.
 -- A v1 do site é estática (HTML + data/*.json + localStorage) e não precisa
 -- de banco: o catálogo de lojas/cupons é público, igual para todo mundo, e
--- favorito/alerta pessoal cabe no aparelho. O Supabase entra quando o Samuel
--- quiser sincronizar favoritos e alertas entre aparelhos, com login Google
+-- favorito/alerta pessoal cabe no aparelho. O Supabase entra quando quem
+-- mantém o site quiser sincronizar favoritos e alertas entre aparelhos, com login Google
 -- igual ao CineRadar. Justificativa completa em docs/arquitetura-publicacao.md.
 --
 -- Modelo:

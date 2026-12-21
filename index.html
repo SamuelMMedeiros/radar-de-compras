@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Radar de Compras — cupons e promoções conferidos</title>
-  <meta name="description" content="Radar de Compras: cole o link de um produto e veja os cupons daquela loja, com condição de uso, validade, fonte e data de conferência. Cupom candidato é marcado como não testado.">
+  <title>Radar de Compras — rastreie os cupons das suas lojas</title>
+  <meta name="description" content="Radar de Compras: digite o nome da loja, confirme se é a loja certa e salve nas suas lojas para acompanhar os cupons dela, com condição de uso, validade e fonte.">
   <meta name="theme-color" content="#2563eb">
   <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Radar de Compras — cupons e promoções conferidos">
-  <meta property="og:description" content="Cupons e promoções com fonte nomeada e data de conferência. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
+  <meta property="og:title" content="Radar de Compras — rastreie os cupons das suas lojas">
+  <meta property="og:description" content="Busque a loja pelo nome, confirme e acompanhe os cupons dela. Confirmado, candidato não testado ou expirado — sem promessa falsa.">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/img/placeholder.svg">
-  <link rel="icon" href="assets/img/favicon.svg?v=20261220j" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261220k" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-  <script src="assets/js/tema.js?v=20261220j"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261220j">
-  <script src="assets/js/config.js?v=20261220j" defer></script>
-  <script src="assets/js/app.js?v=20261220j" defer></script>
-  <script src="assets/js/pwa.js?v=20261220j" defer></script>
+  <script src="assets/js/tema.js?v=20261220k"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261220k">
+  <script src="assets/js/config.js?v=20261220k" defer></script>
+  <script src="assets/js/app.js?v=20261220k" defer></script>
+  <script src="assets/js/pwa.js?v=20261220k" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -38,32 +38,11 @@
         <span class="brand-name">Radar de Compras</span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="#lojas" data-nav-tab="todos" aria-current="page">Lojas e cupons</a>
-        <a href="#lojas" data-nav-tab="meu-site">Meus sites</a>
-        <a href="#lojas" data-nav-tab="marketplace">Marketplaces</a>
-        <a href="#lojas" data-nav-tab="anunciante-instagram">Instagram</a>
-        <a href="#lojas" data-nav-tab="favoritos">Favoritos</a>
-        <details class="add-menu" id="add-menu">
-          <summary aria-label="Adicionar loja, link, cupom ou anúncio do Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>
-            Adicionar
-          </summary>
-          <div class="add-menu-panel" role="group" aria-label="O que você quer adicionar?">
-            <a href="#adicionar" data-add-target="loja">
-              <strong>Adicionar loja</strong>
-              <span>Nome e link de uma loja ou anunciante</span>
-            </a>
-            <a href="#adicionar" data-add-target="cupom">
-              <strong>Adicionar link ou cupom</strong>
-              <span>Código de cupom com o link da loja</span>
-            </a>
-            <a href="#adicionar" data-add-target="instagram">
-              <strong>Vi um anúncio no Instagram</strong>
-              <span>Guardar o link do anúncio ou post</span>
-            </a>
-          </div>
-        </details>
-        <button type="button" id="theme-toggle" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
+        <a href="#buscar" data-nav="buscar" aria-current="page">Buscar loja</a>
+        <a href="#suas-lojas" data-nav="suas-lojas">Suas lojas</a>
+        <a href="#mercado-livre" data-nav="mercado-livre">Mercado Livre</a>
+        <a href="#seus-produtos" data-nav="produtos">Produtos</a>
+        <button type="button" class="icon-btn theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
           <span class="theme-toggle-label">Tema escuro</span>
         </button>
@@ -72,174 +51,90 @@
   </header>
 
   <main id="conteudo">
-    <section class="hero" aria-labelledby="titulo-pagina">
-      <div class="hero-text">
-        <h1 id="titulo-pagina">Achou um produto? Cole o link e veja os cupons da loja</h1>
+    <section class="hero" id="buscar" aria-labelledby="titulo-pagina">
+      <h1 id="titulo-pagina">Rastreie os cupons das suas lojas</h1>
 
-        <form class="link-bar" id="form-link" aria-describedby="link-ajuda">
-          <label class="link-bar-label" for="link-produto">Cole o link do produto</label>
-          <div class="link-bar-row">
-            <input type="url" id="link-produto" name="link-produto" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://www.loja.com.br/produto…" aria-describedby="link-ajuda">
-            <button type="button" class="btn" id="colar-link">Colar</button>
-            <button type="submit" class="btn btn-primary" id="achar-cupons">Achar cupons</button>
-          </div>
-          <p class="link-bar-hint" id="link-ajuda">A gente identifica a loja pelo link e já mostra os cupons dela.</p>
-          <p class="form-feedback link-feedback" id="feedback-link" role="status" aria-live="polite"></p>
-          <div class="reserva-manual" id="reserva-manual" hidden>
-            <p class="reserva-manual-texto">Não consegui ler essa página, mas dá para salvar só o link aqui neste aparelho e abrir o produto depois:</p>
-            <div class="field">
-              <label for="reserva-nome">Nome do produto</label>
-              <input type="text" id="reserva-nome" name="reserva-nome" maxlength="160" autocomplete="off">
-            </div>
-            <div class="reserva-manual-acoes">
-              <button type="button" class="btn btn-primary" id="reserva-salvar">Salvar só o link</button>
-              <button type="button" class="btn btn-ghost" id="reserva-cancelar">Agora não</button>
-            </div>
-          </div>
-        </form>
-        <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
-        <div class="install-row" id="install-row" hidden>
-          <button type="button" class="btn btn-install" id="install-app">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            Instalar o Radar neste aparelho
-          </button>
-          <button type="button" class="btn btn-ghost btn-install-dismiss" id="install-dismiss">Agora não</button>
+      <form class="busca-loja" id="form-busca-loja" aria-describedby="busca-ajuda">
+        <label class="busca-loja-label" for="termo-loja">Qual loja você quer rastrear?</label>
+        <div class="busca-loja-row">
+          <input type="search" id="termo-loja" name="termo-loja" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Ex.: Renner, Nike, Berzerk…" aria-describedby="busca-ajuda">
+          <button type="submit" class="btn btn-primary" id="buscar-loja-btn">Buscar</button>
         </div>
+        <p class="busca-ajuda" id="busca-ajuda">A gente procura a loja, você confirma se é a certa e ela fica salva em “Suas lojas”, só neste aparelho.</p>
+        <p class="form-feedback busca-feedback" id="feedback-busca" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="resultados-busca" class="resultados-busca" hidden></div>
+
+      <div class="manual-reserva">
+        <button type="button" class="manual-toggle" id="manual-toggle" aria-expanded="false" aria-controls="form-manual">Não achou? Cole o link da loja</button>
+        <form class="form-manual" id="form-manual" hidden>
+          <div class="field">
+            <label for="manual-url">Link da loja</label>
+            <input type="url" id="manual-url" name="manual-url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" placeholder="https://www.loja.com.br">
+          </div>
+          <div class="field">
+            <label for="manual-nome">Nome da loja (opcional)</label>
+            <input type="text" id="manual-nome" name="manual-nome" maxlength="80" autocomplete="off" placeholder="Se deixar vazio, usamos o endereço do link">
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar nas minhas lojas</button>
+          <p class="form-feedback" id="feedback-manual" role="status" aria-live="polite"></p>
+        </form>
       </div>
+
+      <form class="link-bar" id="form-link" aria-describedby="link-ajuda">
+        <label class="link-bar-label" for="link-produto">Tem o link de um produto?</label>
+        <div class="link-bar-row">
+          <input type="url" id="link-produto" name="link-produto" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="https://www.loja.com.br/produto…" aria-describedby="link-ajuda">
+          <button type="button" class="btn" id="colar-link">Colar</button>
+          <button type="submit" class="btn btn-primary" id="achar-cupons">Achar cupons</button>
+        </div>
+        <p class="link-bar-hint" id="link-ajuda">Cole o link que a gente identifica a loja e mostra os cupons dela.</p>
+        <p class="form-feedback link-feedback" id="feedback-link" role="status" aria-live="polite"></p>
+        <div class="reserva-manual" id="reserva-manual" hidden>
+          <p class="reserva-manual-texto">Não consegui ler essa página, mas dá para salvar só o link aqui neste aparelho e abrir o produto depois:</p>
+          <div class="field">
+            <label for="reserva-nome">Nome do produto</label>
+            <input type="text" id="reserva-nome" name="reserva-nome" maxlength="160" autocomplete="off">
+          </div>
+          <div class="reserva-manual-acoes">
+            <button type="button" class="btn btn-primary" id="reserva-salvar">Salvar só o link</button>
+            <button type="button" class="btn btn-ghost" id="reserva-cancelar">Agora não</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="hero-meta" id="atualizado-em" role="status">Carregando dados…</p>
+      <div class="install-row" id="install-row" hidden>
+        <button type="button" class="btn btn-install" id="install-app">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Instalar o Radar neste aparelho
+        </button>
+        <button type="button" class="btn btn-ghost btn-install-dismiss" id="install-dismiss">Agora não</button>
+      </div>
+    </section>
+
+    <section id="suas-lojas" class="secao" aria-labelledby="titulo-suas-lojas">
+      <h2 id="titulo-suas-lojas" tabindex="-1">Suas lojas</h2>
+      <p class="secao-intro">As lojas que você salvou neste aparelho, com os cupons que o Radar já verificou para cada uma.</p>
+      <div id="grade-favoritas" class="grid"></div>
+      <div id="suas-lojas-vazio" class="estado" hidden>
+        <h3>Nenhuma loja salva ainda</h3>
+        <p>Busque a primeira loja pelo nome aqui em cima e toque em “É essa loja” para ela aparecer aqui.</p>
+        <p><button type="button" class="btn btn-primary" id="vazio-buscar">Buscar minha primeira loja</button></p>
+      </div>
+    </section>
+
+    <section id="mercado-livre" class="secao" aria-labelledby="titulo-mercado-livre">
+      <h2 id="titulo-mercado-livre" tabindex="-1">Mercado Livre</h2>
+      <p class="secao-intro">Sempre no Radar, com os cupons conferidos e a página oficial de cupons.</p>
+      <div id="card-mercado-livre" class="ml-wrap"></div>
     </section>
 
     <section id="seus-produtos" class="produtos-section" aria-labelledby="titulo-produtos" hidden>
       <h2 id="titulo-produtos" tabindex="-1">Seus produtos</h2>
       <p class="produtos-intro">Produtos que você colou aqui, salvos só neste aparelho. Os cupons de cada card são os que já estão verificados no Radar para aquela loja — não é uma conferência em tempo real dentro da loja, então confira o desconto no carrinho antes de pagar.</p>
       <div id="grade-produtos" class="grid produtos-grid"></div>
-    </section>
-
-    <section id="lojas" aria-labelledby="titulo-lojas">
-      <h2 id="titulo-lojas" class="visually-hidden">Lojas, cupons e promoções</h2>
-
-      <div class="tabs" role="group" aria-label="Seções do radar">
-        <button type="button" class="tab is-active" data-tab="todos" aria-pressed="true">Todos</button>
-        <button type="button" class="tab" data-tab="meu-site" aria-pressed="false">Meus sites</button>
-        <button type="button" class="tab" data-tab="marketplace" aria-pressed="false">Marketplaces</button>
-        <button type="button" class="tab" data-tab="anunciante-instagram" aria-pressed="false">Anunciantes do Instagram</button>
-        <button type="button" class="tab" data-tab="favoritos" aria-pressed="false">Favoritos</button>
-      </div>
-
-      <form class="toolbar" id="filtros" aria-label="Busca e filtros">
-        <div class="field field-search">
-          <label for="busca">Buscar loja, cupom, categoria ou condição</label>
-          <input type="search" id="busca" name="busca" placeholder="Ex.: tênis, frete grátis, primeira compra, BEMVINDO…" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="filtro-categoria">Categoria</label>
-          <select id="filtro-categoria" name="categoria">
-            <option value="">Todas as categorias</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filtro-status">Status do cupom</label>
-          <select id="filtro-status" name="status">
-            <option value="">Qualquer status</option>
-            <option value="confirmado">Confirmado</option>
-            <option value="candidato">Candidato não testado</option>
-            <option value="expirado">Expirado</option>
-            <option value="sem-cupom">Sem cupom</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filtro-ordenacao">Ordenar por</label>
-          <select id="filtro-ordenacao" name="ordenacao">
-            <option value="relevancia">Confirmado e validade próxima</option>
-            <option value="validade">Validade mais próxima</option>
-            <option value="conferencia">Conferido recentemente</option>
-            <option value="nome">Nome (A–Z)</option>
-          </select>
-        </div>
-        <button type="button" id="limpar-filtros" class="btn btn-ghost">Limpar filtros</button>
-      </form>
-
-      <div class="seal-legend" aria-label="O que cada selo de cupom significa">
-        <span class="seal-legend-item"><span class="seal seal-confirmado">Confirmado</span> visto na página oficial da loja na data da conferência</span>
-        <span class="seal-legend-item"><span class="seal seal-candidato">Candidato não testado</span> fonte externa, sem teste em checkout</span>
-        <span class="seal-legend-item"><span class="seal seal-expirado">Expirado</span> validade vencida, só como histórico</span>
-      </div>
-
-      <p class="result-count" id="contador" role="status" aria-live="polite"></p>
-      <div id="estado" class="estado" hidden></div>
-      <div id="grade" class="grid" aria-live="off"></div>
-    </section>
-
-    <section id="adicionar" class="add-section" aria-labelledby="titulo-adicionar">
-      <h2 id="titulo-adicionar">Adicionar</h2>
-      <p class="add-intro">O que você adicionar aqui fica salvo <strong>só neste aparelho</strong> (no navegador) e aparece junto aos cards, marcado como “Adicionado por você (neste aparelho)”. A única exceção é a barra de link no topo da página: o link que você cola é enviado à função deste próprio site só para ler a página do produto (loja, nome e preço) — e o produto encontrado também fica salvo só neste aparelho.</p>
-
-      <div class="add-shortcuts" role="group" aria-label="Atalhos para adicionar">
-        <button type="button" class="btn" data-add-target="loja">Adicionar loja</button>
-        <button type="button" class="btn" data-add-target="cupom">Adicionar link ou cupom</button>
-        <button type="button" class="btn" data-add-target="instagram">Vi um anúncio no Instagram</button>
-      </div>
-
-      <div class="add-grid">
-        <form id="form-adicionar" class="add-card" aria-labelledby="titulo-form-site">
-          <h3 id="titulo-form-site">Adicionar site, anunciante ou cupom</h3>
-          <div class="field">
-            <label for="add-nome">Nome da loja ou anunciante *</label>
-            <input type="text" id="add-nome" name="nome" required maxlength="80" placeholder="Ex.: Loja que vi no Instagram">
-          </div>
-          <div class="field">
-            <label for="add-url">Link (URL) *</label>
-            <input type="url" id="add-url" name="url" required maxlength="500" placeholder="https://…" inputmode="url">
-          </div>
-          <div class="field">
-            <label for="add-categoria">Categoria</label>
-            <select id="add-categoria" name="categoria">
-              <option value="roupas">Roupas</option>
-              <option value="eletronicos">Eletrônicos</option>
-              <option value="esporte">Esporte</option>
-              <option value="marketplace">Marketplace</option>
-              <option value="outros">Outros</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="add-cupom">Código do cupom (opcional)</label>
-            <input type="text" id="add-cupom" name="cupom" maxlength="60" placeholder="Ex.: BEMVINDO10" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="add-condicoes">Condições / observações (opcional)</label>
-            <textarea id="add-condicoes" name="condicoes" rows="3" maxlength="500" placeholder="Ex.: 10% na primeira compra, válido até o fim do mês"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Salvar neste aparelho</button>
-          <p class="form-feedback" id="feedback-adicionar" role="status" aria-live="polite"></p>
-        </form>
-
-        <form id="form-instagram" class="add-card" aria-labelledby="titulo-form-instagram">
-          <h3 id="titulo-form-instagram">Vi um anúncio no Instagram</h3>
-          <p class="add-note">Sendo honesto: este site <strong>não captura anúncios automaticamente</strong> da sua conta do Instagram. Quando você vir um anúncio interessante, cole o link aqui e ele fica guardado na sua lista, neste aparelho.</p>
-          <div class="field">
-            <label for="ig-link">Link do anúncio ou post *</label>
-            <input type="url" id="ig-link" name="link" required maxlength="500" placeholder="https://www.instagram.com/…" inputmode="url">
-          </div>
-          <div class="field">
-            <label for="ig-loja">Loja / anunciante *</label>
-            <input type="text" id="ig-loja" name="loja" required maxlength="80" placeholder="Ex.: Loja de camisetas oversized">
-          </div>
-          <div class="field">
-            <label for="ig-cupom">Cupom que você viu (opcional)</label>
-            <input type="text" id="ig-cupom" name="cupom" maxlength="60" placeholder="Ex.: PRIMEIRA15" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="ig-categoria">Categoria</label>
-            <select id="ig-categoria" name="categoria">
-              <option value="roupas">Roupas</option>
-              <option value="eletronicos">Eletrônicos</option>
-              <option value="esporte">Esporte</option>
-              <option value="outros">Outros</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary">Guardar anúncio</button>
-          <p class="form-feedback" id="feedback-instagram" role="status" aria-live="polite"></p>
-        </form>
-      </div>
     </section>
   </main>
 
@@ -250,61 +145,35 @@
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="privacidade.html">Privacidade</a>
         <a href="termos.html">Termos de uso</a>
-        <a href="#adicionar" data-add-target="loja">Adicionar site ou anúncio</a>
+        <a href="#buscar">Buscar uma loja</a>
       </nav>
     </div>
   </footer>
 
   <nav class="bottom-nav" aria-label="Navegação principal do celular">
-    <a class="bottom-nav-item" href="#lojas" data-nav-tab="todos" aria-current="page" aria-label="Início: todas as lojas e cupons">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5M6.5 9.5V20h11V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <span>Início</span>
+    <a class="bottom-nav-item" href="#buscar" data-nav="buscar" aria-current="page" aria-label="Buscar loja">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span>Buscar</span>
     </a>
-    <a class="bottom-nav-item" href="#lojas" data-nav-tab="marketplace" aria-label="Marketplaces">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 5.6 4h12.8L20 7.5M4 7.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V7.5M4 7.5h16M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      <span>Marketplaces</span>
-    </a>
-    <button type="button" class="bottom-nav-item bottom-nav-add" id="bottom-add-btn" aria-haspopup="dialog" aria-controls="add-sheet" aria-expanded="false" aria-label="Adicionar loja, link, cupom ou anúncio do Instagram">
-      <span class="bottom-nav-add-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path></svg>
-      </span>
-      <span>Adicionar</span>
-    </button>
-    <a class="bottom-nav-item" href="#lojas" data-nav-tab="favoritos" aria-label="Favoritos">
+    <a class="bottom-nav-item" href="#suas-lojas" data-nav="suas-lojas" aria-label="Suas lojas">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
-      <span>Favoritos</span>
+      <span>Suas lojas</span>
+    </a>
+    <button type="button" class="bottom-nav-item bottom-nav-add" id="bottom-colar-btn" aria-label="Colar link de um produto">
+      <span class="bottom-nav-add-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </span>
+      <span>Colar link</span>
+    </button>
+    <a class="bottom-nav-item" href="#seus-produtos" data-nav="produtos" aria-label="Seus produtos">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      <span>Produtos</span>
     </a>
     <button type="button" class="bottom-nav-item theme-toggle-btn" aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
       <span class="theme-toggle-label">Tema escuro</span>
     </button>
   </nav>
-
-  <div id="add-sheet-backdrop" class="add-sheet-backdrop" hidden>
-    <div id="add-sheet" class="add-sheet" role="dialog" aria-modal="true" aria-labelledby="titulo-add-sheet">
-      <div class="add-sheet-head">
-        <h2 id="titulo-add-sheet">O que você quer adicionar?</h2>
-        <button type="button" id="add-sheet-fechar" class="icon-btn add-sheet-close" aria-label="Fechar opções de adicionar">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-        </button>
-      </div>
-      <p class="add-sheet-note">Fica salvo só neste aparelho, junto aos cards.</p>
-      <div class="add-sheet-options">
-        <button type="button" class="add-sheet-option" data-add-target="loja">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5 5.6 4h12.8L20 7.5M4 7.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V7.5M4 7.5h16M9.5 20.5v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span><strong>Adicionar loja</strong><small>Nome e link de uma loja ou anunciante</small></span>
-        </button>
-        <button type="button" class="add-sheet-option" data-add-target="cupom">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M13.5 7v2M13.5 11v2M13.5 15v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-          <span><strong>Adicionar link ou cupom</strong><small>Código de cupom com o link da loja</small></span>
-        </button>
-        <button type="button" class="add-sheet-option" data-add-target="instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"></circle></svg>
-          <span><strong>Vi um anúncio no Instagram</strong><small>Guardar o link do anúncio ou post</small></span>
-        </button>
-      </div>
-    </div>
-  </div>
 
   <div id="modal-backdrop" class="modal-backdrop" hidden>
     <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
