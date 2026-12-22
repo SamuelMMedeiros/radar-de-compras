@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21",
+  "atualizado_em": "2026-12-22",
   "lojas": [
     {
       "categorias": [
@@ -9,7 +9,7 @@
         {
           "codigo": "LIVESHOP",
           "condicoes": "Ofertas relâmpago de quinta a domingo em produtos selecionados, com até 60% OFF segundo a página oficial; 1 cupom por compra, inserir no checkout.",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "desconto": "até 60% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -38,7 +38,7 @@
           "status": "confirmado",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "validade": "2026-12-31",
           "url_destino": "https://www.samsung.com/br/offer/coupons/"
         },
@@ -50,7 +50,7 @@
           "status": "confirmado",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "validade": "2026-12-31",
           "url_destino": "https://www.samsung.com/br/offer/coupons/"
         }
@@ -63,7 +63,7 @@
       "observacao": "Perfil @samsungbrasil indicado como oficial em regulamentos e na Samsung Newsroom Brasil.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "detalhe": "Página oficial informa campanha de 7 a 27 de dezembro de 2026 e desconto adicional de até 10% no Pix aplicado no carrinho.",
           "fonte_nome": "Samsung Brasil (site oficial)",
           "fonte_url": "https://www.samsung.com/br/offer/holiday/",
@@ -119,7 +119,7 @@
         {
           "codigo": null,
           "condicoes": "Primeira compra online: cadastre o e-mail no pop-up do site oficial e o código chega por e-mail (a loja não publica o código). Valor mínimo não informado pela fonte.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "15% OFF",
           "fonte_nome": "Insider Store (central de ajuda oficial)",
           "fonte_url": "https://suporte.insiderstore.com.br/hc/pt-br/articles/9732392193428-A-INSIDER-Informa%C3%A7%C3%B5es-sobre-a-Empresa",
@@ -131,7 +131,7 @@
         {
           "codigo": "THIAGOCANOVA",
           "condicoes": "Todo o site, sem pedido mínimo, cumulativo com promoções (inclusive kits e ofertas) e reutilizável, segundo o criador (dez/2026). Candidato não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "15% OFF",
           "fonte_nome": "Thiago Cânova (cupom Insider, dezembro de 2026)",
           "fonte_url": "https://thiagocanova.com.br/cupom-de-desconto-insider-store/",
@@ -150,7 +150,7 @@
       "ofertas": [
         {
           "titulo": "Camiseta Oversized Comfy de R$ 249 por R$ 149",
-          "detalhe": "40% OFF na página Minhas Promos da Insider (leitura de 20/12/2026); confira tamanhos e disponibilidade.",
+          "detalhe": "Preço de R$ 149 visto em 21/12/2026; em 22/12/2026 a página Minhas Promos abriu personalizada, sem preços legíveis — preço não reconfirmado, confira na loja.",
           "fonte_nome": "Insider Store (Minhas Promos oficial)",
           "fonte_url": "https://www.insiderstore.com.br/collections/minhas-promos",
           "conferido_em": "2026-12-21"
@@ -180,7 +180,7 @@
         {
           "codigo": "GANHE10",
           "condicoes": "Seleção Alameda, acima de R$ 199, de 01/12/2026 a 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "desconto": "10% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -197,7 +197,7 @@
           "status": "confirmado",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "validade": "2027-01-03",
           "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto"
         },
@@ -209,9 +209,69 @@
           "status": "confirmado",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "validade": "2027-01-03",
           "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto"
+        },
+        {
+          "codigo": "LOOK30",
+          "condicoes": "Seleção feminina, de 13/12/2026 às 12h até 28/12/2026 às 09h ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
+          "conferido_em": "2026-12-22",
+          "desconto": "30% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "30% OFF extra na seleção feminina",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "BLUSAS25",
+          "condicoes": "Blusas da seleção feminina (até 50% OFF + 25% extra), até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
+          "conferido_em": "2026-12-22",
+          "desconto": "25% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "25% OFF extra em blusas",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "ESPECIAL30",
+          "condicoes": "Acessórios, levando 2 peças, até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
+          "conferido_em": "2026-12-22",
+          "desconto": "30% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "2 peças = 30% OFF em acessórios",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "ASHUA20",
+          "condicoes": "Seleção ASHUA curve/plus size, de 21/12/2026 às 09h até 26/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
+          "conferido_em": "2026-12-22",
+          "desconto": "20% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "20% OFF extra curve/plus size",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-26"
+        },
+        {
+          "codigo": "BASICOS15",
+          "condicoes": "Básicos de verão da seleção feminina, compras acima de R$ 99, de 21/12/2026 às 09h até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
+          "conferido_em": "2026-12-22",
+          "desconto": "15% OFF",
+          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "status": "confirmado",
+          "titulo": "15% OFF extra em básicos de verão acima de R$ 99",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "validade": "2026-12-28"
         }
       ],
       "descricao": "Varejista brasileira de moda que anuncia campanhas e cupons no Instagram.",
@@ -223,10 +283,10 @@
       "ofertas": [
         {
           "titulo": "Progressivo: R$ 199 = 15% OFF ou R$ 249 = 35% OFF",
-          "detalhe": "Toda a seleção, de 21/12/2026 às 09h até 23/12/2026 às 09h (horário de Brasília), segundo a página oficial de cupons; também 5% OFF na primeira compra no app. Confira se o desconto é automático na sacola.",
+          "detalhe": "Toda a seleção, de 21/12/2026 às 09h até 23/12/2026 às 09h (horário de Brasília), segundo a página oficial de cupons; também progressivo ASHUA (curve/plus size) nos mesmos valores e prazo e 5% OFF na primeira compra no app. Confira se o desconto é automático na sacola.",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
-          "conferido_em": "2026-12-21"
+          "conferido_em": "2026-12-22"
         }
       ],
       "tipo": "anunciante-instagram",
@@ -256,7 +316,7 @@
       "id": "reserva",
       "instagram": "@reserva",
       "nome": "Reserva",
-      "observacao": "Perfil @reserva indicado como Instagram oficial da Reserva em página oficial da marca (FAQ Reserva X). Código é de vendedor individual, por isso candidato.",
+      "observacao": "Loja oficial sem preços legíveis na leitura pública de 22/12/2026 (limitação de renderização); oferta mantida da conferência anterior, cupom segue candidato.",
       "ofertas": [
         {
           "conferido_em": "2026-12-20",
@@ -279,7 +339,7 @@
         {
           "codigo": "PRIMEIRACOMPRA",
           "condicoes": "Somente na primeira compra pelo Nike App, uso único por conta; aplicar no carrinho do app. Valor mínimo e validade não informados na página — confira no regulamento da campanha.",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "desconto": "5% OFF",
           "fonte_nome": "Nike Brasil (página oficial de cupons)",
           "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",

@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-21",
+  "atualizado_em": "2026-12-22",
   "lojas": [
     {
       "id": "mercado-livre",
@@ -78,9 +78,33 @@
           "titulo": "10% OFF em produtos elegíveis",
           "url_destino": "https://shopee.com.br",
           "validade": null
+        },
+        {
+          "codigo": "T0PM3M3S",
+          "condicoes": "Compras de R$ 60 ou mais, segundo a fonte em 21/12/2026; validade não informada. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "R$ 20 OFF",
+          "fonte_nome": "@cupons-do-dia.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/cupons-do-dia.bsky.social/post/3n56luh6wvw2a",
+          "status": "candidato",
+          "titulo": "R$ 20 OFF em compras de R$ 60 ou mais",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "C4PRIC0RN10",
+          "condicoes": "Compras acima de R$ 40, segundo a fonte em 21/12/2026; validade não informada. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "R$ 10 OFF",
+          "fonte_nome": "@baixoupreco.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/baixoupreco.bsky.social/post/3n56skyoh622o",
+          "status": "candidato",
+          "titulo": "R$ 10 OFF acima de R$ 40",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
         }
       ],
-      "observacao": "A leitura direta de shopee.com.br foi bloqueada nesta pesquisa e nenhuma página oficial pública de cupons foi localizada em fonte aberta; cupons da Shopee costumam ficar na carteira da conta/app, então todos os códigos aqui são candidatos não testados."
+      "observacao": "Leitura pública da loja bloqueada em 22/12/2026; cupons seguem candidatos de fontes externas, não testados."
     },
     {
       "id": "amazon-brasil",
@@ -141,6 +165,18 @@
           "titulo": "30% OFF na compra de 6 itens",
           "url_destino": "https://amazon.com.br",
           "validade": null
+        },
+        {
+          "codigo": "CC15",
+          "condicoes": "Casa e Cozinha, válido até 31/12/2026 segundo a fonte; valor mínimo não informado. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "15% OFF",
+          "fonte_nome": "Ofertas Seletronic",
+          "fonte_url": "https://ofertas.seletronic.com.br/cupom/15-off-na-amazon-em-casa-e-cozinha/",
+          "status": "candidato",
+          "titulo": "15% OFF em Casa e Cozinha",
+          "url_destino": "https://amazon.com.br",
+          "validade": "2026-12-31"
         }
       ],
       "observacao": "Nenhuma página oficial pública de cupons foi localizada em fonte aberta nesta pesquisa; parte dos cupons é de ativação no app/produto ou exclusiva Prime, então os itens acima são candidatos não testados."
@@ -161,8 +197,8 @@
       "favorito_padrao": false,
       "ofertas": [
         {
-          "conferido_em": "2026-12-21",
-          "detalhe": "Página oficial reconferida em 21/12/2026: até R$ 300 OFF em Casa/Construção e em Notebooks/Tablets, até R$ 200 OFF em Móveis e até R$ 300 OFF em Motorola; códigos e condições por categoria na página.",
+          "conferido_em": "2026-12-22",
+          "detalhe": "Página oficial reconferida em 22/12/2026: até R$ 300 OFF em Casa/Construção, Notebooks/Tablets e Motorola, até R$ 200 OFF em Móveis, e novos banners de até R$ 125 OFF em itens selecionados, até 10% OFF em produtos selecionados e até 10% OFF em decoração de Natal; códigos e condições por categoria na página/app, validade não informada.",
           "fonte_nome": "Magalu (página oficial de cupons)",
           "fonte_url": "https://especiais.magazineluiza.com.br/cupom-de-desconto/",
           "titulo": "Cupons de Natal de até R$ 350"
@@ -229,6 +265,13 @@
           "fonte_nome": "Big Cupom",
           "fonte_url": "https://www.bigcupom.com.br/loja/americanas",
           "titulo": "Cupons de dezembro conferidos em 20/12/2026"
+        },
+        {
+          "conferido_em": "2026-12-22",
+          "detalhe": "Banner oficial visto em 22/12/2026: Natal com até 50% de desconto e Oferta do Dia; sem código legível na página e sem validade detalhada informada.",
+          "fonte_nome": "Americanas (página oficial de ofertas)",
+          "fonte_url": "https://www.americanas.com.br/hotsite/melhoresofertas",
+          "titulo": "Natal com até 50% de desconto"
         }
       ],
       "cupons": [
@@ -446,8 +489,8 @@
       "favorito_padrao": false,
       "ofertas": [
         {
-          "conferido_em": "2026-12-21",
-          "detalhe": "Página oficial aberta em 21/12/2026 sem códigos legíveis no texto (conteúdo dinâmico); cupons abaixo seguem candidatos. FRIOZINHO tinha validade até 21/12/2026 — último dia.",
+          "conferido_em": "2026-12-22",
+          "detalhe": "Página oficial aberta em 22/12/2026 sem códigos legíveis no texto (conteúdo dinâmico); cupons abaixo seguem candidatos, exceto FRIOZINHO, expirado em 21/12/2026.",
           "fonte_nome": "KaBuM! (página oficial de cupons)",
           "fonte_url": "https://www.kabum.com.br/hotsite/cupons/",
           "titulo": "Central de cupons com até 30% de desconto"
@@ -469,7 +512,7 @@
         {
           "codigo": "JBL25OFF",
           "condicoes": "Só em produtos JBL selecionados, aplicando no carrinho; válido até 01/01/2027 segundo a fonte (outras fontes divergem). Valor mínimo não informado. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "25% OFF",
           "fonte_nome": "CupomZeiros",
           "fonte_url": "https://www.cupomzeiros.com/desconto/kabum",
@@ -481,11 +524,11 @@
         {
           "codigo": "FRIOZINHO",
           "condicoes": "Só em produtos selecionados da campanha, até 21/12/2026 segundo a fonte. Valor mínimo não informado. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "15% OFF",
           "fonte_nome": "Cupons360",
           "fonte_url": "https://cupons360.com.br/loja/cupom-de-desconto-kabum/",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "15% OFF em produtos selecionados",
           "url_destino": "https://kabum.com.br",
           "validade": "2026-12-21"
@@ -493,7 +536,7 @@
         {
           "codigo": "CONEC10",
           "condicoes": "Só nos produtos da lista oficial da campanha, até 31/12/2026 às 23h59 ou até esgotarem as cotas de uso. Valor mínimo não informado pela fonte. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "10% OFF",
           "fonte_nome": "Seletronic (cupons KaBuM! de 14/12/2026)",
           "fonte_url": "https://seletronic.com.br/cupom-kabum-3-codigos-ate-10-off-validade-estendida-14-12-2026/",
@@ -501,6 +544,66 @@
           "titulo": "10% OFF em produtos selecionados",
           "url_destino": "https://www.kabum.com.br",
           "validade": "2026-12-31"
+        },
+        {
+          "codigo": "ENERGIA10",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "10% OFF",
+          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/10-off-com-o-cupom-energia10-59784.html",
+          "status": "candidato",
+          "titulo": "10% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-29"
+        },
+        {
+          "codigo": "CONFORTO10",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "10% OFF",
+          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/10-off-em-itens-selecionados-usando-o-cupom-conforto10-aproveite-a-oferta-especi-56728.html",
+          "status": "candidato",
+          "titulo": "10% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2027-01-01"
+        },
+        {
+          "codigo": "ZAFADINHO10",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "10% OFF",
+          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/10-off-com-o-cupom-zafadinho10-59786.html",
+          "status": "candidato",
+          "titulo": "10% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2027-01-01"
+        },
+        {
+          "codigo": "INSANOS",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "5% OFF",
+          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/5-off-com-o-cupom-insanos-59785.html",
+          "status": "candidato",
+          "titulo": "5% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-31"
+        },
+        {
+          "codigo": "AJAZZ5",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "5% OFF",
+          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/5-off-em-produtos-selecionados-com-o-cupom-ajazz5-55674.html",
+          "status": "candidato",
+          "titulo": "5% OFF em produtos selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-24"
         }
       ],
       "observacao": "Página oficial de cupons conferida em 20/12/2026 (kabum.com.br/hotsite/cupons, linkada pela página oficial de Black Friday da loja). Os códigos listados aqui são candidatos de fontes externas, não confirmados nessa página. Também é anunciante no Instagram (@kabum); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @kabum indicado nos canais oficiais do app KaBuM! (Google Play/App Store)."
@@ -526,8 +629,8 @@
           "titulo": "10% OFF em compras acima de R$ 199 (sem código na fonte)"
         },
         {
-          "conferido_em": "2026-12-20",
-          "detalhe": "Página oficial da campanha reúne produtos com o cupom NATALPICHAU aplicado nos itens listados.",
+          "conferido_em": "2026-12-22",
+          "detalhe": "Campanha oficial ativa em 22/12/2026 com 190 produtos; percentual do cupom não declarado na página (15% é do Pix) — confira o preço final no produto.",
           "fonte_nome": "Pichau (site oficial)",
           "fonte_url": "https://www.pichau.com.br/natalpichau",
           "titulo": "Campanha NATALPICHAU no site oficial"
@@ -537,7 +640,7 @@
         {
           "codigo": "PROJETOVERAO",
           "condicoes": "Só nos produtos listados na página oficial do cupom (ventoinhas, water coolers e coolers); aplicar no carrinho antes de finalizar. Valor mínimo não informado na página.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "10% OFF",
           "fonte_nome": "Pichau (página oficial do cupom)",
           "fonte_url": "https://www.pichau.com.br/promocao/cupons/PROJETOVERAO",
@@ -549,7 +652,7 @@
         {
           "codigo": "DINGOBELLS",
           "condicoes": "Só nos produtos listados na página oficial do cupom (periféricos, headsets, teclados, mouses e afins); aplicar no carrinho antes de finalizar. Valor mínimo não informado na página.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-22",
           "desconto": "20% OFF",
           "fonte_nome": "Pichau (página oficial do cupom)",
           "fonte_url": "https://www.pichau.com.br/promocao/cupons/DINGOBELLS",
@@ -582,8 +685,8 @@
           "titulo": "Natal na Tera com até 75% de desconto"
         },
         {
-          "conferido_em": "2026-12-21",
-          "detalhe": "6 cupons ativos em 21/12/2026, incluindo R$ 50 OFF em produtos selecionados até 04/01/2027 e R$ 4,90 OFF em filamentos eSUN (mínimo R$ 80) até 14/01/2027; códigos aparecem ao tocar no cupom na página oficial.",
+          "conferido_em": "2026-12-22",
+          "detalhe": "Página oficial em 22/12/2026 lista 16 cupons ativos (ex.: R$ 150 OFF em cadeiras Elements acima de R$ 1.599 até 04/01/2027, 10% OFF em gabinetes acima de R$ 100 até 28/12/2026, R$ 30 OFF em memórias até 28/12/2026); códigos e condições na página oficial.",
           "fonte_nome": "TerabyteShop (página oficial de cupons)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons",
           "titulo": "Página oficial de cupons ativos"
@@ -629,7 +732,7 @@
         {
           "codigo": "PLMPROMAXINSTA",
           "condicoes": "Só nas placas-mãe selecionadas da página oficial do cupom (13 modelos na conferência); quantidade de cupons limitada.",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "desconto": "5% OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/PLMPROMAXINSTA",
@@ -641,7 +744,7 @@
         {
           "codigo": "30OFFDDR5",
           "condicoes": "Só nas memórias DDR5 selecionadas da página oficial do cupom (4 modelos na conferência); quantidade de cupons limitada.",
-          "conferido_em": "2026-12-21",
+          "conferido_em": "2026-12-22",
           "desconto": "R$ 30 OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5",
@@ -649,6 +752,42 @@
           "titulo": "R$ 30 OFF em memórias selecionadas",
           "url_destino": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5",
           "validade": "2026-12-28"
+        },
+        {
+          "codigo": "NATALCOMRGB",
+          "condicoes": "Gabinetes selecionados, compras acima de R$ 100, até 28/12/2026 segundo a fonte; a condição consta na lista oficial, mas o código veio de fonte externa. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "10% OFF",
+          "fonte_nome": "@barracadobyte.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/barracadobyte.bsky.social/post/3n56wyfg6mn23",
+          "status": "candidato",
+          "titulo": "10% OFF em gabinetes selecionados",
+          "url_destino": "https://www.terabyteshop.com.br/cupons",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "ENERGIANATALINA",
+          "condicoes": "Fontes selecionadas, compras acima de R$ 40, até 28/12/2026 segundo a fonte; código de fonte externa. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "5% OFF",
+          "fonte_nome": "@barracadobyte.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/barracadobyte.bsky.social/post/3n5736iqyee2u",
+          "status": "candidato",
+          "titulo": "5% OFF em fontes selecionadas",
+          "url_destino": "https://www.terabyteshop.com.br/cupons",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "DT3ZIN",
+          "condicoes": "Cadeiras DT3 selecionadas, compras acima de R$ 699, até 04/01/2027 segundo a fonte; código de fonte externa. Candidato não testado.",
+          "conferido_em": "2026-12-22",
+          "desconto": "5% OFF",
+          "fonte_nome": "@barracadobyte.bsky.social (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/barracadobyte.bsky.social/post/3n56rxi3nlq2o",
+          "status": "candidato",
+          "titulo": "5% OFF em cadeiras DT3 selecionadas",
+          "url_destino": "https://www.terabyteshop.com.br/cupons",
+          "validade": "2027-01-04"
         }
       ],
       "observacao": "A fonte declara que os códigos vêm de feed de afiliados/autor e não são testados no checkout; por isso todos são candidatos, nunca garantidos. Também é anunciante no Instagram (@terabyteshop); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @terabyteshop indicado como oficial em post público da própria conta alertando sobre perfis falsos. Cupons confirmados na página oficial da loja."
