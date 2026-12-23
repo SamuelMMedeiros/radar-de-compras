@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-22",
+  "atualizado_em": "2026-12-23",
   "lojas": [
     {
       "categorias": [
@@ -75,8 +75,8 @@
       "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-22",
-          "detalhe": "Reconferido em 22/12/2026: Natal Black prorrogado até 22/12 às 23h59, oversized de R$ 49,90 a R$ 59,90 (Rising R$ 49,90, Kurabu R$ 57,90, maioria R$ 59,90) e 10% de cashback anunciado; depois o preço anunciado sobe para R$ 99,90. Frete grátis acima de R$ 200 (visto em 21/12) não apareceu no texto lido em 22/12 — confira na loja.",
+          "conferido_em": "2026-12-23",
+          "detalhe": "Reconferido em 23/12/2026: oversized de R$ 49,90 a R$ 59,90 (Rising R$ 49,90, Kurabu R$ 57,90, maioria R$ 59,90) com selo Natal e 10% de cashback — mesmo preço de ontem, mesmo após o fim anunciado do Natal Black em 22/12 às 23h59; sem novo prazo informado. Frete grátis acima de R$ 200 (visto em 21/12) não apareceu no texto lido em 22 e 23/12 — confira na loja.",
           "fonte_nome": "Berzerk (coleção oversized oficial)",
           "fonte_url": "https://berzerk.com.br/collections/oversized",
           "titulo": "Oversized entre R$ 49,90 e R$ 59,90"
@@ -124,11 +124,11 @@
       "observacao": "Loja de camisetas e oversized.",
       "ofertas": [
         {
-          "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99",
-          "detalhe": "Conferido em 22/12/2026: Essential R$ 29,99 (última oferta do ano, sem data final informada), Poliamida/Prime Fit R$ 39,99 no banner (grade a R$ 39,90), oversized State of Alpha R$ 59,90; frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
+          "conferido_em": "2026-12-23",
+          "detalhe": "Conferido em 23/12/2026: Essential R$ 29,99 (última oferta do ano, sem data final informada), Poliamida/Prime Fit R$ 39,99 no banner (grade a R$ 39,90), oversized State of Alpha R$ 59,90, frete grátis acima de R$ 149, 10% de cashback e 3% extra no Pix. Loja assumida a partir do pedido, sem confirmação.",
           "fonte_nome": "Alpha Co (site oficial)",
           "fonte_url": "https://usealphaco.com.br",
-          "conferido_em": "2026-12-22"
+          "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99"
         }
       ],
       "tipo": "meu-site",
@@ -146,7 +146,7 @@
       "id": "black-dragon-esporte",
       "instagram": null,
       "nome": "Black Dragon Esporte",
-      "observacao": "Nenhum cupom confiável. Leitura da página inicial retornou vazia em 21 e 22/12/2026 (bloqueio/JS); preços mantidos são os conferidos em 20/12/2026 — confirmar na loja.",
+      "observacao": "Leitura da página retornou vazia em 21, 22 e 23/12/2026; preços e condições abaixo são da conferência de 20/12/2026 — confirme na loja antes de comprar. Sem cupom confiável localizado.",
       "ofertas": [
         {
           "conferido_em": "2026-12-20",
