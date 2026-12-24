@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23",
+  "atualizado_em": "2026-12-24",
   "lojas": [
     {
       "categorias": [
@@ -13,7 +13,7 @@
       "id": "mercado-livre",
       "instagram": null,
       "nome": "Mercado Livre",
-      "observacao": "Central oficial de cupons: mercadolivre.com.br/ofertas/cupons. Decisão de 2026-12-21: o Radar não lista cupom individual do Mercado Livre sem verificar na própria loja; os botões abrem a central oficial já com o código de afiliado de quem mantém o site (pode abrir no app), e os cupons disponíveis aparecem lá dentro, conforme a conta da pessoa.",
+      "observacao": "Central oficial de cupons: mercadolivre.com.br/ofertas/cupons. Decisão de 2026-12-21: o Radar não lista cupom individual do Mercado Livre sem verificar na própria loja; os botões abrem a central oficial já com o código de afiliado de quem mantém o site (pode abrir no app), e os cupons disponíveis aparecem lá dentro, conforme a conta da pessoa. Em 24/12/2026 havia candidatos divulgados fora da loja (ex.: PEGUESEUOFF 30% OFF teto R$ 500 até 26/12, SELECAONOML30 até 01/01/2027), não testados; por regra do site, o Mercado Livre entra só com a central oficial de cupons, sem cupom individual nos dados.",
       "ofertas": [],
       "tipo": "marketplace",
       "url": "https://www.mercadolivre.com.br/",
@@ -26,6 +26,30 @@
         "roupas"
       ],
       "cupons": [
+        {
+          "codigo": "20D3Z99UP",
+          "condicoes": "Compras acima de R$ 99 segundo a fonte de 23/12/2026, sem validade informada. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 20 OFF",
+          "fonte_nome": "Bluesky @promosincriveis (23/12/2026)",
+          "fonte_url": "https://bsky.app/profile/promosincriveis.bsky.social/post/3n5eiu7jjju27",
+          "status": "candidato",
+          "titulo": "R$ 20 OFF acima de R$ 99",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "F3L1ZN4T4LSH0",
+          "condicoes": "Compras acima de R$ 99 segundo a fonte de 23/12/2026, sem validade informada. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 20 OFF",
+          "fonte_nome": "Bluesky @cupons-do-dia (23/12/2026)",
+          "fonte_url": "https://bsky.app/profile/cupons-do-dia.bsky.social/post/3n5dwsqqovn2g",
+          "status": "candidato",
+          "titulo": "R$ 20 OFF acima de R$ 99",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
         {
           "codigo": "F1N4LD04N0SH0",
           "condicoes": "R$ 70 OFF em compras acima de R$ 350, divulgado em 23/12/2026; cupons Shopee esgotam rápido e podem exigir resgate no app. Candidato não testado.",
@@ -138,6 +162,30 @@
       ],
       "cupons": [
         {
+          "codigo": "PRIMENATAL25",
+          "condicoes": "Só novos assinantes Prime, itens vendidos e enviados pela Amazon, sem data final informada. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 25 OFF",
+          "fonte_nome": "Ygor Freitas (atualizado em 23/12/2026)",
+          "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
+          "status": "candidato",
+          "titulo": "R$ 25 OFF a partir de R$ 80 para novos Prime",
+          "url_destino": "https://amazon.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "LIVROS30",
+          "condicoes": "Itens selecionados, válido até 25/12/2026 segundo a fonte. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "30% OFF",
+          "fonte_nome": "Bluesky @promolivromenma (23/12/2026)",
+          "fonte_url": "https://bsky.app/profile/promolivromenma.bsky.social/post/3n5eunpz3zc23",
+          "status": "candidato",
+          "titulo": "30% OFF em livros e mangás selecionados",
+          "url_destino": "https://amazon.com.br",
+          "validade": "2026-12-25"
+        },
+        {
           "codigo": null,
           "condicoes": "Só no app, sem código: resgate na página do produto de Cama e Banho elegível. Valor mínimo e teto não informados pela fonte. Não testado em checkout.",
           "conferido_em": "2026-12-20",
@@ -212,6 +260,18 @@
         "roupas"
       ],
       "cupons": [
+        {
+          "codigo": "LU250",
+          "condicoes": "Condições e validade não informadas na tabela atualizada em 23/12/2026. Candidato não testado. A página oficial de cupons lida em 24/12 anuncia até R$ 350 OFF sem exibir códigos.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 250 OFF",
+          "fonte_nome": "Tecnoblog (atualizado em 23/12/2026)",
+          "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-magalu/",
+          "status": "candidato",
+          "titulo": "R$ 250 OFF em itens selecionados",
+          "url_destino": "https://www.magazineluiza.com.br/",
+          "validade": null
+        },
         {
           "codigo": "LU350",
           "condicoes": "Somente no aplicativo, em compras acima de R$ 3.500 em produtos elegíveis, segundo a fonte em 20/12/2026. Não testado em checkout.",
@@ -409,72 +469,72 @@
       "cupons": [
         {
           "codigo": "SNBR03",
-          "condicoes": "Compras a partir de R$ 125 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026 e republicado pela fonte em 20/12/2026. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Compras a partir de R$ 125 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026 e republicado pela fonte em 20/12/2026. Não testado em checkout. Leva SNBR era da venda de 15 a 18/12/2026 segundo agregador conferido em 24/12; marcado como expirado.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 17 OFF",
           "fonte_nome": "Tecnoblog",
           "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 17 OFF em compras a partir de R$ 125",
           "url_destino": "https://pt.aliexpress.com/",
-          "validade": null
+          "validade": "2026-12-18"
         },
         {
           "codigo": "SNBR07",
-          "condicoes": "Compras a partir de R$ 319 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Compras a partir de R$ 319 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout. Leva SNBR era da venda de 15 a 18/12/2026 segundo agregador conferido em 24/12; marcado como expirado.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 40 OFF",
           "fonte_nome": "Tecnoblog",
           "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 40 OFF em compras a partir de R$ 319",
           "url_destino": "https://pt.aliexpress.com/",
-          "validade": null
+          "validade": "2026-12-18"
         },
         {
           "codigo": "SNBR14",
-          "condicoes": "Compras a partir de R$ 622 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Compras a partir de R$ 622 em itens elegíveis, segundo o Tecnoblog atualizado em 15/12/2026. Não testado em checkout. Leva SNBR era da venda de 15 a 18/12/2026 segundo agregador conferido em 24/12; marcado como expirado.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 80 OFF",
           "fonte_nome": "Tecnoblog",
           "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 80 OFF em compras a partir de R$ 622",
           "url_destino": "https://pt.aliexpress.com/",
-          "validade": null
+          "validade": "2026-12-18"
         },
         {
           "codigo": "BDBR4",
-          "condicoes": "Brand Day: pedidos a partir de R$ 610, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
-          "conferido_em": "2026-12-21",
+          "condicoes": "Brand Day: pedidos a partir de R$ 610, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado. Expirou em 23/12/2026 às 23h59.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 62 OFF",
           "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
           "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 62 OFF em compras a partir de R$ 610 (Brand Day)",
           "url_destino": "https://pt.aliexpress.com/",
           "validade": "2026-12-23"
         },
         {
           "codigo": "BDBR5",
-          "condicoes": "Brand Day: pedidos a partir de R$ 860, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
-          "conferido_em": "2026-12-21",
+          "condicoes": "Brand Day: pedidos a partir de R$ 860, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado. Expirou em 23/12/2026 às 23h59.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 93 OFF",
           "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
           "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 93 OFF em compras a partir de R$ 860 (Brand Day)",
           "url_destino": "https://pt.aliexpress.com/",
           "validade": "2026-12-23"
         },
         {
           "codigo": "BDBR6",
-          "condicoes": "Brand Day: pedidos a partir de R$ 1.650, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado.",
-          "conferido_em": "2026-12-21",
+          "condicoes": "Brand Day: pedidos a partir de R$ 1.650, válido até 23/12/2026 às 23h59 segundo a fonte, podendo acabar antes. Candidato não testado. Expirou em 23/12/2026 às 23h59.",
+          "conferido_em": "2026-12-24",
           "desconto": "R$ 185 OFF",
           "fonte_nome": "@topaoferta.bsky.social (21/12/2026)",
           "fonte_url": "https://bsky.app/profile/topaoferta.bsky.social/post/3n56emvx6u22i",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 185 OFF em compras a partir de R$ 1.650 (Brand Day)",
           "url_destino": "https://pt.aliexpress.com/",
           "validade": "2026-12-23"
@@ -504,6 +564,54 @@
         "eletronicos"
       ],
       "cupons": [
+        {
+          "codigo": "VGA8",
+          "condicoes": "Produtos de VGA selecionados, válido até 25/12/2026 segundo agregador atualizado em 24/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "8% OFF",
+          "fonte_nome": "Cuponito (atualizado em 24/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/desconto/cupom-desconto-kabum-br",
+          "status": "candidato",
+          "titulo": "8% OFF em placas de vídeo",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-25"
+        },
+        {
+          "codigo": "SACY15",
+          "condicoes": "Produtos Sacy selecionados, válido até 25/12/2026 segundo agregador atualizado em 24/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "15% OFF",
+          "fonte_nome": "Cuponito (atualizado em 24/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/desconto/cupom-desconto-kabum-br",
+          "status": "candidato",
+          "titulo": "15% OFF em produtos Sacy",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-25"
+        },
+        {
+          "codigo": "PLAY150",
+          "condicoes": "Itens selecionados, válido até 28/12/2026 segundo agregador atualizado em 24/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 150 OFF",
+          "fonte_nome": "Cupomzeiros (atualizado em 24/12/2026)",
+          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/r-150-off-em-itens-selecionados-usando-o-cupom-play150-aproveite-a-oferta-especi-60773.html",
+          "status": "candidato",
+          "titulo": "R$ 150 OFF em itens selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-28"
+        },
+        {
+          "codigo": "APPNINJA",
+          "condicoes": "Seleção exclusiva do aplicativo, condições no regulamento da loja, sem validade exibida na página oficial conferida em 24/12/2026.",
+          "conferido_em": "2026-12-24",
+          "desconto": "10% OFF",
+          "fonte_nome": "KaBuM! (página oficial da campanha)",
+          "fonte_url": "https://kabum.com.br/hotsite/blackfriday/",
+          "status": "confirmado",
+          "titulo": "10% OFF na seleção do app",
+          "url_destino": "https://kabum.com.br",
+          "validade": null
+        },
         {
           "codigo": "TONOKABUM",
           "condicoes": "Primeira compra pelo site ou app, em produtos vendidos e entregues pelo KaBuM!, conforme exceções da campanha, segundo a fonte em 20/12/2026. Não testado em checkout.",
@@ -705,6 +813,18 @@
         "eletronicos"
       ],
       "cupons": [
+        {
+          "codigo": "SUPERPROMOMN",
+          "condicoes": "15 monitores selecionados, válido até 27/12/2026 segundo a fonte de 21/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-24",
+          "desconto": "R$ 30 OFF",
+          "fonte_nome": "Bluesky @barracadobyte (21/12/2026)",
+          "fonte_url": "https://bsky.app/profile/barracadobyte.bsky.social/post/3n57ib55p4o2l",
+          "status": "candidato",
+          "titulo": "R$ 30 OFF em monitores selecionados",
+          "url_destino": "https://www.terabyteshop.com.br/",
+          "validade": "2026-12-27"
+        },
         {
           "codigo": "MONIPROMO",
           "condicoes": "Só nos modelos selecionados da campanha, até 21/12/2026 segundo a fonte; a própria fonte declara código ainda não testado. Valor mínimo não informado. Não constava na página oficial de cupons em 21/12/2026.",
