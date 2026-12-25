@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-24",
+  "atualizado_em": "2026-12-25",
   "lojas": [
     {
       "categorias": [
@@ -75,8 +75,8 @@
       "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-24",
-          "detalhe": "Conferido em 24/12/2026: Rising R$ 49,90, Kurabu R$ 57,90, maioria R$ 59,90, com 10% de cashback. A home anuncia 'última oferta do ano: só até hoje, 23h59; depois a oversized sobe para R$ 99,90'. Frete grátis acima de R$ 200 (visto em 21/12) não apareceu nas páginas lidas em 24/12.",
+          "conferido_em": "2026-12-25",
+          "detalhe": "Conferido em 25/12/2026: Rising R$ 49,90, Kurabu R$ 57,90, maioria R$ 59,90, com 10% de cashback. A home repetiu/prorrogou o aviso: 'última oferta do ano: só até hoje, 23h59; depois a oversized sobe para R$ 99,90'. Frete grátis acima de R$ 200 (visto em 21/12) não apareceu nas páginas lidas em 24 e 25/12.",
           "fonte_nome": "Berzerk (loja oficial)",
           "fonte_url": "https://berzerk.com.br/collections/oversized",
           "titulo": "Oversized R$ 49,90–59,90 só até hoje 23h59"
@@ -124,8 +124,8 @@
       "observacao": "Loja de camisetas e oversized.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-24",
-          "detalhe": "Conferido em 24/12/2026 na Alpha Co (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99 ('última oferta do ano', sem data final), Poliamida/Prime R$ 39,99, frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
+          "conferido_em": "2026-12-25",
+          "detalhe": "Conferido em 25/12/2026 na Alpha Co (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99 ('última oferta do ano', sem data final), Poliamida/Prime R$ 39,99 no banner (R$ 39,90 nos produtos), frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
           "fonte_nome": "Alpha Co (loja oficial)",
           "fonte_url": "https://usealphaco.com.br",
           "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99"
@@ -150,28 +150,28 @@
       "ofertas": [
         {
           "conferido_em": "2026-12-20",
-          "detalhe": "Condição anunciada na conferência de 2026-12-20. Leitura da página vazia em 21, 22, 23 e 24/12/2026 — confirme na loja.",
+          "detalhe": "Condição anunciada na conferência de 2026-12-20. Leitura da página vazia em 21, 22, 23, 24 e 25/12/2026 — confirme na loja.",
           "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
           "fonte_url": null,
           "titulo": "Frete grátis de Natal acima de R$ 100"
         },
         {
           "conferido_em": "2026-12-20",
-          "detalhe": "Kit com 3 shorts 2 em 1 e 3 camisetas dry fit, preço Pix conferido em 2026-12-20. Leitura da página vazia em 21, 22, 23 e 24/12/2026 — confirme na loja.",
+          "detalhe": "Kit com 3 shorts 2 em 1 e 3 camisetas dry fit, preço Pix conferido em 2026-12-20. Leitura da página vazia em 21, 22, 23, 24 e 25/12/2026 — confirme na loja.",
           "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
           "fonte_url": null,
           "titulo": "Kit 6 peças por R$ 189,91 no Pix"
         },
         {
           "conferido_em": "2026-12-20",
-          "detalhe": "Preço por peça levando 3, conferido em 2026-12-20. Leitura da página vazia em 21, 22, 23 e 24/12/2026 — confirme na loja.",
+          "detalhe": "Preço por peça levando 3, conferido em 2026-12-20. Leitura da página vazia em 21, 22, 23, 24 e 25/12/2026 — confirme na loja.",
           "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
           "fonte_url": null,
           "titulo": "Shorts 2 em 1 levando 3 por R$ 43,30 cada"
         },
         {
           "conferido_em": "2026-12-20",
-          "detalhe": "Preços Pix conferidos em 2026-12-20. Leitura da página vazia em 21, 22, 23 e 24/12/2026 — confirme na loja.",
+          "detalhe": "Preços Pix conferidos em 2026-12-20. Leitura da página vazia em 21, 22, 23, 24 e 25/12/2026 — confirme na loja.",
           "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
           "fonte_url": null,
           "titulo": "Bermuda Elastic Max por R$ 36,01 no Pix e oversized por R$ 113,91 no Pix"
