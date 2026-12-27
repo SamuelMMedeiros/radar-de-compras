@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-26",
+  "atualizado_em": "2026-12-27",
   "lojas": [
     {
       "categorias": [
@@ -20,11 +20,11 @@
         },
         {
           "codigo": "ESQUADRAO",
-          "condicoes": "Cupom de criador divulgado fora da loja. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
-          "conferido_em": "2026-12-20",
+          "condicoes": "Divulgado por criador, relocalizado em vídeo em 27/12/2026, sem percentual declarado. Candidato não testado no checkout.",
+          "conferido_em": "2026-12-27",
           "desconto": null,
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
+          "fonte_nome": "Esquadrão Nerdola (vídeo, dezembro/2026)",
+          "fonte_url": "https://www.youtube.com/watch?v=mh8cf9Gk2n8",
           "status": "candidato",
           "titulo": "Cupom de criador divulgado fora da loja",
           "url_destino": "https://berzerk.com.br/collections/oversized",
@@ -75,8 +75,8 @@
       "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Conferido em 26/12/2026: Rising R$ 49,90, maioria R$ 59,90 (Kurabu R$ 57,90 esgotada), 10% de cashback. A home renovou o aviso: 'última oferta do ano: só até hoje, 23h59; depois a oversized sobe para R$ 99,90'.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Conferido em 27/12/2026: Rising R$ 49,90, maioria R$ 59,90 (Kurabu R$ 57,90 esgotada), 10% de cashback. A home renovou de novo o aviso: 'última oferta do ano: só até hoje, 23h59; depois a oversized sobe para R$ 99,90' — o preço não subiu. Página de cupons só entrega código por e-mail (1ª compra e poliamida), sem código público.",
           "fonte_nome": "Berzerk (loja oficial)",
           "fonte_url": "https://berzerk.com.br/collections/oversized",
           "titulo": "Oversized R$ 49,90–59,90 só até hoje 23h59"
@@ -94,7 +94,7 @@
         {
           "codigo": "ALPTHIAGOCANOVA",
           "condicoes": "Todo o site, sem pedido mínimo, cumulativo com promoções e reutilizável, segundo o criador (dez/2026). Candidato não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-27",
           "desconto": "10% OFF",
           "fonte_nome": "Thiago Cânova (cupom Alpha Co, dezembro de 2026)",
           "fonte_url": "https://thiagocanova.com.br/cupom-de-desconto-alpha-co/",
@@ -106,10 +106,10 @@
         {
           "codigo": "3IRMAOS",
           "condicoes": "Divulgado fora da loja como 10% OFF. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-27",
           "desconto": "10% OFF",
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
+          "fonte_nome": "Podcast 3 Irmãos (vídeo atualizado em dezembro/2026)",
+          "fonte_url": "https://www.youtube.com/watch?v=u63JNtix540",
           "status": "candidato",
           "titulo": "10% OFF divulgado fora da loja",
           "url_destino": "https://usealphaco.com.br",
@@ -124,8 +124,8 @@
       "observacao": "Loja de camisetas e oversized.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Conferido em 26/12/2026 na Alpha Co (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99, Poliamida/Prime R$ 39,99 no banner (R$ 39,90 nos produtos), frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Conferido em 27/12/2026 na Alpha Co (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99, Poliamida/Prime R$ 39,99 no banner (R$ 39,90 nos produtos), oversized nova R$ 59,90, frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
           "fonte_nome": "Alpha Co (loja oficial)",
           "fonte_url": "https://usealphaco.com.br",
           "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99"
@@ -146,33 +146,71 @@
       "id": "black-dragon-esporte",
       "instagram": null,
       "nome": "Black Dragon Esporte",
-      "observacao": "Leitura da página retornou vazia em 21, 22 e 23/12/2026; preços e condições abaixo são da conferência de 20/12/2026 — confirme na loja antes de comprar. Sem cupom confiável localizado.",
+      "observacao": "Sem cupom confiável localizado. Preços da conferência de 27/12/2026 cedo; na leitura da tarde a home oficial não retornou conteúdo legível (JavaScript) — confirme na loja antes de comprar.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Home oficial voltou a carregar em 26/12/2026 (leitura vazia em 21–25/12): kit 5 peças R$ 142,41, kit jaqueta+calça 2 em 1 e kit treino 5 peças R$ 151,91, kits 5/6 peças R$ 170,91 no Pix (cartão em até 3x sem juros, total um pouco maior).",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Conferido em 27/12/2026 cedo na home oficial: kit 5 peças (2 shorts 2 em 1 + 3 camisetas Dry Fit) R$ 151,91 e kit 5 peças (3 shorts + 2 regatas) R$ 170,91 no Pix, cartão em até 3x sem juros. Na leitura da tarde a página não retornou texto legível.",
           "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://blackdragonesporte.com.br/",
-          "titulo": "Kits de treino a partir de R$ 142,41 no Pix"
+          "fonte_url": "https://www.blackdragonesporte.com.br/",
+          "titulo": "Kits de treino a partir de R$ 151,91 no Pix"
         },
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Banner da home oficial conferida em 26/12/2026; prazo final não informado.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Banner da home oficial conferida em 27/12/2026 cedo; prazo final não informado.",
           "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://blackdragonesporte.com.br/",
+          "fonte_url": "https://www.blackdragonesporte.com.br/",
           "titulo": "Frete grátis de Natal acima de R$ 100"
         },
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Conferido em 26/12/2026: bermuda Elastic Max R$ 36,01 no Pix, camiseta dry fit R$ 46,46, regata Maverick R$ 53,11, shorts 2 em 1 R$ 73,06 (leve 3 por R$ 43,30 cada) e oversized R$ 113,91 no Pix.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Conferido em 27/12/2026 cedo: bermuda Elastic Max R$ 36,01 no Pix (de R$ 49,90) e shorts 2 em 1 R$ 73,06 a peça, levando 3 sai R$ 43,30 cada.",
           "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://blackdragonesporte.com.br/",
+          "fonte_url": "https://www.blackdragonesporte.com.br/",
           "titulo": "Bermuda Elastic Max R$ 36,01 e shorts 2 em 1 leve 3"
+        },
+        {
+          "conferido_em": "2026-12-27",
+          "detalhe": "Anúncio no Instagram (2 camisetas Dry Fit + 2 regatas + 3 shorts 2 em 1) sem preço; kit não localizado no site em 27/12/2026. Candidato, não confirmado na loja.",
+          "fonte_nome": "Instagram (anúncio)",
+          "fonte_url": "https://www.instagram.com/p/Dg--oHoALBS/",
+          "titulo": "Kit 7 peças do anúncio: preço a confirmar"
         }
       ],
       "tipo": "meu-site",
       "url": "https://blackdragonesporte.com.br",
       "url_cupons": "https://www.blackdragonesporte.com.br/sale"
+    },
+    {
+      "categorias": [
+        "roupas"
+      ],
+      "cupons": [],
+      "descricao": "Camisetas básicas de algodão direto da fábrica em Brusque; kit com 5 em acompanhamento.",
+      "favorito_padrao": false,
+      "id": "vankoff",
+      "instagram": null,
+      "nome": "Vankoff",
+      "observacao": "Material conferido na ficha do kit: 100% algodão 30.1 penteado, 160 g/m². Avaliações do próprio site; reputação independente ainda fraca, sem perfil no Reclame Aqui localizado em 27/12/2026. Sem cupom oficial localizado.",
+      "ofertas": [
+        {
+          "conferido_em": "2026-12-27",
+          "detalhe": "Conferido em 27/12/2026: R$ 113,91 com 5% OFF já aplicado no Pix/cartão, preço de Natal só até 31/12/2026. Frete R$ 14,90 abaixo de R$ 199 (kit sozinho sai por R$ 128,81 entregue); frete grátis a partir de R$ 199.",
+          "fonte_nome": "Vankoff (loja oficial)",
+          "fonte_url": "https://vankoff.com.br/produtos/kit-5-basica-v2",
+          "titulo": "Kit 5 camisetas básicas por R$ 113,91 até 31/12"
+        },
+        {
+          "conferido_em": "2026-12-27",
+          "detalhe": "Home conferida em 27/12/2026: kit 10 básicas R$ 222,90, kit 5 Dry Fit R$ 119,90, 3 oversized Suedine R$ 188,90 e 3 shorts 2 em 1 R$ 139,90.",
+          "fonte_nome": "Vankoff (loja oficial)",
+          "fonte_url": "https://vankoff.com.br/",
+          "titulo": "Outros kits na home"
+        }
+      ],
+      "tipo": "meu-site",
+      "url": "https://vankoff.com.br/",
+      "url_cupons": null
     }
   ],
   "secao": "meus-sites"

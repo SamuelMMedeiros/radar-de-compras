@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-26",
+  "atualizado_em": "2026-12-27",
   "lojas": [
     {
       "categorias": [
@@ -9,7 +9,7 @@
         {
           "codigo": "LIVESHOP",
           "condicoes": "Ofertas relâmpago de quinta a domingo em produtos selecionados, com até 60% OFF segundo a página oficial; 1 cupom por compra, inserir no checkout.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "até 60% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -33,7 +33,7 @@
         {
           "codigo": "EXCLUSIVOAPP",
           "condicoes": "Até 10% OFF no app Samsung Shop em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "até 10% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -45,7 +45,7 @@
         {
           "codigo": "BEMVINDO",
           "condicoes": "Até 10% OFF em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "até 10% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -63,11 +63,11 @@
       "observacao": "Perfil @samsungbrasil indicado como oficial em regulamentos e na Samsung Newsroom Brasil.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Página oficial conferida em 26/12/2026: campanha de 07 a 27/12/2026, Pix com até 10% extra automático, frete grátis em celulares/tablets/notebooks/Buds/Watches, 1 cupom por transação sem acumular. EXCLUSIVOAPP e BEMVINDO até 10% OFF válidos até 31/12; LIVESHOP até 60% OFF de quinta a domingo.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Página oficial conferida em 27/12/2026: campanha de 07 a 27/12/2026 sem prorrogação vista, Pix com até 10% extra automático, frete grátis em celulares/tablets/notebooks/Buds/Watches, 1 cupom por transação. EXCLUSIVOAPP e BEMVINDO até 10% OFF válidos até 31/12; LIVESHOP até 60% OFF de quinta a domingo.",
           "fonte_nome": "Samsung Brasil (loja oficial)",
           "fonte_url": "https://www.samsung.com/br/offer/holiday/",
-          "titulo": "Campanha de fim de ano até 27/12/2026"
+          "titulo": "Campanha de fim de ano termina hoje 27/12"
         }
       ],
       "tipo": "anunciante-instagram",
@@ -80,9 +80,33 @@
       ],
       "cupons": [
         {
+          "codigo": "ZBCMKM4",
+          "condicoes": "Código de busca no aplicativo em itens selecionados, condições e validade só dentro da conta, segundo agregador que alega conferência em 27/12/2026. Candidato não testado, sem fonte oficial.",
+          "conferido_em": "2026-12-27",
+          "desconto": "até 50% OFF",
+          "fonte_nome": "PromoCode.tips (27/12/2026)",
+          "fonte_url": "https://www.promocode.tips/br/shein",
+          "status": "candidato",
+          "titulo": "Até 50% OFF em selecionados para cliente recorrente (código de busca)",
+          "url_destino": "https://br.shein.com",
+          "validade": null
+        },
+        {
+          "codigo": "TLRC33H",
+          "condicoes": "Código de busca no aplicativo para primeira compra, condições e validade só dentro da conta, segundo agregador que alega conferência em 27/12/2026. Candidato não testado, sem fonte oficial.",
+          "conferido_em": "2026-12-27",
+          "desconto": "até 60% OFF",
+          "fonte_nome": "PromoCode.tips (27/12/2026)",
+          "fonte_url": "https://www.promocode.tips/br/shein",
+          "status": "candidato",
+          "titulo": "Até 60% OFF na primeira compra no app (código de busca)",
+          "url_destino": "https://br.shein.com",
+          "validade": null
+        },
+        {
           "codigo": "FIRST1",
-          "condicoes": "R$ 12 OFF na primeira compra acima de R$ 80 segundo agregador atualizado em 25/12/2026, sem validade informada. Candidato não testado; sem página oficial de cupons legível em 26/12.",
-          "conferido_em": "2026-12-26",
+          "condicoes": "R$ 12 OFF na primeira compra acima de R$ 80 segundo agregador de 25/12/2026, sem validade informada e sem reconfirmação recente em 27/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-27",
           "desconto": "R$ 12 OFF",
           "fonte_nome": "Promoos (atualizado em 25/12/2026)",
           "fonte_url": "https://promoos.com.br/black-friday/",
@@ -100,8 +124,8 @@
       "observacao": "Perfil @sheinbrasil verificado em post público da conta (cupom SHEINCCXP da CCXP, já fora da janela da campanha). Cupom atual é candidato de fonte externa.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Liquidação de fim de ano divulgada de 14 a 28/12/2026 com itens a partir de R$ 9,99 (imprensa, 08/12/2026); nenhum código oficial legível em 26/12/2026.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Liquidação de fim de ano divulgada de 14 a 28/12/2026 com itens a partir de R$ 9,99 (imprensa, 08/12/2026, termina amanhã); nenhum código oficial legível em 27/12/2026.",
           "fonte_nome": "Marca Legal (campanha SHEIN 12.12 e liquidação de fim de ano)",
           "fonte_url": "https://marcalegal.com.br/comercio/shein-lanca-campanha-de-12-12-e-liquidacao-de-fim-de-ano/",
           "titulo": "Liquidação de fim de ano de 14 a 28/12/2026"
@@ -117,8 +141,20 @@
       ],
       "cupons": [
         {
+          "codigo": "PROMOCOESDOAMOR",
+          "condicoes": "Divulgado em rede social em 24/12/2026, demais condições e validade não informadas. Candidato não testado.",
+          "conferido_em": "2026-12-27",
+          "desconto": "10% OFF",
+          "fonte_nome": "Promoções do Amor (24/12/2026)",
+          "fonte_url": "https://bsky.app/profile/promocoesdoamor.bsky.social/post/3n5fyrdltps2q",
+          "status": "candidato",
+          "titulo": "10% OFF divulgado em rede social",
+          "url_destino": "https://www.insiderstore.com.br",
+          "validade": null
+        },
+        {
           "codigo": "COMUNIDADEVIP",
-          "condicoes": "Divulgado na página oficial da coleção em 24/12/2026; não reconfirmado em 25 e 26/12/2026 (página do produto não exibe desconto/validade) — confira na coleção antes de pagar.",
+          "condicoes": "Divulgado na página oficial da coleção em 24/12/2026; não reconfirmado em 25, 26 e 27/12/2026 (sem percentual/validade oficiais visíveis) — confira na coleção antes de pagar.",
           "conferido_em": "2026-12-24",
           "desconto": "Desconto por peça",
           "fonte_nome": "Insider Store (coleção oficial)",
@@ -161,8 +197,8 @@
       "observacao": "Perfil @insiderstore indicado na página da empresa e na página oficial de redes sociais da marca. Análise pública da Biblioteca de Anúncios da Meta (CreHub, 04/12/2026) registrou centenas de anúncios em vídeo da Insider no Brasil, muitos via criadores com cupom próprio.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Página oficial conferida em 26/12/2026: cashback de 10% a 15% conforme nível (saldo válido por 90 dias, cupom resgatado vale 5 dias e cobre até 15% do pedido) e Indique e Ganhe (indicado R$ 50 OFF acima de R$ 199; quem indica R$ 80 OFF acima de R$ 350), sem data final informada.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Página oficial conferida em 27/12/2026: cashback de 10%/12%/15% conforme nível (saldo válido por 90 dias, cupom resgatado vale 5 dias e cobre até 15% do pedido) e Indique e Ganhe (indicado R$ 50 OFF acima de R$ 199; quem indica R$ 80 OFF acima de R$ 350), sem data final informada.",
           "fonte_nome": "Insider Store (loja oficial)",
           "fonte_url": "https://www.insiderstore.com.br/pages/insider-members",
           "titulo": "Insider Members: cashback de 10% a 15%"
@@ -180,7 +216,7 @@
         {
           "codigo": "QUERO30",
           "condicoes": "Seleção geral e seleção Ashua curve/plus size, de 23/12/2026 às 09h até 28/12/2026 às 09h ou enquanto durarem os estoques; só loja virtual, 1 uso por CPF, não cumulativo.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "30% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -216,7 +252,7 @@
         {
           "codigo": "GANHE10",
           "condicoes": "Seleção Alameda, acima de R$ 199, de 01/12/2026 a 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "10% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -228,7 +264,7 @@
         {
           "codigo": "GANHE15",
           "condicoes": "Seleção Alameda, de 01/12/2026 até 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "15% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -240,7 +276,7 @@
         {
           "codigo": "GANHE20",
           "condicoes": "Seleção Alameda, de 01/12/2026 até 03/01/2027 ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo com outros cupons, promoções e frete.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "20% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -252,7 +288,7 @@
         {
           "codigo": "LOOK30",
           "condicoes": "Seleção feminina, de 13/12/2026 às 12h até 28/12/2026 às 09h ou enquanto durarem os estoques; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "30% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -264,7 +300,7 @@
         {
           "codigo": "BLUSAS25",
           "condicoes": "Blusas da seleção feminina (até 50% OFF + 25% extra), até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "25% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -276,7 +312,7 @@
         {
           "codigo": "ESPECIAL30",
           "condicoes": "Acessórios, levando 2 peças, até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "30% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -300,7 +336,7 @@
         {
           "codigo": "BASICOS15",
           "condicoes": "Básicos de verão da seleção feminina, compras acima de R$ 99, de 21/12/2026 às 09h até 28/12/2026 às 09h; 1 uso por CPF, não cumulativo, só na loja virtual, inserir na sacola.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "15% OFF",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
@@ -318,11 +354,11 @@
       "observacao": "Perfil @lojasrenner verificado em post público da conta oficial. Cupons confirmados na página oficial de cupons da loja.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-26",
-          "detalhe": "Página oficial conferida em 26/12/2026: QUERO30, LOOK30, BLUSAS25, ESPECIAL30 e BASICOS15 até 28/12 às 09h; ASHUA20 expirou em 26/12 às 09h; GANHE10/15/20 na seleção Alameda (página imprime validade até 03/01/2026, divergência a conferir); 5% OFF na primeira compra no app. Só loja virtual, 1 uso por CPF, não cumulativo.",
+          "conferido_em": "2026-12-27",
+          "detalhe": "Página oficial conferida em 27/12/2026: QUERO30, LOOK30, BLUSAS25, ESPECIAL30 e BASICOS15 vencem em 28/12 às 09h; GANHE10/15/20 na seleção Alameda (página imprime validade até 03/01/2026, divergência a conferir); 5% OFF na primeira compra no app. Só loja virtual, 1 uso por CPF, não cumulativo.",
           "fonte_nome": "Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
-          "titulo": "QUERO30: 30% OFF extra até 28/12 às 09h"
+          "titulo": "QUERO30: 30% OFF extra até amanhã 28/12 às 09h"
         }
       ],
       "tipo": "anunciante-instagram",
@@ -352,7 +388,7 @@
       "id": "reserva",
       "instagram": "@reserva",
       "nome": "Reserva",
-      "observacao": "Em 26/12/2026 nenhuma página oficial legível confirmou código; RSV152 (código de vendedor, 10% OFF a partir de R$ 199 em não promocionais, fonte de 20/12) segue candidato não testado.",
+      "observacao": "Em 27/12/2026 a página oficial de ofertas retornou só o banner 'Natal Chapa Quente', sem preços/cupons legíveis; RSV152 (código de vendedor, 10% OFF a partir de R$ 199 em não promocionais, fonte de 20/12) segue candidato não testado.",
       "ofertas": [
         {
           "conferido_em": "2026-12-20",
@@ -375,7 +411,7 @@
         {
           "codigo": "PRIMEIRACOMPRA",
           "condicoes": "Somente na primeira compra pelo Nike App, uso único por conta; aplicar no carrinho do app. Valor mínimo e validade não informados na página — confira no regulamento da campanha.",
-          "conferido_em": "2026-12-26",
+          "conferido_em": "2026-12-27",
           "desconto": "5% OFF",
           "fonte_nome": "Nike Brasil (página oficial de cupons)",
           "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",
