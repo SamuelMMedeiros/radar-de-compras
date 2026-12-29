@@ -105,6 +105,30 @@
   }
   if (jaInstalado()) esconderBotao();
 
+  /* ---------- compartilhar o Radar (origem marcada no link) ---------- */
+  var compartilharBtn = document.getElementById("compartilhar-radar");
+  if (compartilharBtn) {
+    compartilharBtn.addEventListener("click", function () {
+      var url = window.location.origin + window.location.pathname +
+        "?utm_source=compartilhar&utm_medium=share";
+      var dados = {
+        title: "Radar de Compras",
+        text: "Cupons e ofertas com condição e validade, para copiar com um toque e conferir o desconto antes de pagar:",
+        url: url
+      };
+      function copiado() {
+        var original = compartilharBtn.textContent;
+        compartilharBtn.textContent = "Link copiado — é só colar e enviar";
+        window.setTimeout(function () { compartilharBtn.textContent = original; }, 3200);
+      }
+      if (navigator.share) {
+        navigator.share(dados).catch(function () { /* pessoa desistiu: nada a fazer */ });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dados.text + " " + url).then(copiado, function () {});
+      }
+    });
+  }
+
   /* ---------- share target (só no index) ---------- */
   /* Remove pontuação final grudada pelo texto ao redor do link
      (ex.: "olha isso: https://loja.com/produto)."). Parêntese/colchete
