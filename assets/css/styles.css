@@ -1141,3 +1141,9 @@ html[data-theme="dark"] .fav-marca { color: #fbbf24; }
   position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%);
 }
 .feed-media .marca-loja-inicial { top: 50%; }
+
+/* Lembrete antes de vencer: botão .ics + link Google Agenda */
+.lembrete-cupom { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; }
+.lembrete-google { font-size: 0.85rem; color: var(--accent-strong); text-underline-offset: 2px; padding: 0.35rem 0.1rem; }
+.feed-acoes .lembrete-cupom { flex: 1 1 auto; }
+.feed-acoes .lembrete-cupom .btn { flex: 1 1 auto; }

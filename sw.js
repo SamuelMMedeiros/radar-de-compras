@@ -26,7 +26,7 @@ const DATA_CACHE = `radar-data-${VERSION}`; // data/*.json (última cópia vista
 const CURRENT_CACHES = [SHELL_CACHE, ASSETS_CACHE, DATA_CACHE];
 
 // Versão dos assets precacheados — tem que ser a mesma do ?v= no index.html.
-const ASSET_VERSION = '20261221d';
+const ASSET_VERSION = '20261229a';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

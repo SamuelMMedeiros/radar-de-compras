@@ -411,6 +411,141 @@
         : "<span><strong>Conferido em:</strong> data não informada</span>") +
       validade + "</span>";
   }
+
+  /* ---------- lembrete de calendário (antes de vencer) ----------
+     Mesmo padrão do Radar de Jogos Grátis, tudo no navegador: o botão
+     baixa um .ics e o link ao lado abre o Google Agenda preenchido.
+     Validade aqui é só a data (último dia): o alarme toca na véspera
+     às 19h de Brasília; vencendo hoje, 2h antes do fim do dia. Sem
+     conta, sem servidor e sem dado pessoal saindo daqui. */
+  var ICONE_SINO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M10 21a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>';
+  function fimValidadeMs(cupom) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(cupom && cupom.validade));
+    if (!m) return null;
+    /* 23:59 em Brasília (UTC-3) = 02:59 UTC do dia seguinte. */
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 26, 59);
+  }
+  function alarmeValidadeMs(cupom, agoraMs) {
+    var fim = fimValidadeMs(cupom);
+    var dias = diasAteValidade(cupom);
+    if (fim === null || dias === null || dias < 0) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto(cupom.validade));
+    /* Véspera às 19h de Brasília = 22h UTC do dia anterior. */
+    var alarme = dias === 0 ? fim - 2 * 60 * 60 * 1000
+      : Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) - 1, 22, 0);
+    /* Se o horário do alarme já passou (ex.: vence amanhã e já são
+       20h), avisa quase já em vez de criar lembrete no passado. */
+    if (alarme <= agoraMs) alarme = Math.min(agoraMs + 60 * 1000, fim - 60 * 1000);
+    return alarme > agoraMs ? alarme : null;
+  }
+  function dataUtcIcs(ms) {
+    return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  }
+  function escaparIcs(valor) {
+    return String(valor || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+      .replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
+  }
+  /* Linhas do .ics têm no máximo 75 octetos; continuação começa com espaço. */
+  function dobrarLinhaIcs(linha) {
+    var codificador = new TextEncoder();
+    if (codificador.encode(linha).length <= 75) return linha;
+    var partes = [], atual = "", bytesAtual = 0;
+    for (var i = 0; i < linha.length; i++) {
+      var caractere = linha[i];
+      var bytes = codificador.encode(caractere).length;
+      var limite = partes.length === 0 ? 75 : 74;
+      if (bytesAtual + bytes > limite) { partes.push(atual); atual = caractere; bytesAtual = bytes; }
+      else { atual += caractere; bytesAtual += bytes; }
+    }
+    partes.push(atual);
+    return partes.join("\r\n ");
+  }
+  function dadosLembrete(loja, cupom) {
+    var destino = destinoCupom(loja, cupom);
+    return {
+      loja: loja.nome, titulo: cupom.titulo, codigo: cupom.codigo || "",
+      desconto: cupom.desconto || "", validade: cupom.validade,
+      candidato: statusEfetivo(cupom) === "candidato",
+      url: destino.url || ""
+    };
+  }
+  function tituloLembrete(d) {
+    return "Usar cupom " + (d.codigo ? d.codigo + " " : "") + "da " + d.loja +
+      " antes de vencer (" + formatarData(d.validade) + ")";
+  }
+  function descricaoLembrete(d) {
+    return [
+      d.titulo + (d.desconto ? " — " + d.desconto : "") + " na " + d.loja + ".",
+      d.codigo ? "Código: " + d.codigo : "Sem código: o desconto é aplicado na página da loja.",
+      d.candidato ? "Cupom não testado ainda: confira o desconto antes de pagar." : "",
+      "Validade: até " + formatarData(d.validade) + " (horário de Brasília). Confira as condições na loja.",
+      d.url ? "Link: " + d.url : "",
+      "Lembrete criado pelo Radar de Compras."
+    ].filter(Boolean).join("\n");
+  }
+  function montarIcsCupom(d, agoraMs) {
+    var fim = fimValidadeMs(d);
+    var alarme = alarmeValidadeMs(d, agoraMs);
+    if (fim === null || alarme === null) return null;
+    var alarmeMin = Math.max(1, Math.round((fim - alarme) / 60000));
+    var linhas = [
+      "BEGIN:VCALENDAR", "VERSION:2.0",
+      "PRODID:-//Radar de Compras//Lembrete//PT-BR",
+      "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+      "UID:cupom-" + normalizar(d.loja + "-" + (d.codigo || d.titulo)).replace(/[^a-z0-9]+/g, "-") +
+        "-" + d.validade + "@radar-de-compras",
+      "DTSTAMP:" + dataUtcIcs(agoraMs),
+      "DTSTART:" + dataUtcIcs(fim),
+      "DTEND:" + dataUtcIcs(fim + 15 * 60 * 1000),
+      "SUMMARY:" + escaparIcs(tituloLembrete(d)),
+      "DESCRIPTION:" + escaparIcs(descricaoLembrete(d))
+    ];
+    if (d.url) linhas.push("URL:" + d.url);
+    linhas.push("BEGIN:VALARM", "ACTION:DISPLAY",
+      "DESCRIPTION:" + escaparIcs(tituloLembrete(d)),
+      "TRIGGER:-PT" + alarmeMin + "M", "END:VALARM", "END:VEVENT", "END:VCALENDAR");
+    return linhas.map(dobrarLinhaIcs).join("\r\n") + "\r\n";
+  }
+  function baixarIcsCupom(d) {
+    var conteudo = montarIcsCupom(d, Date.now());
+    if (!conteudo) { toast("Esse cupom já venceu ou está sem validade."); return; }
+    var url = URL.createObjectURL(new Blob([conteudo], { type: "text/calendar;charset=utf-8" }));
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "lembrete-cupom-" +
+      (normalizar(d.loja + "-" + (d.codigo || d.titulo)).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cupom") + ".ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("Lembrete baixado. Abra o arquivo para adicionar ao seu calendário.");
+  }
+  function urlGoogleAgendaCupom(d, agoraMs) {
+    var alarme = alarmeValidadeMs(d, agoraMs);
+    if (alarme === null) return "";
+    var parametros = new URLSearchParams({
+      action: "TEMPLATE", text: tituloLembrete(d),
+      dates: dataUtcIcs(alarme) + "/" + dataUtcIcs(alarme + 15 * 60 * 1000),
+      details: descricaoLembrete(d)
+    });
+    return "https://calendar.google.com/calendar/render?" + parametros.toString();
+  }
+  /* Botão + Google Agenda, só em cupom com validade futura. Os dados
+     vão em data-lembrete (JSON escapado) para o clique montar o .ics. */
+  function lembreteCupomHTML(loja, cupom) {
+    if (statusEfetivo(cupom) === "expirado") return "";
+    var d = dadosLembrete(loja, cupom);
+    var google = urlGoogleAgendaCupom(d, Date.now());
+    if (!google) return "";
+    var rotulo = "Lembrar antes de vencer o cupom " + (d.codigo || d.titulo) + " da " + d.loja;
+    return '<span class="lembrete-cupom">' +
+      '<button type="button" class="btn btn-small" data-lembrete="' + esc(JSON.stringify(d)) +
+      '" aria-label="Baixar lembrete de calendário: ' + esc(rotulo) + '">' +
+      ICONE_SINO + "Lembrar antes de vencer</button>" +
+      '<a class="lembrete-google" href="' + esc(google) + '" target="_blank" rel="noopener noreferrer" ' +
+      'aria-label="Adicionar no Google Agenda: ' + esc(rotulo) + ' (abre em nova aba)">ou no Google Agenda</a></span>';
+  }
+
   /* ---------- condição de uso do cupom (card e modal) ----------
      Resumo e chips saem SÓ do texto de `condicoes` gravado nos JSONs:
      nada é inferido do título, do desconto ou da loja. O texto completo
@@ -891,6 +1026,7 @@
         (validos > 1
           ? '<span class="best-meta">Tem mais cupons em “Ver detalhes”.</span>' : "") +
         (dc.url && statusCupom !== "expirado" ? '<a class="btn btn-small btn-primary" href="' + esc(dc.url) + '" target="_blank" rel="' + relDe(dc) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+        lembreteCupomHTML(loja, cupom) +
         (statusCupom === "expirado" ? '<span class="best-meta">Esse cupom já venceu; fica aqui só para você ver.</span>' : "") +
         "</div>";
     }
@@ -1178,9 +1314,11 @@
     if (status === "expirado") {
       partes.push('<p class="detail-meta">Esse cupom já venceu — não tente usar.</p>');
     }
-    if (destino.url && status !== "expirado") {
-      partes.push('<div class="detail-actions"><a class="btn btn-small btn-primary" href="' + esc(destino.url) +
-        '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a></div>");
+    if (status !== "expirado") {
+      partes.push('<div class="detail-actions">' +
+        (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
+          '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+        lembreteCupomHTML(loja, cupom) + "</div>");
     }
     if (loja.id === "mercado-livre") {
       partes.push('<p class="disclosure">' + esc(textoDisclosure()) + "</p>");
@@ -1674,6 +1812,13 @@
   function tratarClique(e) {
     var copiar = e.target.closest("[data-copiar]");
     if (copiar) { e.stopPropagation(); copiarTexto(copiar.getAttribute("data-copiar")); return; }
+    var lembrete = e.target.closest("[data-lembrete]");
+    if (lembrete) {
+      e.stopPropagation();
+      try { baixarIcsCupom(JSON.parse(lembrete.getAttribute("data-lembrete"))); }
+      catch (err) { toast("Não consegui montar o lembrete desse cupom."); }
+      return;
+    }
     var favoritar = e.target.closest("[data-favoritar-loja]");
     if (favoritar) {
       e.stopPropagation();
@@ -1947,7 +2092,7 @@
      salva pela pessoa ou nova no diretório, sem logo local, tenta o
      favicon do próprio domínio dela; se não carregar, fica a letra
      (reserva atrás da imagem, ver handler de erro de imagem). */
-  var VERSAO_ASSETS = "20261221d";
+  var VERSAO_ASSETS = "20261229a";
   var LOGOS_LOJAS = {
     "aliexpress": "aliexpress.png", "alpha-co": "alpha-co.png",
     "amazon-brasil": "amazon-brasil.png", "americanas": "americanas.png",
@@ -2074,6 +2219,7 @@
           ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
             '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
           : "") +
+        lembreteCupomHTML(loja, cupom) +
         botoesSaidaHTML(loja, {}) +
       "</div></article>";
   }
@@ -2134,6 +2280,7 @@
             ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) +
               '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>"
             : "") +
+          lembreteCupomHTML(loja, cupom) +
           botoesSaidaHTML(loja, {}) +
         "</div>" +
       "</div></article>";
@@ -2518,6 +2665,7 @@
       condicaoHTML(cupom, true) +
       cupomMetaHTML(cupom) +
       (destino.url ? '<a class="btn btn-small btn-primary" href="' + esc(destino.url) + '" target="_blank" rel="' + relDe(destino) + '" aria-label="Usar na loja: ' + esc(loja.nome) + '">' + ICONE_EXTERNO + "Usar na loja</a>" : "") +
+      lembreteCupomHTML(loja, cupom) +
       "</div>";
   }
 
