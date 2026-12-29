@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28",
+  "atualizado_em": "2026-12-29",
   "lojas": [
     {
       "categorias": [
@@ -13,7 +13,7 @@
       "id": "mercado-livre",
       "instagram": null,
       "nome": "Mercado Livre",
-      "observacao": "Central oficial de cupons: mercadolivre.com.br/ofertas/cupons. Decisão de 2026-12-21: o Radar não lista cupom individual do Mercado Livre sem verificar na própria loja; os botões abrem a central oficial já com o código de afiliado de quem mantém o site (pode abrir no app), e os cupons disponíveis aparecem lá dentro, conforme a conta da pessoa. Em 28/12/2026 a central oficial seguiu sem leitura pública; fora da loja circulavam candidatos não testados de 27/12 (MILIKBS R$ 15 acima de R$ 119, VADSJYE R$ 45 acima de R$ 399, MELIN27 R$ 120 acima de R$ 999, MELIL9 10% teto R$ 60 acima de R$ 129), que por regra do site não entram como cupom individual nos dados.",
+      "observacao": "Central oficial de cupons: mercadolivre.com.br/ofertas/cupons. Decisão de 2026-12-21: o Radar não lista cupom individual do Mercado Livre sem verificar na própria loja; os botões abrem a central oficial já com o código de afiliado de quem mantém o site (pode abrir no app), e os cupons disponíveis aparecem lá dentro, conforme a conta da pessoa. Em 29/12/2026 a central oficial seguiu sem leitura pública confirmada (fonte secundária afirma que exige conta conectada); códigos de terceiros circulam fora da loja e, por regra do site, não entram como cupom individual nos dados.",
       "ofertas": [],
       "tipo": "marketplace",
       "url": "https://www.mercadolivre.com.br/",
@@ -27,13 +27,25 @@
       ],
       "cupons": [
         {
+          "codigo": "RESGATECUPONS",
+          "condicoes": "Até 50% OFF segundo agregador conferido em 28/12/2026; condições, teto e data final não informados. Candidato não testado; confira no app.",
+          "conferido_em": "2026-12-29",
+          "desconto": "até 50% OFF",
+          "fonte_nome": "Promoos (28/12/2026)",
+          "fonte_url": "https://promoos.com.br/cupons-de-hoje/",
+          "status": "candidato",
+          "titulo": "Até 50% OFF divulgado fora da loja",
+          "url_destino": "https://shopee.com.br",
+          "validade": null
+        },
+        {
           "codigo": "GTANATV",
-          "condicoes": "Itens selecionados, válido até 28/12/2026 segundo lista externa atualizada em 27/12/2026. Candidato não testado; acabando hoje.",
-          "conferido_em": "2026-12-28",
+          "condicoes": "Valia até 28/12/2026 segundo lista externa; expirado em 29/12/2026, mantido como histórico.",
+          "conferido_em": "2026-12-29",
           "desconto": "5% OFF",
           "fonte_nome": "Ygor Freitas (atualizado em 27/12/2026)",
           "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "5% OFF em itens selecionados",
           "url_destino": "https://shopee.com.br",
           "validade": "2026-12-28"
@@ -53,7 +65,7 @@
         {
           "codigo": "N4T4L3SP3C14L",
           "condicoes": "Quantidade limitada, sem data final, segundo lista externa atualizada em 27/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "R$ 15 OFF",
           "fonte_nome": "Ygor Freitas (atualizado em 27/12/2026)",
           "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
@@ -113,7 +125,7 @@
         {
           "codigo": "XBRI",
           "condicoes": "Compras acima de R$ 349, teto de R$ 35, itens selecionados, válido até 31/12/2026 segundo lista externa conferida em 24/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
           "fonte_nome": "Ygor Freitas (lista conferida em 24/12/2026)",
           "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
@@ -125,7 +137,7 @@
         {
           "codigo": "TECHTUDO05PB",
           "condicoes": "Compra mínima de R$ 25, desconto máximo de R$ 5, válido até 30/12/2026 segundo lista externa conferida em 24/12/2026. Candidato não testado; a Shopee não pôde ser lida publicamente em 25/12.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "20% OFF",
           "fonte_nome": "Ygor Freitas (lista conferida em 24/12/2026)",
           "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
@@ -270,9 +282,21 @@
       ],
       "cupons": [
         {
+          "codigo": "SAMSUNG250",
+          "condicoes": "Produtos Samsung selecionados, sem data final divulgada, segundo agregador conferido em 28/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 250 OFF",
+          "fonte_nome": "Promoos (28/12/2026)",
+          "fonte_url": "https://promoos.com.br/cupons-de-hoje/",
+          "status": "candidato",
+          "titulo": "R$ 250 OFF em Samsung selecionados",
+          "url_destino": "https://amazon.com.br",
+          "validade": null
+        },
+        {
           "codigo": "15OFFCEIA",
           "condicoes": "Seleção de ceia, só para Prime, válido até 31/12/2026 segundo post de 27/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "15% OFF",
           "fonte_nome": "Radar de Cupons (27/12/2026)",
           "fonte_url": "https://bsky.app/profile/radardecupons.bsky.social/post/3n5ljwmzhct2p",
@@ -320,7 +344,7 @@
         {
           "codigo": "VENTILAR10",
           "condicoes": "Ventilação selecionada, só no aplicativo, teto de R$ 100, válido até 30/12/2026 segundo fonte reconferida em 28/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
           "fonte_nome": "TudoCelular (24/12/2026)",
           "fonte_url": "https://www.tudocelular.com/tech/noticias/n270353/fugir-do-calor-amazon-cupom-10-ventilacao.html",
@@ -368,7 +392,7 @@
         {
           "codigo": "DEVOLTA1000",
           "condicoes": "Exclusivo Prime: na compra de iPhone 18 vendido e entregue pela Amazon, cupom de R$ 1.000 para a próxima compra em Eletrônicos, disponível 7 dias após o recebimento; campanha até 30/12/2026 ou enquanto durarem os estoques, segundo a fonte. Não testado em checkout.",
-          "conferido_em": "2026-12-20",
+          "conferido_em": "2026-12-29",
           "desconto": "R$ 1.000 OFF",
           "fonte_nome": "Alta Renda Blog",
           "fonte_url": "https://altarendablog.com.br/2026/11/29/r-1-000-de-volta-amazon-da-cupom-a-quem-comprar-o-iphone-18-veja-como-liberar-o-desconto/",
@@ -380,7 +404,7 @@
         {
           "codigo": "COMBO30",
           "condicoes": "Na compra de 6 itens selecionados; cupons da campanha têm limite de ativações e podem esgotar. Categoria e valor mínimo não informados pela fonte. Não testado em checkout.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "30% OFF",
           "fonte_nome": "Melhores Cartões",
           "fonte_url": "https://www.melhorescartoes.com.br/cupons-amazon-12do12.html",
@@ -429,6 +453,66 @@
       ],
       "cupons": [
         {
+          "codigo": "TEL500",
+          "condicoes": "Galaxy S26 FE por R$ 2.999 no Pix no Magalu com o cupom, segundo matéria atualizada em 29/12/2026; demais condições e validade não informadas. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 500 OFF",
+          "fonte_nome": "TudoCelular (29/12/2026)",
+          "fonte_url": "https://www.tudocelular.com/samsung/noticias/n270178/galaxy-s26-fe-oferta-volta-menor-preco-em-ate-10x.html",
+          "status": "candidato",
+          "titulo": "Galaxy S26 FE por R$ 2.999 no Pix com cupom",
+          "url_destino": "https://magazineluiza.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "TOMA350",
+          "condicoes": "Itens vendidos pelo Magalu, sem mínimo/data final informados, segundo lista externa de 28/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 350 OFF",
+          "fonte_nome": "Ygor Freitas (28/12/2026)",
+          "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
+          "status": "candidato",
+          "titulo": "R$ 350 OFF em itens vendidos pelo Magalu",
+          "url_destino": "https://magazineluiza.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "MAGALU350",
+          "condicoes": "Acima de R$ 4.000 em selecionados, sem data final, segundo lista externa de 28/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 350 OFF",
+          "fonte_nome": "Ygor Freitas (28/12/2026)",
+          "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
+          "status": "candidato",
+          "titulo": "R$ 350 OFF acima de R$ 4.000",
+          "url_destino": "https://magazineluiza.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "LU400",
+          "condicoes": "Itens selecionados, sem mínimo/data final informados, segundo lista externa de 28/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 400 OFF",
+          "fonte_nome": "Ygor Freitas (28/12/2026)",
+          "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
+          "status": "candidato",
+          "titulo": "R$ 400 OFF em selecionados",
+          "url_destino": "https://magazineluiza.com.br",
+          "validade": null
+        },
+        {
+          "codigo": "MAGALU250",
+          "condicoes": "Acima de R$ 2.500 em selecionados, sem data final, segundo lista externa de 28/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "R$ 250 OFF",
+          "fonte_nome": "Ygor Freitas (28/12/2026)",
+          "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
+          "status": "candidato",
+          "titulo": "R$ 250 OFF acima de R$ 2.500",
+          "url_destino": "https://magazineluiza.com.br",
+          "validade": null
+        },
+        {
           "codigo": "CUPOMINFLUYT",
           "condicoes": "Itens vendidos e entregues pela Magalu, exceto Apple e Mercado, teto de R$ 1.000, de 07 a 31/12/2026 segundo descrição de vídeo. Candidato não testado.",
           "conferido_em": "2026-12-28",
@@ -443,7 +527,7 @@
         {
           "codigo": "RELOGIO300",
           "condicoes": "Smartwatches selecionados, demais condições e validade não informadas na lista externa de 26/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-27",
+          "conferido_em": "2026-12-29",
           "desconto": "R$ 300 OFF",
           "fonte_nome": "Ygor Freitas (atualizado em 26/12/2026)",
           "fonte_url": "https://www.ygorfreitas.com.br/p/cupons-desconto-hoje.html",
@@ -479,7 +563,7 @@
         {
           "codigo": "LU250",
           "condicoes": "Condições e validade não informadas na tabela atualizada em 23/12/2026. Candidato não testado. A página oficial de cupons lida em 24/12 anuncia até R$ 350 OFF sem exibir códigos.",
-          "conferido_em": "2026-12-27",
+          "conferido_em": "2026-12-29",
           "desconto": "R$ 250 OFF",
           "fonte_nome": "Tecnoblog (atualizado em 23/12/2026)",
           "fonte_url": "https://tecnoblog.net/achados/cupons-black-friday-2026-magalu/",
@@ -533,8 +617,8 @@
       "observacao": "Página oficial de cupons conferida em 20/12/2026 (especiais.magazineluiza.com.br/cupom-de-desconto). Os códigos listados aqui seguem candidatos não testados até serem vistos nessa página oficial.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Página oficial conferida em 28/12/2026: título anuncia até R$ 350 OFF; banners de até R$ 300 em Casa/Construção, Notebooks/Tablets/MacBook e Motorola, até R$ 200 em Móveis, até R$ 125 e até 10% em selecionados. Códigos, mínimos e validade não aparecem no texto público — confira na página. Um cupom por pedido; alguns só no SuperApp.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Página oficial conferida em 29/12/2026: título anuncia até R$ 350 OFF; banners de até R$ 300 em Casa/Construção, Notebooks/Tablets/MacBook e Motorola, até R$ 200 em Móveis, até R$ 125 e até 10% em selecionados e até 10% em decoração de Natal. Códigos, mínimos e validade não aparecem no texto público — confira na página. Um cupom por pedido; alguns só no SuperApp.",
           "fonte_nome": "Magalu (página oficial de cupons)",
           "fonte_url": "https://especiais.magazineluiza.com.br/cupom-de-desconto/",
           "titulo": "Cupons de até R$ 350 na página oficial"
@@ -620,11 +704,11 @@
       "observacao": "Página oficial de ofertas conferida em 20/12/2026 (americanas.com.br/hotsite/melhoresofertas); não há hub público de cupons localizado, só hotsites por campanha. O cupom oficial 12DO12 divulgado no Instagram da Americanas em 10/12/2026 não foi incluído por ser da campanha 12.12, sem validade atual confirmada.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Home oficial conferida em 28/12/2026: vales-presente com 10% de desconto com o cupom VALE10, sem validade visível no banner. Também verão até 30% OFF, casa nova até 63% OFF e smartphones até 10% no Pix.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Página oficial aberta em 29/12/2026 rendeu só imagens, sem texto de cupom legível; VALE10 (10% OFF em vales-presente, visto na home oficial em 28/12/2026) não foi reconfirmado hoje — confira na loja. NATAL20 segue candidato não testado.",
           "fonte_nome": "Americanas (loja oficial)",
-          "fonte_url": "https://www.americanas.com.br/",
-          "titulo": "VALE10: 10% OFF em vales-presente"
+          "fonte_url": "https://www.americanas.com.br/hotsite/melhoresofertas",
+          "titulo": "VALE10 não reconfirmado na leitura de hoje"
         }
       ],
       "tipo": "marketplace",
@@ -640,9 +724,9 @@
         {
           "codigo": "THIAGORODRIGO",
           "condicoes": "Produtos vendidos e entregues pela Casas Bahia, não vale em marketplace, compra em um único fluxo após o resgate; validade não informada. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "até 7% OFF",
-          "fonte_nome": "Thiago Rodrigo (atualizado em 25/12/2026)",
+          "fonte_nome": "Thiago Rodrigo (atualizado em 29/12/2026)",
           "fonte_url": "https://thiagorodrigo.com.br/especial-dia-das-maes/",
           "status": "candidato",
           "titulo": "Até 7% OFF em vendidos e entregues pela Casas Bahia",
@@ -652,9 +736,9 @@
         {
           "codigo": "LIBERADO",
           "condicoes": "Telefonia selecionada segundo fonte externa atualizada em 25/12/2026; demais condições e validade não informadas. Candidato não testado; a home oficial só retornou pedido de CEP.",
-          "conferido_em": "2026-12-28",
+          "conferido_em": "2026-12-29",
           "desconto": "até 20% OFF",
-          "fonte_nome": "Thiago Rodrigo (atualizado em 25/12/2026)",
+          "fonte_nome": "Thiago Rodrigo (atualizado em 29/12/2026)",
           "fonte_url": "https://thiagorodrigo.com.br/especial-dia-das-maes/",
           "status": "candidato",
           "titulo": "Até 20% OFF em telefonia",
@@ -706,11 +790,11 @@
       "observacao": "Página oficial de cupons conferida em 20/12/2026 (casasbahia.com.br/cupons/pede-cupom.aspx, seleção Pede Cupom). Os códigos listados aqui seguem candidatos não testados até serem vistos nessa página oficial.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Página oficial conferida em 28/12/2026: cupom de até 15% de desconto só em produtos vendidos e entregues por Casas Bahia, não cumulativo; o código não aparece no texto público — resgate na página.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Página oficial aberta em 29/12/2026 rendeu só cabeçalho e o título 'Cupom: Até 20% de Desconto', sem código legível; resgate na página, só em produtos vendidos e entregues por Casas Bahia.",
           "fonte_nome": "Casas Bahia (página oficial de cupons)",
-          "fonte_url": "https://www.casasbahia.com.br/cupons/pede-cupom.aspx",
-          "titulo": "Pede Cupom: até 15% OFF na página oficial"
+          "fonte_url": "https://www.casasbahia.com.br/cupons",
+          "titulo": "Pede Cupom: até 20% OFF no título oficial"
         }
       ],
       "tipo": "marketplace",
@@ -961,8 +1045,8 @@
       "observacao": "Códigos TDP do 12.12 valiam até 13/12/2026 segundo fonte da campanha e foram excluídos por já estarem vencidos em 20/12/2026; os SNBR são candidatos não testados e podem esgotar.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Em 28/12/2026 a home oficial seguiu sem códigos no texto legível. Candidatos SNBR43/SNBR25/BDBR1 (vídeo de 24/12) e IFP escalonados circulam fora da loja, não testados, com validade divergente entre fontes (31/12/2026 ou 01/01/2027). Confira impostos, frete e prazo no produto.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Em 29/12/2026 sem página oficial pública de cupons legível. Candidatos IFP escalonados seguem circulando fora da loja até 01/01/2027 (um por pedido, valores em reais variam com o câmbio), não testados. Confira impostos, frete e prazo no produto.",
           "fonte_nome": "Tecnoblog",
           "fonte_url": "https://tecnoblog.net/achados/cupons-do-11-11-no-aliexpress-veja-como-conseguir-ate-r-750-off/",
           "titulo": "Cupons de Natal de até R$ 245 OFF"
@@ -978,28 +1062,52 @@
       ],
       "cupons": [
         {
-          "codigo": "HYPERX10",
-          "condicoes": "Validade até 27/12/2026 segundo lista externa; não reapareceu em 28/12/2026. Expirado, mantido como histórico.",
-          "conferido_em": "2026-12-28",
-          "desconto": "10% OFF",
-          "fonte_nome": "Lista externa de cupons (26/12/2026)",
+          "codigo": "OBRABO5",
+          "condicoes": "Monitor Husky Boreal OLED 27 polegadas, validade indicada até 30/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "5% OFF",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
           "fonte_url": "https://www.cuponito.com.br/cupons",
-          "status": "expirado",
+          "status": "candidato",
+          "titulo": "5% OFF no monitor Husky Boreal OLED 27\"",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-30"
+        },
+        {
+          "codigo": "FICADEOLHO10",
+          "condicoes": "Itens selecionados, validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "10% OFF",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
+          "status": "candidato",
+          "titulo": "10% OFF em selecionados",
+          "url_destino": "https://kabum.com.br",
+          "validade": "2026-12-31"
+        },
+        {
+          "codigo": "HYPERX10",
+          "condicoes": "10% OFF em produtos HyperX selecionados, validade indicada até 04/01/2027 pelo agregador atualizado em 29/12/2026 (uma lista anterior dizia 27/12/2026); sem confirmação oficial. Candidato não testado.",
+          "conferido_em": "2026-12-29",
+          "desconto": "10% OFF",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
+          "status": "candidato",
           "titulo": "10% OFF em produtos HyperX selecionados",
           "url_destino": "https://www.kabum.com.br/hotsite/cupons/",
-          "validade": "2026-12-27"
+          "validade": "2027-01-04"
         },
         {
           "codigo": "PERI10",
-          "condicoes": "Fontes divergem na validade (uma dizia 27/12/2026, outra prorroga); sem confirmação oficial em 28/12/2026. Candidato não testado — confira na central oficial antes de pagar.",
-          "conferido_em": "2026-12-28",
+          "condicoes": "10% OFF em periféricos selecionados, validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026, sem confirmação oficial. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
-          "fonte_nome": "Lista externa de cupons (26/12/2026)",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
           "fonte_url": "https://www.cuponito.com.br/cupons",
           "status": "candidato",
           "titulo": "10% OFF em periféricos selecionados",
           "url_destino": "https://www.kabum.com.br/hotsite/cupons/",
-          "validade": null
+          "validade": "2026-12-31"
         },
         {
           "codigo": "PLAYNINJA10",
@@ -1051,12 +1159,12 @@
         },
         {
           "codigo": "PLAY150",
-          "condicoes": "Itens selecionados, válido até 28/12/2026 (acabando hoje) segundo agregador reconferido em 28/12/2026. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "condicoes": "Valia até 28/12/2026 segundo agregador; expirado em 29/12/2026, mantido como histórico.",
+          "conferido_em": "2026-12-29",
           "desconto": "R$ 150 OFF",
           "fonte_nome": "Cupomzeiros (atualizado em 24/12/2026)",
           "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/r-150-off-em-itens-selecionados-usando-o-cupom-play150-aproveite-a-oferta-especi-60773.html",
-          "status": "candidato",
+          "status": "expirado",
           "titulo": "R$ 150 OFF em itens selecionados",
           "url_destino": "https://kabum.com.br",
           "validade": "2026-12-28"
@@ -1087,15 +1195,15 @@
         },
         {
           "codigo": "JBL25OFF",
-          "condicoes": "Só em produtos JBL selecionados; fontes divergem na validade (27/12, 31/12/2026 ou 01/01/2027). Candidato não testado.",
-          "conferido_em": "2026-12-22",
+          "condicoes": "Só em produtos JBL selecionados; fontes divergem na validade (27/12, 31/12/2026 ou 01/01/2027). Validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "25% OFF",
-          "fonte_nome": "CupomZeiros",
-          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
           "status": "candidato",
           "titulo": "25% OFF em produtos JBL selecionados",
           "url_destino": "https://kabum.com.br",
-          "validade": "2027-01-01"
+          "validade": "2026-12-31"
         },
         {
           "codigo": "FRIOZINHO",
@@ -1111,11 +1219,11 @@
         },
         {
           "codigo": "CONEC10",
-          "condicoes": "Só nos produtos da lista oficial da campanha, até 31/12/2026 às 23h59 ou até esgotarem as cotas de uso. Valor mínimo não informado pela fonte. Não testado em checkout.",
-          "conferido_em": "2026-12-22",
+          "condicoes": "Só nos produtos da lista oficial da campanha, até 31/12/2026 às 23h59 ou até esgotarem as cotas de uso. Valor mínimo não informado pela fonte. Não testado em checkout. Validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
-          "fonte_nome": "Seletronic (cupons KaBuM! de 14/12/2026)",
-          "fonte_url": "https://seletronic.com.br/cupom-kabum-3-codigos-ate-10-off-validade-estendida-14-12-2026/",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
           "status": "candidato",
           "titulo": "10% OFF em produtos selecionados",
           "url_destino": "https://www.kabum.com.br",
@@ -1123,8 +1231,8 @@
         },
         {
           "codigo": "ENERGIA10",
-          "condicoes": "Produtos selecionados, válido até 29/12/2026 segundo agregador reconferido em 27/12/2026; valor mínimo não informado. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "condicoes": "10% OFF em selecionados, válido até 29/12/2026 (último dia hoje) segundo agregadores atualizados em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
           "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
           "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/10-off-com-o-cupom-energia10-59784.html",
@@ -1147,23 +1255,23 @@
         },
         {
           "codigo": "ZAFADINHO10",
-          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
-          "conferido_em": "2026-12-28",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "10% OFF",
-          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
-          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/10-off-com-o-cupom-zafadinho10-59786.html",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
           "status": "candidato",
           "titulo": "10% OFF em produtos selecionados",
           "url_destino": "https://kabum.com.br",
-          "validade": "2027-01-01"
+          "validade": "2026-12-31"
         },
         {
           "codigo": "INSANOS",
-          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Candidato não testado.",
-          "conferido_em": "2026-12-22",
+          "condicoes": "Produtos selecionados, segundo o agregador atualizado em 22/12/2026; valor mínimo não informado pela fonte. Validade indicada até 31/12/2026 pelo agregador atualizado em 29/12/2026. Candidato não testado.",
+          "conferido_em": "2026-12-29",
           "desconto": "5% OFF",
-          "fonte_nome": "CupomZeiros (atualizado em 22/12/2026)",
-          "fonte_url": "https://www.cupomzeiros.com/desconto/kabum/5-off-com-o-cupom-insanos-59785.html",
+          "fonte_nome": "Cuponito (atualizado em 29/12/2026)",
+          "fonte_url": "https://www.cuponito.com.br/cupons",
           "status": "candidato",
           "titulo": "5% OFF em produtos selecionados",
           "url_destino": "https://kabum.com.br",
@@ -1190,11 +1298,11 @@
       "observacao": "Página oficial de cupons conferida em 20/12/2026 (kabum.com.br/hotsite/cupons, linkada pela página oficial de Black Friday da loja). Os códigos listados aqui são candidatos de fontes externas, não confirmados nessa página. Também é anunciante no Instagram (@kabum); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @kabum indicado nos canais oficiais do app KaBuM! (Google Play/App Store).",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Página oficial conferida em 28/12/2026 sem códigos ativos legíveis no texto público (conteúdo dinâmico). PLAY150 vence hoje 28/12 e ENERGIA10 em 29/12 segundo agregador, como candidatos não testados; HYPERX10 e VGA8 expiraram.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Página oficial conferida em 29/12/2026 sem códigos ativos legíveis no texto público (conteúdo dinâmico); RELAMPAGO e APPNINJA, vistos na página oficial em 26/12/2026, não foram reconfirmados hoje. ENERGIA10 (candidato) vence hoje 29/12 e PLAY150 expirou.",
           "fonte_nome": "KaBuM! (página oficial de cupons)",
           "fonte_url": "https://www.kabum.com.br/hotsite/cupons/",
-          "titulo": "Central de cupons oficial sem códigos no texto"
+          "titulo": "Central oficial sem códigos no texto; ENERGIA10 vence hoje"
         }
       ],
       "tipo": "marketplace",
@@ -1251,8 +1359,8 @@
       "observacao": "Sem cupom confiável com código, condições e validade verificáveis em fonte aberta em 20/12/2026: as fontes encontradas escondem o código ou trazem percentuais genéricos sem regra clara. Não inventar código; conferir promoções na loja oficial. Também é anunciante no Instagram (@pichauoficial); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @pichauoficial indicado nos canais da marca e em posts públicos da conta. Cupons confirmados porque estão publicados em páginas oficiais da própria loja; validade não indicada no trecho conferido.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Conferido em 28/12/2026 na home oficial: 15% de desconto no Pix nos produtos da vitrine, sem código. Agregador segue com 0 cupons com código.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Conferido em 29/12/2026: snippets oficiais indicam até 15% de desconto no Pix e até 12x sem juros, sem código. Agregador de 28/12/2026 segue com 0 cupons com código.",
           "fonte_nome": "Pichau (loja oficial)",
           "fonte_url": "https://www.pichau.com.br",
           "titulo": "Até 15% OFF no Pix, sem cupom com código"
@@ -1317,7 +1425,7 @@
         },
         {
           "codigo": "PLMPROMAXINSTA",
-          "condicoes": "Só nas placas-mãe selecionadas da página oficial do cupom (13 modelos na conferência); quantidade de cupons limitada.",
+          "condicoes": "5% OFF divulgado na página oficial do cupom até 04/01/2027; não localizado no texto da lista oficial em 29/12/2026 — confira na página antes de pagar.",
           "conferido_em": "2026-12-22",
           "desconto": "5% OFF",
           "fonte_nome": "TerabyteShop (página oficial do cupom)",
@@ -1365,8 +1473,8 @@
         },
         {
           "codigo": "DT3ZIN",
-          "condicoes": "5% OFF em cadeiras DT3 selecionadas, pedido mínimo de R$ 699, válido até 04/01/2027, quantidade limitada (restavam 25 em 28/12/2026).",
-          "conferido_em": "2026-12-28",
+          "condicoes": "5% OFF em cadeiras DT3 selecionadas, pedido mínimo de R$ 699, válido até 04/01/2027, quantidade limitada (restavam 18 em 29/12/2026).",
+          "conferido_em": "2026-12-29",
           "desconto": "5% OFF",
           "fonte_nome": "TerabyteShop (página oficial de cupons)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons",
@@ -1384,11 +1492,11 @@
       "observacao": "A fonte declara que os códigos vêm de feed de afiliados/autor e não são testados no checkout; por isso todos são candidatos, nunca garantidos. Também é anunciante no Instagram (@terabyteshop); entrada única nesta seção para não duplicar a loja no catálogo. Perfil @terabyteshop indicado como oficial em post público da própria conta alertando sobre perfis falsos. Cupons confirmados na página oficial da loja.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Página oficial em 28/12/2026 lista 9 cupons ativos (eram 14 em 27/12; 1 por pedido, quantidade limitada): DT3ZIN 5% OFF em cadeiras DT3 (restam 25, até 04/01/2027), R$ 150 OFF em cadeiras Elements acima de R$ 1.599 (restam 47, até 04/01/2027), R$ 50 OFF em selecionados (restam 71, até 04/01/2027), R$ 30 OFF em modelos selecionados até 29/12/2026 e opções de 3% a 5% OFF até 31/12/2026–04/01/2027; a maioria dos códigos fica atrás do botão Ativar, confira na página.",
+          "conferido_em": "2026-12-29",
+          "detalhe": "Página oficial em 29/12/2026 lista 15 cupons ativos (1 por pedido, quantidade limitada): DT3ZIN 5% OFF em cadeiras DT3 (restam 18, até 04/01/2027), R$ 150 OFF em cadeiras Elements acima de R$ 1.599 + frete grátis (restam 47, até 04/01/2027), R$ 50 OFF em selecionados (restam 71, até 04/01/2027), R$ 30 OFF em memórias e em SSDs (até 04/01/2027) e opções de 3% a 10% OFF; a maioria dos códigos fica atrás do botão Ativar, confira na página.",
           "fonte_nome": "Terabyte (página oficial de cupons)",
           "fonte_url": "https://www.terabyteshop.com.br/cupons",
-          "titulo": "Página oficial: 9 cupons ativos"
+          "titulo": "Página oficial: 15 cupons ativos"
         }
       ],
       "tipo": "marketplace",
