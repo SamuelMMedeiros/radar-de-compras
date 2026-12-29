@@ -1327,6 +1327,48 @@
     return partes.join("");
   }
 
+  /* ---------- contagem anônima de uso (copiar / lembrar) ----------
+     Só o total agregado por origem do link (?origem= ou utm_source=,
+     ex.: "compartilhar"; sem código = "direto"). Não vai código do
+     cupom, loja, cookie nem identificador nenhum — ver
+     netlify/functions/contagem.mjs e privacidade.html. Se a função
+     falhar, o site segue normal: contar nunca bloqueia o uso. */
+  var ORIGEM_USO = (function () {
+    var codigo = "";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      codigo = (params.get("origem") || params.get("utm_source") || "").trim().toLowerCase();
+      if (/^[a-z0-9-]{1,32}$/.test(codigo)) {
+        try { window.sessionStorage.setItem("radar-origem-uso", codigo); } catch (e) { /* sem storage, vale só nesta página */ }
+        return codigo;
+      }
+      codigo = window.sessionStorage.getItem("radar-origem-uso") || "";
+    } catch (e) { codigo = ""; }
+    return /^[a-z0-9-]{1,32}$/.test(codigo) ? codigo : "direto";
+  })();
+  function contarUso(acao) {
+    try {
+      var corpo = JSON.stringify({ acao: acao, origem: ORIGEM_USO });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/.netlify/functions/contagem",
+          new Blob([corpo], { type: "application/json" }));
+      } else {
+        fetch("/.netlify/functions/contagem", {
+          method: "POST", body: corpo, keepalive: true,
+          headers: { "content-type": "application/json" }
+        }).catch(function () { /* contagem nunca quebra o site */ });
+      }
+    } catch (e) { /* idem */ }
+  }
+  /* Um listener só, no documento: pega copiar/lembrar em card, trilho e
+     modal, sem contar duas vezes (cada botão é de um tipo só). Conta o
+     clique no botão; o link do Google Agenda segue o caminho normal. */
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest("[data-copiar]")) contarUso("copiar");
+    else if (e.target.closest("[data-lembrete], .lembrete-google")) contarUso("lembrar");
+  }, true);
+
   /* ---------- copiar cupom ---------- */
   function copiarTexto(textoCopiar) {
     function sucesso() { toast("Cupom " + textoCopiar + " copiado."); }
@@ -2092,7 +2134,7 @@
      salva pela pessoa ou nova no diretório, sem logo local, tenta o
      favicon do próprio domínio dela; se não carregar, fica a letra
      (reserva atrás da imagem, ver handler de erro de imagem). */
-  var VERSAO_ASSETS = "20261229a";
+  var VERSAO_ASSETS = "20261229c";
   var LOGOS_LOJAS = {
     "aliexpress": "aliexpress.png", "alpha-co": "alpha-co.png",
     "amazon-brasil": "amazon-brasil.png", "americanas": "americanas.png",

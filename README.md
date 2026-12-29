@@ -311,3 +311,19 @@ nesta virada de conceito (front, funções, dados/documentação).
   **registro histórico** de fontes, bloqueios e critérios daquela
   conferência — não descrevem uma vitrine atual nem substituem o
   processo vigente de `docs/verificacao-cupons.md`.
+
+## Contagem anônima de uso (29/12/2026)
+
+- Cliques em **Copiar cupom** e **Lembrar antes de vencer** (botão .ics e
+  link do Google Agenda) são contados de forma **agregada**: total por
+  ação, por origem do link (`?origem=`/`utm_source=`, ex.: `compartilhar`;
+  sem código = `direto`) e por dia (60 dias). Sem IP, cookie,
+  identificador, código do cupom ou loja — ver `privacidade.html`.
+- Implementação: `netlify/functions/contagem.mjs` (Netlify Blobs, store
+  `contagem-uso`; dependência em `package.json`) + listener único no
+  `assets/js/app.js`. Consulta do agregado: GET
+  `/.netlify/functions/contagem`.
+- **Sem exibição na página**: número baixo no começo viraria prova social
+  fraca; a leitura é pelo endpoint acima. Se um dia fizer sentido mostrar,
+  só o total agregado, nunca por pessoa.
+- Teste: `node scripts/testar-contagem.mjs`.
