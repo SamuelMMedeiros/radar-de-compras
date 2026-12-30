@@ -1,301 +1,301 @@
 {
-  "atualizado_em": "2026-12-29",
-  "lojas": [
+ "atualizado_em": "2026-12-30",
+ "lojas": [
+  {
+   "categorias": [
+    "roupas"
+   ],
+   "cupons": [
     {
-      "categorias": [
-        "roupas"
-      ],
-      "cupons": [
-        {
-          "codigo": "TRASHTALK",
-          "condicoes": "Divulgado em vídeo de criador de dezembro/2026; percentual e validade não informados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Vídeo de criador (dezembro/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=gu57TsvE5u8",
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "AMANDINHA",
-          "condicoes": "Divulgado em vídeo de criadora de dezembro/2026; percentual e validade não informados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Vídeo de criadora (dezembro/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=Ru6fB7G6Wq0",
-          "status": "candidato",
-          "titulo": "Cupom de criadora divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "ULTIMACHANCE",
-          "condicoes": "Anúncio da Berzerk no Instagram visto pela primeira vez em 12/12/2026 promete desconto especial + 10% de cashback; percentual e validade não informados. Candidato não testado.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "AdsRepository (anúncio Instagram Berzerk)",
-          "fonte_url": "https://www.adsrepository.com/ads/3ee65989-44e5-44cc-b951-df41de5daa85",
-          "status": "candidato",
-          "titulo": "Cupom de anúncio divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "MENEGATE10",
-          "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Vídeo de criador (atualizado em dezembro/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=TOOG3VoJ18Q",
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "ESQUADRAO",
-          "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Esquadrão Nerdola (vídeo, dezembro/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=mh8cf9Gk2n8",
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "CORREA",
-          "condicoes": "Cupom de criador divulgado fora da loja. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
-          "conferido_em": "2026-12-20",
-          "desconto": null,
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "LOBO",
-          "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        },
-        {
-          "codigo": "PACHO",
-          "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": null,
-          "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
-          "fonte_url": null,
-          "status": "candidato",
-          "titulo": "Cupom de criador divulgado fora da loja",
-          "url_destino": "https://berzerk.com.br/collections/oversized",
-          "validade": null
-        }
-      ],
-      "descricao": "Coleção oversized da Berzerk, favorita em Roupas.",
-      "favorito_padrao": true,
-      "id": "berzerk-oversized",
-      "instagram": null,
-      "nome": "Berzerk Oversized",
-      "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
-      "ofertas": [
-        {
-          "conferido_em": "2026-12-29",
-          "detalhe": "Conferido em 29/12/2026: Rising R$ 49,90 (50% OFF), maioria R$ 59,90, 10% de cashback em todos os itens listados, sem validade informada. Página de cupons só entrega código por e-mail (1ª compra e Poliamida Tech, ambos com cashback), sem código público; frete grátis nas condições vigentes, sem mínimo informado; até 12x.",
-          "fonte_nome": "Berzerk (loja oficial)",
-          "fonte_url": "https://berzerk.com.br/collections/oversized",
-          "titulo": "Oversized R$ 49,90–59,90 e cashback de 10%"
-        }
-      ],
-      "tipo": "meu-site",
-      "url": "https://berzerk.com.br/collections/oversized",
-      "url_cupons": "https://berzerk.com.br/pages/cupom-berzerk"
+     "codigo": "TRASHTALK",
+     "condicoes": "Divulgado em vídeo de criador de dezembro/2026; percentual e validade não informados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Vídeo de criador (dezembro/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=gu57TsvE5u8",
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
     },
     {
-      "categorias": [
-        "roupas"
-      ],
-      "cupons": [
-        {
-          "codigo": "ALPFABIOPRO",
-          "condicoes": "5% OFF segundo vídeos do criador Fabião Pro (mais recente de 27/12/2026); demais condições e validade não informadas. Candidato não testado; há candidatos de 10% mais vantajosos.",
-          "conferido_em": "2026-12-29",
-          "desconto": "5% OFF",
-          "fonte_nome": "Fabião Pro (vídeo, 27/12/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=xcxU4koQFr8",
-          "status": "candidato",
-          "titulo": "5% OFF divulgado por criador",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        },
-        {
-          "codigo": "NOVOLOBO",
-          "condicoes": "5% OFF na primeira compra segundo agregador que diz ter conferido em 26/12/2026; demais condições e validade não informadas. Candidato não testado.",
-          "conferido_em": "2026-12-29",
-          "desconto": "5% OFF",
-          "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
-          "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
-          "status": "candidato",
-          "titulo": "5% OFF na primeira compra (fora da loja)",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        },
-        {
-          "codigo": "PRIMEIROLOBO",
-          "condicoes": "8% OFF no site segundo agregador que diz ter conferido em 26/12/2026; condições e validade não informadas. Candidato não testado.",
-          "conferido_em": "2026-12-29",
-          "desconto": "8% OFF",
-          "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
-          "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
-          "status": "candidato",
-          "titulo": "8% OFF divulgado fora da loja",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        },
-        {
-          "codigo": "VOLTA10",
-          "condicoes": "10% OFF no site segundo agregador que diz ter conferido em 26/12/2026; mínimo, produtos e validade não informados. Candidato não testado.",
-          "conferido_em": "2026-12-29",
-          "desconto": "10% OFF",
-          "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
-          "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
-          "status": "candidato",
-          "titulo": "10% OFF divulgado fora da loja",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        },
-        {
-          "codigo": "ALPTHIAGOCANOVA",
-          "condicoes": "Todo o site, sem pedido mínimo, cumulativo com promoções e reutilizável, segundo o criador (dez/2026). Candidato não testado em checkout.",
-          "conferido_em": "2026-12-29",
-          "desconto": "10% OFF",
-          "fonte_nome": "Thiago Cânova (cupom Alpha Co, dezembro de 2026)",
-          "fonte_url": "https://thiagocanova.com.br/cupom-de-desconto-alpha-co/",
-          "status": "candidato",
-          "titulo": "10% OFF divulgado fora da loja",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        },
-        {
-          "codigo": "3IRMAOS",
-          "condicoes": "Divulgado fora da loja como 10% OFF. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
-          "conferido_em": "2026-12-29",
-          "desconto": "10% OFF",
-          "fonte_nome": "Podcast 3 Irmãos (vídeo atualizado em dezembro/2026)",
-          "fonte_url": "https://www.youtube.com/watch?v=u63JNtix540",
-          "status": "candidato",
-          "titulo": "10% OFF divulgado fora da loja",
-          "url_destino": "https://usealphaco.com.br",
-          "validade": null
-        }
-      ],
-      "descricao": "Loja de camisetas e oversized loja de camisetas e oversized.",
-      "favorito_padrao": false,
-      "id": "alpha-co",
-      "instagram": null,
-      "nome": "Alpha Co",
-      "observacao": "Loja de camisetas e oversized.",
-      "ofertas": [
-        {
-          "conferido_em": "2026-12-29",
-          "detalhe": "Conferido em 29/12/2026 na Alpha Co (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99 (última oferta do ano, sem data final), Poliamida/Prime R$ 39,99 no banner (R$ 39,90 nos produtos), oversized avulsa R$ 59,90 e kit 6 oversized R$ 239,94, frete grátis acima de R$ 149, 10% de cashback (entra 8 dias após a entrega, vale 60 dias), 3% extra no Pix e até 3x sem juros (parcela mínima de R$ 50).",
-          "fonte_nome": "Alpha Co (loja oficial)",
-          "fonte_url": "https://usealphaco.com.br",
-          "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99"
-        }
-      ],
-      "tipo": "meu-site",
-      "url": "https://usealphaco.com.br",
-      "url_cupons": "https://usealphaco.com.br/collections/oferta-relampago"
+     "codigo": "AMANDINHA",
+     "condicoes": "Divulgado em vídeo de criadora de dezembro/2026; percentual e validade não informados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Vídeo de criadora (dezembro/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=Ru6fB7G6Wq0",
+     "status": "candidato",
+     "titulo": "Cupom de criadora divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
     },
     {
-      "categorias": [
-        "roupas",
-        "esporte"
-      ],
-      "cupons": [],
-      "descricao": "Roupas esportivas, kits dry fit, shorts 2 em 1 e oversized.",
-      "favorito_padrao": false,
-      "id": "black-dragon-esporte",
-      "instagram": null,
-      "nome": "Black Dragon Esporte",
-      "observacao": "Sem cupom confiável localizado. Em 29/12/2026 a home oficial retornou só título e aviso de cookies (renderização JS), sem preços legíveis — último retrato é a cópia de 26/12/2026; confirme na loja antes de comprar. Kit 7 peças do anúncio segue sem preço localizado.",
-      "ofertas": [
-        {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Cópia da home oficial de 26/12/2026 relida em 28/12/2026; em 29/12/2026 a home não rendeu leitura: kit 5 peças (2 shorts 2 em 1 + 3 camisetas Dry Fit) R$ 151,91, kit 5 peças (3 shorts + 2 regatas) R$ 170,91 e kit 5 peças (3 bermudas + 2 camisetas) R$ 142,41 no Pix.",
-          "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://www.blackdragonesporte.com.br/",
-          "titulo": "Kits de treino a partir de R$ 151,91 no Pix"
-        },
-        {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Banner na cópia da home de 26/12/2026, relido em 28/12/2026; sem leitura em 29/12/2026; prazo final não informado.",
-          "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://www.blackdragonesporte.com.br/",
-          "titulo": "Frete grátis de Natal acima de R$ 100"
-        },
-        {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Cópia da home de 26/12/2026: bermuda Elastic Max R$ 36,01 no Pix e shorts 2 em 1 R$ 73,06 a peça, levando 3 sai R$ 43,30 cada.",
-          "fonte_nome": "Black Dragon Esporte (loja oficial)",
-          "fonte_url": "https://www.blackdragonesporte.com.br/",
-          "titulo": "Bermuda Elastic Max R$ 36,01 e shorts 2 em 1 leve 3"
-        },
-        {
-          "conferido_em": "2026-12-28",
-          "detalhe": "Anúncio no Instagram (2 camisetas Dry Fit + 2 regatas + 3 shorts 2 em 1) sem preço nas leituras de 28 e 29/12/2026; kit não localizado no site. Candidato, não confirmado na loja.",
-          "fonte_nome": "Instagram (anúncio)",
-          "fonte_url": "https://www.instagram.com/p/Dg--oHoALBS/",
-          "titulo": "Kit 7 peças do anúncio: preço a confirmar"
-        }
-      ],
-      "tipo": "meu-site",
-      "url": "https://blackdragonesporte.com.br",
-      "url_cupons": "https://www.blackdragonesporte.com.br/sale"
+     "codigo": "ULTIMACHANCE",
+     "condicoes": "Anúncio da Berzerk no Instagram visto pela primeira vez em 12/12/2026 promete desconto especial + 10% de cashback; percentual e validade não informados. Candidato não testado.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "AdsRepository (anúncio Instagram Berzerk)",
+     "fonte_url": "https://www.adsrepository.com/ads/3ee65989-44e5-44cc-b951-df41de5daa85",
+     "status": "candidato",
+     "titulo": "Cupom de anúncio divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
     },
     {
-      "categorias": [
-        "roupas"
-      ],
-      "cupons": [],
-      "descricao": "Camisetas básicas de algodão direto da fábrica em Brusque; kit com 5 em acompanhamento.",
-      "favorito_padrao": false,
-      "id": "vankoff",
-      "instagram": null,
-      "nome": "Vankoff",
-      "observacao": "Material conferido na ficha do kit: 100% algodão 30.1 penteado, 160 g/m². Avaliações do próprio site; reputação independente ainda fraca, sem perfil no Reclame Aqui localizado em 27/12/2026. Sem cupom oficial localizado.",
-      "ofertas": [
-        {
-          "conferido_em": "2026-12-29",
-          "detalhe": "Conferido em 29/12/2026: R$ 119,90 de lista e R$ 113,91 com 5% já aplicado no Pix/cartão, agora como preço de lançamento, sem validade exibida (o prazo de Natal até 31/12 não aparece mais na página). Frete R$ 14,90 abaixo de R$ 199 (kit sozinho sai por R$ 128,81 entregue); frete grátis a partir de R$ 199.",
-          "fonte_nome": "Vankoff (loja oficial)",
-          "fonte_url": "https://vankoff.com.br/produtos/kit-5-basica",
-          "titulo": "Kit 5 camisetas básicas por R$ 113,91"
-        },
-        {
-          "conferido_em": "2026-12-29",
-          "detalhe": "Home conferida em 29/12/2026: kit 10 básicas R$ 222,90 e 5% de desconto em todo pedido no Pix ou cartão; sem juros em 3x a partir de R$ 140. Sem cupom oficial localizado.",
-          "fonte_nome": "Vankoff (loja oficial)",
-          "fonte_url": "https://vankoff.com.br/",
-          "titulo": "Outros kits na home"
-        }
-      ],
-      "tipo": "meu-site",
-      "url": "https://vankoff.com.br/",
-      "url_cupons": null
+     "codigo": "MENEGATE10",
+     "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Vídeo de criador (atualizado em dezembro/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=TOOG3VoJ18Q",
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
+    },
+    {
+     "codigo": "ESQUADRAO",
+     "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Esquadrão Nerdola (vídeo, dezembro/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=mh8cf9Gk2n8",
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
+    },
+    {
+     "codigo": "CORREA",
+     "condicoes": "Cupom de criador divulgado fora da loja. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
+     "conferido_em": "2026-12-20",
+     "desconto": null,
+     "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
+     "fonte_url": null,
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
+    },
+    {
+     "codigo": "LOBO",
+     "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
+     "fonte_url": null,
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
+    },
+    {
+     "codigo": "PACHO",
+     "condicoes": "Divulgado por criador, relocalizado em vídeo de dezembro/2026 e reconferido em 29/12/2026, sem percentual/validade confirmados. Candidato não testado no checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": null,
+     "fonte_nome": "Painel interno de sites para compras (baseline 2026-12-20; sem link público da fonte)",
+     "fonte_url": null,
+     "status": "candidato",
+     "titulo": "Cupom de criador divulgado fora da loja",
+     "url_destino": "https://berzerk.com.br/collections/oversized",
+     "validade": null
     }
-  ],
-  "secao": "meus-sites"
+   ],
+   "descricao": "Coleção oversized da Berzerk, favorita em Roupas.",
+   "favorito_padrao": true,
+   "id": "berzerk-oversized",
+   "instagram": null,
+   "nome": "Berzerk Oversized",
+   "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
+   "ofertas": [
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Conferido em 30/12/2026 na coleção oficial: Rising R$ 49,90 (50% OFF), maioria R$ 59,90, 10% de cashback; página oficial de cupons só libera códigos por e-mail, sem código público novo.",
+     "fonte_nome": "Berzerk (loja oficial)",
+     "fonte_url": "https://berzerk.com.br/collections/oversized",
+     "titulo": "Oversized R$ 49,90–59,90 e cashback de 10%"
+    }
+   ],
+   "tipo": "meu-site",
+   "url": "https://berzerk.com.br/collections/oversized",
+   "url_cupons": "https://berzerk.com.br/pages/cupom-berzerk"
+  },
+  {
+   "categorias": [
+    "roupas"
+   ],
+   "cupons": [
+    {
+     "codigo": "ALPFABIOPRO",
+     "condicoes": "5% OFF segundo vídeos do criador Fabião Pro (mais recente de 27/12/2026); demais condições e validade não informadas. Candidato não testado; há candidatos de 10% mais vantajosos.",
+     "conferido_em": "2026-12-29",
+     "desconto": "5% OFF",
+     "fonte_nome": "Fabião Pro (vídeo, 27/12/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=xcxU4koQFr8",
+     "status": "candidato",
+     "titulo": "5% OFF divulgado por criador",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    },
+    {
+     "codigo": "NOVOLOBO",
+     "condicoes": "5% OFF na primeira compra segundo agregador que diz ter conferido em 26/12/2026; demais condições e validade não informadas. Candidato não testado.",
+     "conferido_em": "2026-12-29",
+     "desconto": "5% OFF",
+     "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
+     "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
+     "status": "candidato",
+     "titulo": "5% OFF na primeira compra (fora da loja)",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    },
+    {
+     "codigo": "PRIMEIROLOBO",
+     "condicoes": "8% OFF no site segundo agregador que diz ter conferido em 26/12/2026; condições e validade não informadas. Candidato não testado.",
+     "conferido_em": "2026-12-29",
+     "desconto": "8% OFF",
+     "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
+     "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
+     "status": "candidato",
+     "titulo": "8% OFF divulgado fora da loja",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    },
+    {
+     "codigo": "VOLTA10",
+     "condicoes": "10% OFF no site segundo agregador que diz ter conferido em 26/12/2026; mínimo, produtos e validade não informados. Candidato não testado.",
+     "conferido_em": "2026-12-29",
+     "desconto": "10% OFF",
+     "fonte_nome": "Promoos (conferido por ele em 26/12/2026)",
+     "fonte_url": "https://promoos.com.br/lojas/alpha-co/",
+     "status": "candidato",
+     "titulo": "10% OFF divulgado fora da loja",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    },
+    {
+     "codigo": "ALPTHIAGOCANOVA",
+     "condicoes": "Todo o site, sem pedido mínimo, cumulativo com promoções e reutilizável, segundo o criador (dez/2026). Candidato não testado em checkout.",
+     "conferido_em": "2026-12-29",
+     "desconto": "10% OFF",
+     "fonte_nome": "Thiago Cânova (cupom Alpha Co, dezembro de 2026)",
+     "fonte_url": "https://thiagocanova.com.br/cupom-de-desconto-alpha-co/",
+     "status": "candidato",
+     "titulo": "10% OFF divulgado fora da loja",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    },
+    {
+     "codigo": "3IRMAOS",
+     "condicoes": "Divulgado fora da loja como 10% OFF. Condição não informada pela fonte — confira no carrinho antes de pagar. Candidato não testado.",
+     "conferido_em": "2026-12-29",
+     "desconto": "10% OFF",
+     "fonte_nome": "Podcast 3 Irmãos (vídeo atualizado em dezembro/2026)",
+     "fonte_url": "https://www.youtube.com/watch?v=u63JNtix540",
+     "status": "candidato",
+     "titulo": "10% OFF divulgado fora da loja",
+     "url_destino": "https://usealphaco.com.br",
+     "validade": null
+    }
+   ],
+   "descricao": "Loja de camisetas e oversized loja de camisetas e oversized.",
+   "favorito_padrao": false,
+   "id": "alpha-co",
+   "instagram": null,
+   "nome": "Alpha Co",
+   "observacao": "Loja de camisetas e oversized.",
+   "ofertas": [
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Conferido em 30/12/2026 na home oficial (loja assumida a partir do pedido, sem confirmação): Essential R$ 29,99 'última oferta do ano' sem validade informada, Poliamida banner R$ 39,99/peça (vitrine R$ 39,90), frete grátis acima de R$ 149, 10% de cashback e 3% extra no Pix.",
+     "fonte_nome": "Alpha Co (loja oficial)",
+     "fonte_url": "https://usealphaco.com.br",
+     "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,99"
+    }
+   ],
+   "tipo": "meu-site",
+   "url": "https://usealphaco.com.br",
+   "url_cupons": "https://usealphaco.com.br/collections/oferta-relampago"
+  },
+  {
+   "categorias": [
+    "roupas",
+    "esporte"
+   ],
+   "cupons": [],
+   "descricao": "Roupas esportivas, kits dry fit, shorts 2 em 1 e oversized.",
+   "favorito_padrao": false,
+   "id": "black-dragon-esporte",
+   "instagram": null,
+   "nome": "Black Dragon Esporte",
+   "observacao": "Sem cupom confiável localizado. Em 29/12/2026 a home oficial retornou só título e aviso de cookies (renderização JS), sem preços legíveis — último retrato é a cópia de 26/12/2026; confirme na loja antes de comprar. Kit 7 peças do anúncio segue sem preço localizado.",
+   "ofertas": [
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Leitura fresca da home oficial em 30/12/2026: kit jaqueta de compressão + calça 2 em 1 R$ 151,91 no Pix, kit treino 5 peças (3 shorts + 2 regatas) R$ 170,91 no Pix, kit treino 6 peças R$ 189,91 no Pix, 5 peças Elastic Max R$ 142,41 no Pix.",
+     "fonte_nome": "Black Dragon Esporte (loja oficial)",
+     "fonte_url": "https://blackdragonesporte.com.br",
+     "titulo": "Kits de treino a partir de R$ 142,41 no Pix"
+    },
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Banner da home oficial em 30/12/2026: frete grátis acima de R$ 100, sem prazo informado.",
+     "fonte_nome": "Black Dragon Esporte (loja oficial)",
+     "fonte_url": "https://blackdragonesporte.com.br",
+     "titulo": "Frete grátis acima de R$ 100"
+    },
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Home oficial em 30/12/2026: bermuda Elastic Max R$ 36,01 no Pix, shorts 2 em 1 R$ 73,06 no Pix (leve 3 por R$ 43,30 cada), oversized R$ 113,91 no Pix. Sem cupom público confiável.",
+     "fonte_nome": "Black Dragon Esporte (loja oficial)",
+     "fonte_url": "https://blackdragonesporte.com.br",
+     "titulo": "Bermuda R$ 36,01, shorts leve 3 e oversized R$ 113,91"
+    },
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Anúncio de 2 camisetas Dry Fit + 2 regatas + 3 shorts 2 em 1 sem preço; kit segue não localizado na home oficial em 30/12/2026.",
+     "fonte_nome": "Instagram Black Dragon (anúncio)",
+     "fonte_url": "https://www.instagram.com/p/Dg--oHoALBS/",
+     "titulo": "Kit 7 peças do anúncio: preço a confirmar"
+    }
+   ],
+   "tipo": "meu-site",
+   "url": "https://blackdragonesporte.com.br",
+   "url_cupons": "https://www.blackdragonesporte.com.br/sale"
+  },
+  {
+   "categorias": [
+    "roupas"
+   ],
+   "cupons": [],
+   "descricao": "Camisetas básicas de algodão direto da fábrica em Brusque; kit com 5 em acompanhamento.",
+   "favorito_padrao": false,
+   "id": "vankoff",
+   "instagram": null,
+   "nome": "Vankoff",
+   "observacao": "Material conferido na ficha do kit: 100% algodão 30.1 penteado, 160 g/m². Avaliações do próprio site; reputação independente ainda fraca, sem perfil no Reclame Aqui localizado em 27/12/2026. Sem cupom oficial localizado.",
+   "ofertas": [
+    {
+     "conferido_em": "2026-12-30",
+     "detalhe": "Conferido em 30/12/2026: R$ 113,91 no Pix/cartão (5% já aplicado), preço de lançamento sem validade exibida; frete grátis acima de R$ 199, abaixo R$ 14,90, então kit sozinho sai por R$ 128,81 entregue.",
+     "fonte_nome": "Vankoff (loja oficial)",
+     "fonte_url": "https://vankoff.com.br/produtos/kit-5-basica",
+     "titulo": "Kit 5 camisetas básicas por R$ 113,91"
+    },
+    {
+     "conferido_em": "2026-12-29",
+     "detalhe": "Home conferida em 29/12/2026: kit 10 básicas R$ 222,90 e 5% de desconto em todo pedido no Pix ou cartão; sem juros em 3x a partir de R$ 140. Sem cupom oficial localizado.",
+     "fonte_nome": "Vankoff (loja oficial)",
+     "fonte_url": "https://vankoff.com.br/",
+     "titulo": "Outros kits na home"
+    }
+   ],
+   "tipo": "meu-site",
+   "url": "https://vankoff.com.br/",
+   "url_cupons": null
+  }
+ ],
+ "secao": "meus-sites"
 }
