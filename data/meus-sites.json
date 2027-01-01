@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31",
+  "atualizado_em": "2027-01-01",
   "lojas": [
     {
       "categorias": [
@@ -123,11 +123,11 @@
       "observacao": "Link salvo sem parâmetros de rastreamento. Cupons são candidatos divulgados fora da loja e não foram testados em checkout.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-31",
-          "detalhe": "Conferido em 31/12/2026 na loja oficial: 'última oferta do ano' só até hoje, 31/12, às 23h59; depois a oversized sobe para R$ 99,90 segundo a loja. Avulsa a R$ 59,90, 10% de cashback (crédito 5 dias após a compra, vale 45 dias, uso a partir de R$ 299,90), frete grátis acima de R$ 200. Página oficial de cupons só libera códigos por e-mail, sem código público.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Conferido em 01/01/2027 na loja oficial: a 'última oferta do ano' acabou e a oversized avulsa subiu para R$ 99,90 (de R$ 139,90), com 10% de cashback. Kits com desconto automático: leve 3 por R$ 219,90, leve 4 por R$ 279,90, leve 5 por R$ 329,90 (R$ 65,98/peça). Cupons oficiais seguem só por e-mail (1ª compra e poliamida). Frete grátis acima de R$ 200 não foi reconfirmado na leitura de hoje.",
           "fonte_nome": "Berzerk (loja oficial)",
-          "fonte_url": "https://berzerk.com.br",
-          "titulo": "Oversized R$ 49,90–59,90 só até hoje 23h59"
+          "fonte_url": "https://berzerk.com.br/collections/oversized",
+          "titulo": "Oversized a R$ 99,90 (subiu após o fim do ano)"
         }
       ],
       "tipo": "meu-site",
@@ -220,11 +220,11 @@
       "observacao": "Loja de camisetas e oversized.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-31",
-          "detalhe": "Conferido em 31/12/2026 na home oficial (loja assumida a partir do pedido, sem confirmação): Essential 40% OFF por R$ 29,99 como 'última oferta do ano', Poliamida R$ 39,90/peça sem mínimo, kit 6 oversized R$ 239,94 e avulsa R$ 59,90, frete grátis acima de R$ 149, 10% de cashback (8 dias após a entrega, vale 60 dias) e 3% extra no Pix.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Conferido em 01/01/2027 na home oficial (loja assumida a partir do pedido, sem confirmação de Samuel): Essential a R$ 29,99 acabou; poliamida subiu de R$ 39,90 para R$ 44,95/peça; oversized avulsa segue R$ 59,90; kit 6 oversized aparece a R$ 599,94 na home. Frete grátis subiu de R$ 149 para acima de R$ 209. Mantidos 10% de cashback e 3% extra no Pix.",
           "fonte_nome": "Alpha Co (loja oficial)",
           "fonte_url": "https://usealphaco.com.br",
-          "titulo": "Essential a R$ 29,99 e Poliamida a R$ 39,90"
+          "titulo": "Poliamida a R$ 44,95 e frete grátis acima de R$ 209"
         }
       ],
       "tipo": "meu-site",
@@ -245,8 +245,8 @@
       "observacao": "Sem cupom confiável localizado. Em 29/12/2026 a home oficial retornou só título e aviso de cookies (renderização JS), sem preços legíveis — último retrato é a cópia de 26/12/2026; confirme na loja antes de comprar. Kit 7 peças do anúncio segue sem preço localizado.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-30",
-          "detalhe": "Home oficial lida em cópia de 30/12/2026 à noite, sem leitura fresca em 31/12/2026: kit jaqueta de compressão + calça 2 em 1 R$ 151,91 no Pix, kit treino 5 peças (3 shorts + 2 regatas) R$ 170,91 no Pix, kit treino 6 peças R$ 189,91 no Pix, 5 peças Elastic Max R$ 142,41 no Pix.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Sem leitura fresca em 01/01/2027: a home oficial retornou só o aviso de cookies, sem preços legíveis. Última referência segue a cópia de 30/12/2026 à noite: kit jaqueta de compressão + calça 2 em 1 R$ 151,91 no Pix, kit treino 5 peças R$ 170,91 no Pix, frete grátis acima de R$ 100. Tudo a reconfirmar.",
           "fonte_nome": "Black Dragon Esporte (loja oficial)",
           "fonte_url": "https://blackdragonesporte.com.br",
           "titulo": "Kits de treino a partir de R$ 142,41 no Pix"
@@ -290,15 +290,15 @@
       "observacao": "Material conferido na ficha do kit: 100% algodão 30.1 penteado, 160 g/m². Avaliações do próprio site; reputação independente ainda fraca, sem perfil no Reclame Aqui localizado em 27/12/2026. Sem cupom oficial localizado.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-31",
-          "detalhe": "Conferido em 31/12/2026: R$ 119,90 de lista e R$ 113,91 com 5% já aplicado no Pix/cartão, preço de lançamento sem validade exibida. Frete grátis acima de R$ 199; abaixo, R$ 14,90, então o kit sozinho sai por R$ 128,81 entregue. Sem cupom oficial localizado.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Reconferido em 01/01/2027 sem mudança. Conferido em 31/12/2026: R$ 119,90 de lista e R$ 113,91 com 5% já aplicado no Pix/cartão, preço de lançamento sem validade exibida. Frete grátis acima de R$ 199; abaixo, R$ 14,90, então o kit sozinho sai por R$ 128,81 entregue. Sem cupom oficial localizado.",
           "fonte_nome": "Vankoff (loja oficial)",
           "fonte_url": "https://vankoff.com.br/produtos/kit-5-basica",
           "titulo": "Kit 5 camisetas básicas por R$ 113,91"
         },
         {
-          "conferido_em": "2026-12-31",
-          "detalhe": "Home conferida em 31/12/2026: kit 10 básicas R$ 222,90, kit 5 dry fit R$ 119,90, 3 oversized suedine R$ 188,90 e 5% de desconto em todo pedido no Pix ou cartão; sem juros em 3x a partir de R$ 140.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Reconferido em 01/01/2027 sem mudança. Home conferida em 31/12/2026: kit 10 básicas R$ 222,90, kit 5 dry fit R$ 119,90, 3 oversized suedine R$ 188,90 e 5% de desconto em todo pedido no Pix ou cartão; sem juros em 3x a partir de R$ 140.",
           "fonte_nome": "Vankoff (loja oficial)",
           "fonte_url": "https://vankoff.com.br/",
           "titulo": "Outros kits na home"

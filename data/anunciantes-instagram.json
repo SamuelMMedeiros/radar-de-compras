@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31",
+  "atualizado_em": "2027-01-01",
   "lojas": [
     {
       "categorias": [
@@ -8,8 +8,8 @@
       "cupons": [
         {
           "codigo": "LIVESHOP",
-          "condicoes": "Ofertas relâmpago de quinta a domingo em produtos selecionados, com até 60% OFF segundo a página oficial conferida em 29/12/2026 (terça: fora da janela hoje); 1 cupom por compra, inserir no checkout.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Até 60% OFF em ofertas relâmpago de quinta a domingo, em produtos selecionados da Loja Online e do app Samsung Shop, conforme a página oficial conferida em 01/01/2027. Sem data final publicada.",
+          "conferido_em": "2027-01-01",
           "desconto": "até 60% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
@@ -32,24 +32,24 @@
         },
         {
           "codigo": "EXCLUSIVOAPP",
-          "condicoes": "Até 10% OFF no app Samsung Shop em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Até 10% OFF no app Samsung Shop em produtos selecionados, válido até 31/12/2026, segundo a página oficial. Validade encerrada em 2026-12-31; conferido em 01/01/2027 sem prorrogação localizada.",
+          "conferido_em": "2027-01-01",
           "desconto": "até 10% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
-          "status": "confirmado",
+          "status": "expirado",
           "titulo": "até 10% OFF publicado na página oficial de cupons",
           "url_destino": "https://www.samsung.com/br/offer/coupons/",
           "validade": "2026-12-31"
         },
         {
           "codigo": "BEMVINDO",
-          "condicoes": "Até 10% OFF em produtos selecionados, válido até 31/12/2026, segundo a página oficial.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Até 10% OFF em produtos selecionados, válido até 31/12/2026, segundo a página oficial. Validade encerrada em 2026-12-31; conferido em 01/01/2027 sem prorrogação localizada.",
+          "conferido_em": "2027-01-01",
           "desconto": "até 10% OFF",
           "fonte_nome": "Samsung Brasil (página oficial de cupons)",
           "fonte_url": "https://www.samsung.com/br/offer/coupons/",
-          "status": "confirmado",
+          "status": "expirado",
           "titulo": "até 10% OFF publicado na página oficial de cupons",
           "url_destino": "https://www.samsung.com/br/offer/coupons/",
           "validade": "2026-12-31"
@@ -62,6 +62,13 @@
       "nome": "Samsung Brasil",
       "observacao": "Perfil @samsungbrasil indicado como oficial em regulamentos e na Samsung Newsroom Brasil.",
       "ofertas": [
+        {
+          "conferido_em": "2027-01-01",
+          "detalhe": "Página oficial conferida em 01/01/2027 ainda exibe EXCLUSIVOAPP e BEMVINDO como válidos até 31/12, sem prorrogação: expirados. LIVESHOP segue (até 60% OFF em ofertas relâmpago de quinta a domingo). Campanha 'Novo Ano, Novo Começo' de 28/12/2026 a 17/01/2027: até 12x sem juros, pagamento em até 2 cartões e frete grátis em produtos e regiões selecionadas.",
+          "fonte_nome": "Samsung Brasil (página oficial de cupons)",
+          "fonte_url": "https://www.samsung.com/br/offer/coupons/",
+          "titulo": "EXCLUSIVOAPP e BEMVINDO acabaram; campanha até 17/01"
+        },
         {
           "conferido_em": "2026-12-31",
           "detalhe": "Página oficial conferida em 31/12/2026: EXCLUSIVOAPP e BEMVINDO até 10% OFF válidos até hoje, 31/12/2026; LIVESHOP até 60% OFF de quinta a domingo (hoje é quinta, dentro da janela), sem data final informada.",
@@ -160,6 +167,13 @@
       "observacao": "Perfil @sheinbrasil verificado em post público da conta (cupom SHEINCCXP da CCXP, já fora da janela da campanha). Cupom atual é candidato de fonte externa.",
       "ofertas": [
         {
+          "conferido_em": "2027-01-01",
+          "detalhe": "Home oficial conferida em 01/01/2027 anuncia R$ 12 OFF no primeiro pedido, sem código público, mínimo ou validade legíveis; condições completas só logado/no app. Códigos de agregador divergem entre fontes e não foram publicados como confirmados.",
+          "fonte_nome": "SHEIN Brasil (loja oficial)",
+          "fonte_url": "https://br.shein.com",
+          "titulo": "R$ 12 OFF no primeiro pedido (home oficial)"
+        },
+        {
           "conferido_em": "2026-12-31",
           "detalhe": "Conferido em 31/12/2026: a liquidação de fim de ano divulgada foi de 14 a 28/12/2026 e encerrou; sem página oficial de cupons legível hoje, códigos seguem candidatos de fontes externas, não testados.",
           "fonte_nome": "Mercado&Consumo (fonte externa)",
@@ -245,6 +259,13 @@
       "observacao": "Perfil @insiderstore indicado na página da empresa e na página oficial de redes sociais da marca. Análise pública da Biblioteca de Anúncios da Meta (CreHub, 04/12/2026) registrou centenas de anúncios em vídeo da Insider no Brasil, muitos via criadores com cupom próprio.",
       "ofertas": [
         {
+          "conferido_em": "2027-01-01",
+          "detalhe": "Páginas oficiais conferidas em 01/01/2027: cashback de 10% (membro), 12% (1.000 pontos) e 15% (3.000 pontos), saldo válido por 90 dias e cupom de resgate cobrindo até 15% do pedido por 5 dias, sem acumular com outro cupom. Indique e Ganhe: indicado novo ganha R$ 50 OFF acima de R$ 199 e quem indica ganha R$ 80 OFF acima de R$ 350. Nenhum cupom público geral novo.",
+          "fonte_nome": "Insider Store (loja oficial)",
+          "fonte_url": "https://www.insiderstore.com.br/pages/insider-members",
+          "titulo": "INSIDER Members: cashback de 10% a 15% e Indique e Ganhe"
+        },
+        {
           "conferido_em": "2026-12-31",
           "detalhe": "Páginas oficiais conferidas em 31/12/2026: coleção Flash Promos ativa, best-sellers por R$ 99 e INSIDER Members com cashback de 10% a 15% conforme nível (saldo vale 90 dias; cupom resgatado vale 5 dias e cobre até 15% do pedido). Sem código público novo confirmado.",
           "fonte_nome": "Insider Store (loja oficial)",
@@ -263,62 +284,62 @@
       "cupons": [
         {
           "codigo": "LOOKDEVERAO",
-          "condicoes": "Seleção feminina de verão acima de R$ 199, até 09h de 11/01/2027 ou enquanto durarem os estoques. Cupons só na loja virtual, em produtos das seleções, inserir na Sacola; 1 uso por CPF, não cumulativo com outros cupons/promoções/frete (horário de Brasília), segundo a página oficial conferida em 29/12/2026.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Publicado na página oficial e conferido em 01/01/2027: acima de R$ 199 na seleção feminina de verão, 1 uso por CPF, não cumulativo, só loja virtual, até 09h de 11/01/2027 ou fim do estoque.",
+          "conferido_em": "2027-01-01",
           "desconto": "30% OFF",
-          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
-          "titulo": "30% OFF extra acima de R$ 199 no verão feminino",
-          "url_destino": "https://www.lojasrenner.com.br",
+          "titulo": "30% OFF extra acima de R$ 199 na seleção feminina de verão",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-11"
         },
         {
           "codigo": "VESTIDOS25",
-          "condicoes": "Seleção feminina de vestidos, até 09h de 11/01/2027 ou enquanto durarem os estoques. Cupons só na loja virtual, em produtos das seleções, inserir na Sacola; 1 uso por CPF, não cumulativo com outros cupons/promoções/frete (horário de Brasília), segundo a página oficial conferida em 29/12/2026.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Publicado na página oficial e conferido em 01/01/2027: 1 uso por CPF, não cumulativo, só loja virtual, até 09h de 11/01/2027 ou fim do estoque.",
+          "conferido_em": "2027-01-01",
           "desconto": "25% OFF",
-          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
-          "titulo": "25% OFF extra em vestidos",
-          "url_destino": "https://www.lojasrenner.com.br",
+          "titulo": "25% OFF extra na seleção de vestidos",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-11"
         },
         {
           "codigo": "JEANS25",
-          "condicoes": "Seleção feminina de jeans, até 09h de 11/01/2027 ou enquanto durarem os estoques. Cupons só na loja virtual, em produtos das seleções, inserir na Sacola; 1 uso por CPF, não cumulativo com outros cupons/promoções/frete (horário de Brasília), segundo a página oficial conferida em 29/12/2026.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Publicado na página oficial e conferido em 01/01/2027: 1 uso por CPF, não cumulativo, só loja virtual, até 09h de 11/01/2027 ou fim do estoque.",
+          "conferido_em": "2027-01-01",
           "desconto": "25% OFF",
-          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
-          "titulo": "25% OFF extra em jeans feminino",
-          "url_destino": "https://www.lojasrenner.com.br",
+          "titulo": "25% OFF extra na seleção feminina de jeans",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-11"
         },
         {
           "codigo": "LOOKNOVO",
-          "condicoes": "Seleção ASHUA, até 09h de 04/01/2027 ou enquanto durarem os estoques. Cupons só na loja virtual, em produtos das seleções, inserir na Sacola; 1 uso por CPF, não cumulativo com outros cupons/promoções/frete (horário de Brasília), segundo a página oficial conferida em 29/12/2026.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Página oficial conferida em 01/01/2027: seleção Ashua curve/plus size, 2 peças = 15% OFF ou 3 peças = 20% OFF, 1 uso por CPF, não cumulativo, só loja virtual, até 09h de 04/01/2027 ou fim do estoque.",
+          "conferido_em": "2027-01-01",
           "desconto": "até 20% OFF",
-          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
           "titulo": "ASHUA: 2 peças 15% OFF, 3 peças 20% OFF",
-          "url_destino": "https://www.lojasrenner.com.br",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-04"
         },
         {
           "codigo": "ESPORTES15",
-          "condicoes": "Seleção ASHUA esportiva, de 12h de 28/12/2026 até 09h de 04/01/2027 ou enquanto durarem os estoques. Cupons só na loja virtual, em produtos das seleções, inserir na Sacola; 1 uso por CPF, não cumulativo com outros cupons/promoções/frete (horário de Brasília), segundo a página oficial conferida em 29/12/2026.",
-          "conferido_em": "2026-12-31",
+          "condicoes": "Página oficial conferida em 01/01/2027: seleção Ashua curve/plus size esportiva, 1 uso por CPF, não cumulativo, só loja virtual, até 09h de 04/01/2027 ou fim do estoque.",
+          "conferido_em": "2027-01-01",
           "desconto": "15% OFF",
-          "fonte_nome": "Renner (página oficial de cupons)",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
           "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "status": "confirmado",
           "titulo": "15% OFF extra na seleção ASHUA esportiva",
-          "url_destino": "https://www.lojasrenner.com.br",
+          "url_destino": "https://www.lojasrenner.com.br/cupom-de-desconto",
           "validade": "2027-01-04"
         },
         {
@@ -510,6 +531,13 @@
       "observacao": "Perfil @lojasrenner verificado em post público da conta oficial. Cupons confirmados na página oficial de cupons da loja.",
       "ofertas": [
         {
+          "conferido_em": "2027-01-01",
+          "detalhe": "Página oficial conferida em 01/01/2027: ESPORTES15 e LOOKNOVO até 09h de 04/01/2027; JEANS25, VESTIDOS25 e LOOKDEVERAO (acima de R$ 199) até 09h de 11/01/2027; 5% OFF na primeira compra no app sem código exibido. AFILIADOS15 e GANHE10/15/20 seguem só candidatos.",
+          "fonte_nome": "Lojas Renner (página oficial de cupons)",
+          "fonte_url": "https://www.lojasrenner.com.br/cupom-de-desconto",
+          "titulo": "Cupons oficiais até 04/01 e 11/01 na página da Renner"
+        },
+        {
           "conferido_em": "2026-12-31",
           "detalhe": "Página oficial conferida em 31/12/2026: LOOKDEVERAO/JEANS25/VESTIDOS25 até 11/01/2027 e LOOKNOVO/ESPORTES15 até 04/01/2027 seguem confirmados; progressivo de 30/12 expirou e GANHE10/15/20 não constam mais na página, rebaixados a candidatos.",
           "fonte_nome": "Lojas Renner (loja oficial)",
@@ -566,8 +594,8 @@
       "observacao": "Em 29/12/2026 a página oficial de ofertas retornou conteúdo mínimo (parcelamento em até 10x sem juros, parcela mínima de R$ 100), sem preços/cupons legíveis; RSV152 e APPNOVO seguem candidatos não testados, sem fonte oficial.",
       "ofertas": [
         {
-          "conferido_em": "2026-12-31",
-          "detalhe": "Página oficial do outlet seguiu ilegível em 31/12/2026 (renderização JS). Vendedor da marca relatou em 30/12 outlet até 70% OFF com progressivo no carrinho só no outlet (2 peças +10%, 3 +15%, 4 ou mais +20%), por tempo limitado e sem acumular — candidato não confirmado na fonte oficial.",
+          "conferido_em": "2027-01-01",
+          "detalhe": "Home oficial segue ilegível por JS em 01/01/2027, sem cupom confirmado. Candidatos de vendedores (não testados): outlet até 70% OFF com progressivo no carrinho (2 peças +10%, 3 peças +15%, 4 ou mais +20%, relato de 30/12/2026), APPNOVO 20% OFF na primeira compra pelo app e RSV152 10% OFF a partir de R$ 199.",
           "fonte_nome": "Vendedor Reserva (fonte externa)",
           "fonte_url": "https://medium.com/@renanreserva018/cupom-reserva-outlet-rsv4356-outlet-at%C3%A9-70-off-progressivo-novo-no-carrinho-30-12-27ae5808de40",
           "titulo": "Outlet relatado até 70% OFF (candidato)"
@@ -586,7 +614,7 @@
         {
           "codigo": "PRIMEIRACOMPRA",
           "condicoes": "Somente na primeira compra pelo Nike App, uso único por conta; aplicar no carrinho do app. Valor mínimo e validade não informados na página — confira no regulamento da campanha.",
-          "conferido_em": "2026-12-31",
+          "conferido_em": "2027-01-01",
           "desconto": "5% OFF",
           "fonte_nome": "Nike Brasil (página oficial de cupons)",
           "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",
@@ -603,6 +631,13 @@
       "nome": "Nike Brasil",
       "observacao": "Perfil de Instagram não incluído: nesta conferência não foi encontrada fonte oficial clara confirmando o @ brasileiro, então ficou null em vez de chutar. Cupom confirmado na página oficial da Nike.",
       "ofertas": [
+        {
+          "conferido_em": "2027-01-01",
+          "detalhe": "Páginas oficiais conferidas em 01/01/2027: PRIMEIRACOMPRA segue 5% OFF na primeira compra pelo Nike App, uso único por conta, sem validade publicada. Pix com 5% OFF (exceto SNKRS e itens sinalizados). Giftback: crédito de 10% em produtos elegíveis, liberado em até 7 dias após a entrega, válido por 30 dias, abatendo até 25% do novo pedido pelo app.",
+          "fonte_nome": "Nike Brasil (loja oficial)",
+          "fonte_url": "https://www.nike.com.br/hotsite/cupom-nike",
+          "titulo": "PRIMEIRACOMPRA 5% OFF, Pix 5% OFF e Giftback 10%"
+        },
         {
           "conferido_em": "2026-12-31",
           "detalhe": "Página oficial conferida em 31/12/2026: PRIMEIRACOMPRA 5% OFF na primeira compra pelo Nike App, uso único por conta, sem validade informada. Nenhum cupom oficial novo.",
